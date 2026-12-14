@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Звук Нового Орлеана</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Golos+Text:wght@400;500;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Ночная Френчмен-стрит: индиго, латунь духовых, розовый неон и зелень ставен.
+     Раскладка: шапка → липкая лента лет → сцена-карусель глав. */
+  --night:#14112a;
+  --ink2:#1f1a3d;
+  --line:#3a335f;
+  --brass:#e7ae45;
+  --rose:#ec5f86;
+  --jade:#46bfa3;
+  --cream:#f4ead6;
+  --violet:#9d8cff;
+  --mute:#aaa3c8;
+  --display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --hand:"Caveat","Segoe Print",cursive;
+  --paper:#f6f1e6;
+  --body:"Golos Text","Segoe UI",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--night);color:var(--cream);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px;border-radius:6px}
+
+/* ---------- Шапка ---------- */
+.hero{position:relative;padding:56px 24px 40px;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0 0 auto 0;height:64px;opacity:.55;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='64'%3E%3Cg fill='none' stroke='%23e7ae45' stroke-width='2' stroke-opacity='.5'%3E%3Cpath d='M0 3H48M0 61H48M24 3V61M0 3V61'/%3E%3Cpath d='M24 32c-9 0-9-12 0-12M24 32c9 0 9 12 0 12M24 32c-9 0-9 12 0 12M24 32c9 0 9-12 0-12'/%3E%3C/g%3E%3C/svg%3E") repeat-x}
+.hero-in{position:relative;max-width:1180px;margin:0 auto;padding-top:28px;display:grid;gap:18px}
+.kicker{font-family:var(--display);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--brass)}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.1rem,7vw,5rem);line-height:1;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--rose)}
+.lede{max-width:60ch;color:var(--mute);margin:0;font-size:1.08rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:10px;border:1.5px solid var(--brass);background:transparent;border-radius:999px;padding:11px 20px;font-weight:700}
+.btn:hover{background:rgba(231,174,69,.12)}
+.btn.primary{background:var(--brass);color:var(--night)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn .ico{width:0;height:0;border-left:11px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.btn.on .ico{width:11px;height:12px;border:0;background:linear-gradient(90deg,currentColor 0 4px,transparent 4px 7px,currentColor 7px)}
+
+/* ---------- Лента лет ---------- */
+.years{position:sticky;top:0;z-index:5;background:rgba(20,17,42,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.years-in{max-width:1180px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 24px;scrollbar-width:thin}
+.chip{position:relative;flex:0 0 auto;border:1px solid var(--line);background:var(--ink2);border-radius:12px;padding:7px 12px 8px;text-align:left;overflow:hidden;min-width:96px}
+.chip b{display:block;font-family:var(--display);font-weight:600;font-size:1rem;font-variant-numeric:tabular-nums}
+.chip span{display:block;font-size:.72rem;color:var(--mute);white-space:nowrap}
+.chip::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:var(--p,0%);background:var(--brass)}
+.chip[aria-current="true"]{border-color:var(--brass);background:#2b2350}
+.chip[aria-current="true"] b{color:var(--brass)}
+
+/* ---------- Сцена ---------- */
+.stage{max-width:1180px;margin:0 auto;padding:28px 24px 12px}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;border-radius:24px}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:start;padding:4px}
+.art{position:relative;aspect-ratio:4/3;border-radius:22px;background:radial-gradient(120% 90% at 70% 10%,#2a2352 0%,var(--ink2) 60%);border:1px solid var(--line);overflow:hidden}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.art .big{position:absolute;left:18px;bottom:6px;font-family:var(--display);font-weight:800;font-size:clamp(3rem,8vw,6.2rem);line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--c);opacity:.45;font-variant-numeric:tabular-nums;pointer-events:none}
+.copy{min-width:0;display:grid;gap:14px}
+.range{font-family:var(--display);font-size:.8rem;letter-spacing:.14em;color:var(--c);text-transform:uppercase}
+.copy h2{font-family:var(--display);font-weight:600;font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.15;margin:0;text-wrap:balance}
+.copy p{margin:0;max-width:62ch}
+.facts{list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.facts li{border-left:3px solid var(--c);background:rgba(255,255,255,.03);padding:6px 10px;border-radius:0 8px 8px 0;font-size:.88rem;line-height:1.35}
+.facts b{display:block;font-family:var(--display);font-weight:600;font-variant-numeric:tabular-nums;color:var(--c)}
+.listen{border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:10px;background:rgba(0,0,0,.15)}
+.listen-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.listen h3{margin:0;font-family:var(--display);font-weight:600;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.beat{border:1.5px solid var(--c);background:transparent;border-radius:999px;padding:6px 14px;font-size:.85rem;font-weight:700;display:inline-flex;gap:8px;align-items:center}
+.beat .ico{width:0;height:0;border-left:9px solid var(--c);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.beat.on{background:var(--c);color:var(--night)}
+.beat.on .ico{width:9px;height:10px;border:0;background:linear-gradient(90deg,var(--night) 0 3px,transparent 3px 6px,var(--night) 6px)}
+.tracks{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.tracks a{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;text-decoration:none;padding:7px 8px;border-radius:10px}
+.tracks a:hover{background:rgba(255,255,255,.06)}
+.tracks .pl{width:26px;height:26px;border-radius:50%;background:var(--c);display:grid;place-items:center}
+.tracks .pl::before{content:"";border-left:8px solid var(--night);border-top:5px solid transparent;border-bottom:5px solid transparent;margin-left:2px}
+.tracks .t{min-width:0}
+.tracks .t b{font-weight:500}
+.tracks .t small{color:var(--mute)}
+.tracks .y{font-variant-numeric:tabular-nums;color:var(--mute);font-size:.85rem}
+
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
+.nav .count{font-family:var(--display);font-variant-numeric:tabular-nums;color:var(--mute);font-size:.9rem}
+.arrow{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:var(--ink2);display:grid;place-items:center;font-size:1.3rem}
+.arrow:hover{border-color:var(--brass)}
+.arrow:disabled{opacity:.35;cursor:default}
+
+.eq{display:inline-flex;gap:2px;align-items:flex-end;height:12px}
+.eq i{width:3px;background:currentColor;height:30%;animation:eq .7s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.5s}
+@keyframes eq{to{height:100%}}
+.pulse{transform-origin:center;transform-box:fill-box;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{from{transform:scale(.6);opacity:.8}to{transform:scale(1.6);opacity:0}}
+.float{animation:float 4s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-10px)}}
+.spin{transform-origin:center;transform-box:fill-box;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+footer{max-width:1180px;margin:0 auto;padding:26px 24px 48px;color:var(--mute);font-size:.86rem;border-top:1px solid var(--line);margin-top:28px}
+footer p{margin:0 0 6px;max-width:80ch}
+
+
+/* ---------- Музыканты ---------- */
+.who{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.who span{font-family:var(--display);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-right:4px}
+.who-btn{border:1px solid var(--line);background:var(--ink2);border-radius:999px;padding:5px 12px;font-size:.85rem}
+.who-btn:hover{border-color:var(--c,var(--brass))}
+.people{max-width:1180px;margin:48px auto 0;padding:0 24px;scroll-margin-top:80px}
+.people-head{display:grid;gap:10px;margin-bottom:18px}
+.people-head h2{font-family:var(--display);font-weight:800;font-size:clamp(1.7rem,4vw,2.8rem);margin:0;line-height:1.05;text-wrap:balance}
+.people-head p{margin:0;color:var(--mute);max-width:62ch}
+.net-wrap{display:grid;gap:18px}
+.net{overflow-x:auto;border:1px solid var(--line);border-radius:22px;background:var(--ink2)}
+.net svg{display:block;min-width:1320px;width:100%;height:auto}
+.net .band text{font-family:var(--display);font-size:15px;letter-spacing:.08em;fill:var(--mute);text-transform:uppercase}
+.edge{fill:none;stroke:var(--mute);stroke-width:2;opacity:.35;transition:opacity .25s,stroke .25s}
+.edge.on{stroke:var(--brass);opacity:1;stroke-width:3}
+.edge.off{opacity:.07}
+.node{cursor:pointer;transition:opacity .25s}
+.node circle{stroke:var(--night);stroke-width:3}
+.node .ini{font-family:var(--display);font-weight:600;font-size:16px;fill:var(--night);text-anchor:middle;pointer-events:none}
+.node .nm{font-family:var(--body);font-size:16px;fill:var(--cream);text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:var(--ink2);stroke-width:5px}
+.node.sel circle{stroke:var(--cream);stroke-width:4}
+.node.off{opacity:.25}
+.node:focus{outline:none}.node:focus-visible circle{stroke:var(--brass);stroke-width:5}
+.panel{border:1px solid var(--line);border-radius:22px;padding:22px;background:rgba(0,0,0,.18);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px}
+.panel>div{display:grid;gap:12px;align-content:start;min-width:0}
+.panel .meta{font-family:var(--display);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.panel h3{font-family:var(--display);font-weight:600;font-size:1.6rem;line-height:1.1;margin:0}
+.panel p{margin:0}
+.panel h4{margin:6px 0 0;font-family:var(--display);font-weight:600;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.conn{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.conn button{width:100%;text-align:left;border:1px solid var(--line);background:var(--ink2);border-radius:12px;padding:8px 12px;font-size:.88rem;line-height:1.4}
+.conn button:hover{border-color:var(--brass)}
+.conn b{color:var(--brass);font-weight:700}
+.panel .tracks .pl{background:var(--c)}
+.chap{justify-self:start;border:1.5px solid var(--c);background:transparent;border-radius:999px;padding:6px 14px;font-size:.85rem;font-weight:700}
+@media (max-width:900px){.panel{grid-template-columns:1fr}}
+a.btn{text-decoration:none;color:var(--cream)}
+
+/* ---------- Полароиды ---------- */
+@keyframes swing{0%{transform:rotate(var(--r))}25%{transform:rotate(calc(var(--r) * -1 + 4deg))}55%{transform:rotate(calc(var(--r) - 3deg))}80%{transform:rotate(calc(var(--r) + 1deg))}100%{transform:rotate(var(--r))}}
+.ph{position:relative;aspect-ratio:1;overflow:hidden;color:var(--night);
+  background:radial-gradient(circle at 30% 22%,color-mix(in srgb,var(--pc) 55%,#fff) 0%,var(--pc) 42%,color-mix(in srgb,var(--pc) 35%,#14112a) 100%)}
+.ph::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 40px rgba(0,0,0,.35);
+  background:repeating-radial-gradient(circle at 17% 33%,rgba(0,0,0,.05) 0 1px,transparent 1px 3px);pointer-events:none}
+.ph svg{position:absolute;inset:12%;width:76%;height:76%;opacity:.82}
+.ph img{width:100%;height:100%;object-fit:cover;filter:sepia(.25) contrast(1.05)}
+.ph .ini2{position:absolute;right:8%;bottom:4%;font-family:var(--display);font-weight:800;font-size:1.6em;opacity:.18}
+.pol{position:relative;margin:0;background:var(--paper);color:#2a2340;padding:14px 14px 0;box-shadow:0 18px 34px rgba(0,0,0,.5);transform:rotate(var(--r));width:100%;max-width:260px;justify-self:center;align-self:start}
+.pol::before{content:"";position:absolute;top:-12px;left:50%;width:96px;height:26px;margin-left:-48px;background:rgba(244,234,214,.55);transform:rotate(-4deg);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.pol figcaption{font-family:var(--hand);font-weight:700;font-size:1.7rem;line-height:1.05;padding:12px 4px 16px;text-align:center}
+.pol figcaption small{display:block;font-weight:500;font-size:1.15rem;opacity:.7}
+.pol.drop{animation:drop .9s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes drop{0%{transform:translateY(-140px) rotate(calc(var(--r) - 16deg));opacity:0}55%{transform:translateY(10px) rotate(calc(var(--r) + 3deg));opacity:1}78%{transform:translateY(-4px) rotate(calc(var(--r) - 1deg))}100%{transform:translateY(0) rotate(var(--r))}}
+.panel{grid-template-columns:minmax(200px,260px) minmax(0,1.15fr) minmax(0,1fr)!important}
+@media (max-width:1000px){.panel{grid-template-columns:minmax(180px,230px) minmax(0,1fr)!important}.panel>div:last-child{grid-column:1/-1}}
+@media (max-width:620px){.panel{grid-template-columns:1fr!important}}
+
+/* ---------- Плеер ---------- */
+.tracks li{display:flex;align-items:center;gap:4px}
+.trk{flex:1;min-width:0;display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;text-align:left;border:0;background:transparent;padding:7px 8px;border-radius:10px}
+.trk:hover{background:rgba(255,255,255,.06)}
+.trk .pl{width:26px;height:26px;border-radius:50%;background:var(--c,var(--brass));display:grid;place-items:center}
+.trk .pl::before{content:"";border-left:8px solid var(--night);border-top:5px solid transparent;border-bottom:5px solid transparent;margin-left:2px}
+.trk.playing{background:rgba(231,174,69,.14)}
+.trk.playing .pl::before{border:0;width:8px;height:9px;margin:0;background:linear-gradient(90deg,var(--night) 0 3px,transparent 3px 5px,var(--night) 5px)}
+.trk .t{min-width:0}.trk .t b{font-weight:500}.trk .t small{color:var(--mute)}
+.trk .y{font-variant-numeric:tabular-nums;color:var(--mute);font-size:.85rem}
+.ext{flex:0 0 auto;color:var(--mute);text-decoration:none;padding:6px 8px;border-radius:8px;font-size:.9rem}
+.ext:hover{color:var(--cream);background:rgba(255,255,255,.06)}
+.playall{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--c,var(--brass));background:transparent;border-radius:999px;padding:6px 14px;font-size:.85rem;font-weight:700;justify-self:start}
+.playall .ico{width:0;height:0;border-left:9px solid var(--c,var(--brass));border-top:6px solid transparent;border-bottom:6px solid transparent}
+.playall:hover{background:rgba(255,255,255,.06)}
+.dock{position:fixed;right:16px;bottom:16px;z-index:50;width:380px;max-width:calc(100% - 32px);background:#1b1736;border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.6);overflow:hidden}
+.dock[hidden]{display:none}
+#ytwrap{position:relative;aspect-ratio:16/9;min-height:200px;background:#000}
+#ytwrap iframe,#ytwrap #ytp{position:absolute;inset:0;width:100%;height:100%;border:0}
+.dock-info{padding:12px 14px;display:grid;gap:4px}
+.dock-info .now{font-family:var(--display);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
+.dock-info b{font-weight:700;line-height:1.25}
+.dock-info small{color:var(--mute)}
+.dock-ctl{display:flex;align-items:center;gap:6px;margin-top:6px}
+.dock-ctl button,.dock-ctl a{border:1px solid var(--line);background:var(--ink2);border-radius:10px;padding:6px 10px;font-size:.9rem;color:var(--cream);text-decoration:none}
+.dock-ctl button:hover,.dock-ctl a:hover{border-color:var(--brass)}
+.dock-ctl .pos{margin-left:auto;color:var(--mute);font-size:.82rem;font-variant-numeric:tabular-nums}
+.dnote{font-size:.78rem;color:var(--mute);margin:4px 0 0}
+body.docked footer{padding-bottom:340px}
+@media (max-width:620px){.dock{right:0;bottom:0;max-width:100%;width:100%;border-radius:16px 16px 0 0}}
+
+/* ---------- Индейцы Марди Гра ---------- */
+.mgi{max-width:1180px;margin:56px auto 0;padding:0 24px;scroll-margin-top:80px;display:grid;gap:28px}
+.mgi-hero{position:relative;border-radius:26px;overflow:hidden;padding:40px 32px;background:
+ radial-gradient(90% 120% at 100% 0%,rgba(236,95,134,.28),transparent 60%),radial-gradient(80% 120% at 0% 100%,rgba(70,191,163,.22),transparent 60%),#1b1638;border:1px solid var(--line);display:grid;gap:14px}
+.mgi-hero h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,5vw,3.6rem);line-height:1;margin:0;text-wrap:balance}
+.mgi-hero h2 em{font-style:normal;color:var(--rose)}
+.mgi-hero p{margin:0;max-width:68ch}
+.mgi-hero .feathers{position:absolute;right:-30px;top:-20px;width:300px;height:300px;opacity:.35;pointer-events:none}
+.mgi h3.sec{font-family:var(--display);font-weight:600;font-size:1.3rem;margin:0}
+.mgi .grid2{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:start}
+.roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.role{border:1px solid var(--line);border-top:4px solid var(--rose);border-radius:14px;padding:12px 14px;background:rgba(0,0,0,.15)}
+.role:nth-child(3n+2){border-top-color:var(--jade)}.role:nth-child(3n){border-top-color:var(--brass)}
+.role b{display:block;font-family:var(--display);font-weight:600}
+.role span{display:block;color:var(--mute);font-size:.82rem}
+.role p{margin:6px 0 0;font-size:.9rem;line-height:1.4}
+.days{display:grid;gap:10px}
+.day{border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:rgba(0,0,0,.15)}
+.day span{font-family:var(--display);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+.day b{display:block;font-family:var(--display);font-weight:600;font-size:1.05rem}
+.day p{margin:4px 0 0;font-size:.92rem}
+.tootie{border:1px solid var(--brass);border-radius:20px;padding:22px 24px;background:rgba(231,174,69,.07);display:grid;gap:10px}
+.tootie .kick{font-family:var(--display);font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--brass)}
+.tootie h3{margin:0;font-family:var(--display);font-weight:600;font-size:1.4rem}
+.tootie p{margin:0;max-width:72ch}
+.mline{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.mgi .mline li{display:grid;grid-template-columns:64px 1fr 40px;gap:12px;align-items:center;padding:8px 10px;border-radius:12px}
+.mgi .mline li:hover{background:rgba(255,255,255,.04)}
+.mgi .mline .yr{font-family:var(--display);font-weight:600;color:var(--rose);font-variant-numeric:tabular-nums}
+.mgi .mline p{margin:0;font-size:.95rem}
+.mini-play{grid-template-columns:28px!important;padding:4px!important;justify-self:end}
+.tribes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.tribes li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:rgba(0,0,0,.15)}
+.tribes b{display:block;font-family:var(--display);font-weight:600;font-size:.95rem}
+.tribes span{color:var(--mute);font-size:.85rem}
+.mcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:18px}
+.mcard{border:1px solid var(--line);border-radius:22px;padding:22px 18px 16px;background:rgba(0,0,0,.18);display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px 18px;align-items:start}
+.mtracks{grid-column:1/-1;display:grid;gap:6px;border-top:1px solid var(--line);padding-top:12px}
+.mtracks .tracks{margin:0;padding:0;list-style:none}
+.mcard .pol{max-width:130px;padding:8px 8px 0}
+.mcard .pol figcaption{font-size:1.15rem;padding:8px 2px 10px}
+.mcard .pol figcaption small{font-size:.9rem}
+.mcard .pol::before{width:60px;margin-left:-30px;height:18px}
+.mbody{display:grid;gap:8px;min-width:0}
+.mbody .meta{font-family:var(--display);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.mbody h3{margin:0;font-family:var(--display);font-weight:600;font-size:1.2rem}
+.mbody p{margin:0;font-size:.9rem;line-height:1.45}
+.mbody .tracks{margin-top:2px}
+.tomap{justify-self:start;border:0;background:transparent;color:var(--mute);font-size:.82rem;padding:2px 0;text-decoration:underline}
+.chip.mgi-chip{background:linear-gradient(135deg,rgba(236,95,134,.25),rgba(70,191,163,.2));border-color:var(--rose);text-decoration:none;color:var(--cream)}
+.credit{display:block;font-family:var(--body);font-size:.62rem;font-weight:400;opacity:.6;margin-top:4px}
+.ph img.real{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+@media (max-width:900px){.mgi .grid2{grid-template-columns:1fr}}
+@media (max-width:520px){.mcards{grid-template-columns:1fr}.mcard{grid-template-columns:100px minmax(0,1fr)}.mcard .pol{max-width:100px}}
+
+/* ---------- Список музыкантов по эпохам ---------- */
+.roster{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.rgroup{border:1px solid var(--line);border-top:3px solid var(--c);border-radius:14px;padding:10px 8px;background:rgba(0,0,0,.14);display:grid;gap:6px;align-content:start}
+.rhead{font-family:var(--display);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--c);padding:0 4px;min-height:2.6em}
+.rhead small{display:block;color:var(--mute);letter-spacing:0;text-transform:none;font-family:var(--body);font-size:.75rem;margin-top:2px}
+.rlist{display:grid;gap:1px}
+.ros{display:flex;align-items:center;gap:8px;border:0;background:transparent;padding:3px 4px;border-radius:8px;text-align:left;min-width:0;font-size:.84rem;line-height:1.15;color:var(--cream)}
+.ros:hover{background:rgba(255,255,255,.07)}
+.ros[aria-pressed="true"]{background:rgba(231,174,69,.16);box-shadow:inset 0 0 0 1px var(--brass)}
+.rph{flex:0 0 32px;width:32px;height:32px;border-radius:4px;overflow:hidden;background:var(--paper);padding:2px;box-shadow:0 2px 5px rgba(0,0,0,.35)}
+.rph .ph{width:100%;height:100%;aspect-ratio:auto}
+.rph .ph::after{box-shadow:none;background:none}
+.rph .ini2{display:none}
+.rn{min-width:0}
+@media (max-width:1000px){.roster{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.roster{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){
+  .slide{grid-template-columns:1fr;gap:20px}
+  .hero{padding-top:44px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important}
+  .track{scroll-behavior:auto}
+}
+</style>
+<script src="tracks.js"></script>
+<script src="photos.js"></script>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="kicker">Музыкальный гид · 1718 — сегодня</div>
+    <h1>Звук <em>Нового</em><br>Орлеана</h1>
+    <p class="lede">Триста лет музыки одного города в одиннадцати главах: от барабанов Конго-сквер до Джона Батиста. Музыка играет прямо на странице: нажмите на любую песню или включите главу целиком. Ниже — раздел об индейцах Марди Гра и карта музыкантов: кто у кого учился и с кем играл.</p>
+    <div class="hero-actions">
+      <button class="btn primary" id="film" type="button"><span class="ico"></span><span class="lbl">Смотреть как слайд-шоу</span></button>
+      <button class="btn" id="startBtn" type="button">Листать главы</button>
+      <a class="btn" href="#mgi">Индейцы Марди Гра ↓</a>
+      <a class="btn" href="#people">Карта музыкантов ↓</a>
+    </div>
+  </div>
+</header>
+
+<nav class="years" aria-label="Годы">
+  <div class="years-in" id="chips"></div>
+</nav>
+
+<main class="stage" id="stage">
+  <div class="track" id="track" tabindex="0" aria-label="Главы по годам"></div>
+  <div class="nav">
+    <button class="arrow" id="prev" type="button" aria-label="Предыдущая глава">←</button>
+    <span class="count" id="count">1 / 11</span>
+    <button class="arrow" id="next" type="button" aria-label="Следующая глава">→</button>
+  </div>
+</main>
+
+<section class="mgi" id="mgi" aria-labelledby="mgi-h">
+  <div class="mgi-hero">
+    <svg class="feathers" viewBox="0 0 300 300" aria-hidden="true">
+      <g transform="translate(150 280)">
+        <ellipse rx="22" ry="120" cy="-120" fill="#ec5f86" transform="rotate(-60)"/><ellipse rx="22" ry="120" cy="-120" fill="#e7ae45" transform="rotate(-30)"/>
+        <ellipse rx="22" ry="120" cy="-120" fill="#46bfa3"/><ellipse rx="22" ry="120" cy="-120" fill="#e7ae45" transform="rotate(30)"/><ellipse rx="22" ry="120" cy="-120" fill="#ec5f86" transform="rotate(60)"/>
+      </g>
+    </svg>
+    <div class="kicker">Black Masking Indians · с 1880-х</div>
+    <h2 id="mgi-h">Индейцы <em>Марди Гра</em></h2>
+    <p>Чернокожие жители Нового Орлеана, которые выходят на улицы в огромных расшитых костюмах из бисера и перьев. Племенами командуют вожди, Биг Чифы, а у каждого участника своя роль. Музыка индейцев — барабаны, бубны, клич и ответ — стала одним из корней новоорлеанского фанка.</p>
+    <p>Архивные свидетельства ведут традицию к 1880-м, когда Бекате Батист из Седьмого округа основал племя Creole Wild West. Есть версия, что толчком стало шоу Буффало Билла «Дикий Запад», которое зимовало в городе в 1884–1885 годах. Исследователи также связывают музыку и бисерные узоры с западноафриканскими традициями. Сегодня в городе больше сорока племён.</p>
+    <button id="mgiPlay" type="button"></button>
+  </div>
+
+  <div class="grid2">
+    <div style="display:grid;gap:12px"><h3 class="sec">Кто есть кто в племени</h3><div class="roles" id="mgiRoles"></div></div>
+    <div style="display:grid;gap:12px"><h3 class="sec">Когда выходят индейцы</h3><div class="days" id="mgiDays"></div>
+      <p style="margin:0;font-size:.92rem;color:var(--mute)">Костюм шьют вручную почти целый год: бисер, перья, стразы, бархат. На улице его показывают всего несколько дней.</p></div>
+  </div>
+
+  <div class="tootie">
+    <div class="kick">Вождь вождей</div>
+    <h3>Аллисон «Тути» Монтана, 1922–2005</h3>
+    <p>Больше пятидесяти лет выходил в костюме, долгие годы был Биг Чифом племени Yellow Pocahontas, и все племена признавали его «вождём вождей». При нём столкновения племён на улицах превратились из драк в состязание красоты костюмов. В 1987 году Национальный фонд искусств США наградил его как мастера народного искусства.</p>
+    <p>27 июня 2005 года он выступал в городском совете против жестокого обращения полиции с индейцами в ночь Святого Иосифа и умер прямо во время речи.</p>
+  </div>
+
+  <div class="grid2">
+    <div style="display:grid;gap:12px"><h3 class="sec">Песни индейцев на пластинках</h3><ol class="mline" id="mgiLine"></ol></div>
+    <div style="display:grid;gap:12px"><h3 class="sec">Племена</h3><ul class="tribes" id="mgiTribes"></ul>
+      <p style="margin:0;font-size:.92rem;color:var(--mute)">«Indian Red» — песня-молитва, которой племена открывают и закрывают свой выход. Её версия есть в подборке выше.</p></div>
+  </div>
+
+  <div style="display:grid;gap:14px"><h3 class="sec">Голоса индейцев: исполнители</h3><div class="mcards" id="mgiCards"></div></div>
+</section>
+
+<section class="people" id="people" aria-labelledby="people-h">
+  <div class="people-head">
+    <div class="kicker">Кто с кем играл</div>
+    <h2 id="people-h">Карта музыкантов</h2>
+    <p>Выберите музыканта в списке или нажмите на кружок на карте, чтобы прочитать о нём, послушать его записи и увидеть связи. Линии соединяют учителей и учеников, партнёров по записям, продюсеров и артистов. На карте 54 музыканта и группы, её можно прокручивать вбок.</p>
+  </div>
+  <div class="roster" id="roster" aria-label="Музыканты по эпохам"></div>
+  <div class="net-wrap">
+    <div class="net"><svg id="net" viewBox="0 0 1800 860" role="group" aria-label="Связи между музыкантами"></svg></div>
+    <div class="panel" id="panel" aria-live="polite"></div>
+  </div>
+</section>
+
+<div class="dock" id="dock" hidden role="region" aria-label="Плеер">
+  <div id="ytwrap"><div id="ytp"></div></div>
+  <div class="dock-info">
+    <div class="now">Сейчас играет</div>
+    <b id="dTitle"></b><small id="dArtist"></small>
+    <div class="dock-ctl">
+      <button id="dPrev" type="button" aria-label="Предыдущий трек">⏮</button>
+      <button id="dNext" type="button" aria-label="Следующий трек">⏭</button>
+      <a id="dExt" href="#" target="_blank" rel="noopener">YouTube ↗</a>
+      <button id="dClose" type="button" aria-label="Закрыть плеер">✕</button>
+      <span class="pos" id="dPos"></span>
+    </div>
+    <p class="dnote" id="dNote">YouTube просит подтвердить, что вы не бот? Войдите в свой аккаунт YouTube в этом браузере и обновите страницу. Или откройте трек кнопкой «YouTube ↗».</p>
+  </div>
+</div>
+
+<footer>
+  <p>Записи встроены с YouTube и принадлежат их владельцам. Кнопка ↗ открывает запись на самом YouTube. Если плеер не загружается, обычно помогает открыть запись там.</p>
+  <p>Перелистывать главы можно стрелками ← → на клавиатуре. На карте музыкантов линии показывают только задокументированные связи: учёба, совместные записи, продюсирование.</p>
+</footer>
+
+<script>
+/* ---------- Иллюстрации ---------- */
+const note=(x,y,c,o=1)=>`<g opacity="${o}"><ellipse cx="${x}" cy="${y}" rx="9" ry="6.5" transform="rotate(-22 ${x} ${y})" fill="${c}"/><rect x="${x+6.5}" y="${y-34}" width="3" height="34" fill="${c}"/><path d="M${x+9.5} ${y-34}q12 6 8 18" stroke="${c}" stroke-width="3" fill="none"/></g>`;
+const ground=`<path d="M0 278H400" stroke="var(--line)" stroke-width="2"/>`;
+function spiral(cx,cy,turns,r){let d="";for(let i=0;i<=turns*60;i++){const a=i/60*Math.PI*2,rr=r*i/(turns*60);d+=(i?"L":"M")+(cx+Math.cos(a)*rr).toFixed(1)+" "+(cy+Math.sin(a)*rr*.8).toFixed(1)}return d}
+function feathers(){let s="";const cols=["var(--rose)","var(--brass)","var(--jade)","var(--cream)","var(--rose)","var(--brass)","var(--jade)","var(--brass)","var(--rose)"];
+  for(let i=0;i<9;i++){const a=-80+i*20;s+=`<g transform="rotate(${a} 200 240)"><ellipse cx="200" cy="130" rx="20" ry="92" fill="${cols[i]}" opacity=".92"/><path d="M200 46V236" stroke="var(--night)" stroke-width="2" opacity=".5"/></g>`}
+  for(let i=0;i<11;i++){const a=(-90+i*18)*Math.PI/180;s+=`<circle cx="${200+Math.cos(a+Math.PI/2*0)*0+Math.sin((i-5)*0.28)*86}" cy="${248-Math.cos((i-5)*0.28)*28}" r="7" fill="${i%2?"var(--cream)":"var(--jade)"}"/>`}
+  return s}
+function keys(){let s="";for(let i=0;i<15;i++)s+=`<rect x="${12+i*25.5}" y="196" width="23.5" height="86" rx="3" fill="var(--cream)"/>`;
+  [0,1,3,4,5,7,8,10,11,12].forEach(i=>{s+=`<rect x="${29+i*25.5}" y="196" width="15" height="52" rx="2" fill="var(--night)"/>`});return s}
+function grooves(cx,cy,r1,r2,n){let s="";for(let i=0;i<n;i++)s+=`<circle cx="${cx}" cy="${cy}" r="${r1+(r2-r1)*i/(n-1)}" fill="none" stroke="#000" stroke-opacity=".35"/>`;return s}
+function pads(){let s="";const lit={1:"var(--rose)",6:"var(--jade)",8:"var(--rose)",11:"var(--brass)",13:"var(--jade)"};
+  for(let r=0;r<4;r++)for(let c=0;c<4;c++){const i=r*4+c;s+=`<rect x="${226+c*40}" y="${110+r*40}" width="32" height="32" rx="7" fill="${lit[i]||"#2c2655"}"${lit[i]?' class="float" style="animation-duration:'+(1.2+c*.3)+'s"':''}/>`}return s}
+function house(x,c,h){return `<g><rect x="${x}" y="${278-h}" width="92" height="${h}" fill="${c}"/><path d="M${x-6} ${278-h}L${x+46} ${236-h}L${x+98} ${278-h}Z" fill="${c}" opacity=".8"/><rect x="${x+14}" y="${300-h}" width="22" height="40" fill="var(--night)" opacity=".55"/><rect x="${x+56}" y="${300-h}" width="22" height="40" fill="var(--night)" opacity=".55"/><path d="M${x-4} ${352-h}H${x+96}M${x-4} ${366-h}H${x+96}" stroke="var(--cream)" stroke-width="2"/>${[0,1,2,3,4,5,6,7,8,9,10].map(k=>`<path d="M${x-4+k*10} ${352-h}V${366-h}" stroke="var(--cream)" stroke-width="1.5"/>`).join("")}</g>`}
+
+const ART={
+congo:()=>`<circle cx="310" cy="70" r="40" fill="var(--brass)" opacity=".22"/>
+ <path d="M58 280C70 220 60 170 82 118" stroke="#2f6b5f" stroke-width="12" fill="none"/>
+ <circle cx="70" cy="96" r="54" fill="var(--jade)" opacity=".28"/><circle cx="118" cy="74" r="40" fill="var(--jade)" opacity=".22"/><circle cx="40" cy="70" r="34" fill="var(--jade)" opacity=".2"/>
+ <ellipse cx="200" cy="160" rx="60" ry="18" fill="none" stroke="var(--cream)" stroke-width="2" class="pulse"/>
+ <ellipse cx="200" cy="160" rx="60" ry="18" fill="none" stroke="var(--rose)" stroke-width="2" class="pulse" style="animation-delay:-1.2s"/>
+ <path d="M158 160L242 160L230 272L170 272Z" fill="var(--rose)"/><ellipse cx="200" cy="160" rx="42" ry="12" fill="var(--cream)"/>
+ <polyline points="160,170 174,262 188,170 202,262 216,170 230,262 240,172" fill="none" stroke="var(--cream)" stroke-width="2.5"/>
+ <path d="M262 200L318 200L310 274L270 274Z" fill="var(--brass)"/><ellipse cx="290" cy="200" rx="28" ry="8" fill="var(--cream)"/>
+ <polyline points="266,208 278,268 290,208 302,268 314,208" fill="none" stroke="var(--night)" stroke-width="2"/>
+ ${ground}`,
+brass:()=>`<g class="float"><path d="M226 112Q296 20 372 112Z" fill="var(--rose)"/>
+ <path d="M226 112q12 10 24 0q12 10 24 0q12 10 24 0q12 10 24 0q12 10 24 0q12 10 24 0" fill="none" stroke="var(--brass)" stroke-width="3"/>
+ <path d="M299 112V210q0 14-12 14" stroke="var(--cream)" stroke-width="4" fill="none"/><circle cx="299" cy="54" r="5" fill="var(--brass)"/></g>
+ <circle cx="150" cy="200" r="58" fill="none" stroke="var(--brass)" stroke-width="16"/>
+ <circle cx="130" cy="112" r="62" fill="var(--brass)"/><circle cx="130" cy="112" r="46" fill="#b07a22"/><circle cx="130" cy="112" r="30" fill="#5a3d12"/>
+ <rect x="178" y="178" width="12" height="38" rx="3" fill="var(--cream)"/><rect x="196" y="178" width="12" height="38" rx="3" fill="var(--cream)"/><rect x="214" y="178" width="12" height="38" rx="3" fill="var(--cream)"/>
+ ${note(330,250,"var(--cream)",.9)}${note(40,240,"var(--jade)",.8)}${ground}`,
+jazz:()=>`<circle cx="330" cy="86" r="70" fill="var(--brass)" opacity=".16" class="pulse" style="animation-duration:4s"/>
+ <path d="M330 278V96" stroke="var(--cream)" stroke-width="6"/><path d="M308 96H352L344 66H316Z" fill="var(--cream)"/><rect x="316" y="72" width="28" height="22" fill="var(--brass)"/>
+ <path d="M30 120Q100 168 30 216L176 176V160Z" fill="var(--brass)"/><rect x="170" y="158" width="118" height="20" rx="8" fill="var(--brass)"/>
+ <rect x="200" y="132" width="12" height="28" rx="3" fill="var(--cream)"/><rect x="222" y="132" width="12" height="28" rx="3" fill="var(--cream)"/><rect x="244" y="132" width="12" height="28" rx="3" fill="var(--cream)"/>
+ <rect x="286" y="162" width="18" height="12" rx="3" fill="var(--cream)"/>
+ <g class="float">${note(120,90,"var(--jade)")}${note(176,66,"var(--rose)")}${note(232,96,"var(--cream)",.8)}</g>${ground}`,
+armstrong:()=>`<g class="spin" style="animation-duration:5s"><circle cx="96" cy="104" r="64" fill="#0d0b1c"/>${grooves(96,104,30,62,8)}<circle cx="96" cy="104" r="24" fill="var(--rose)"/><circle cx="96" cy="104" r="4" fill="var(--night)"/><path d="M84 96h24" stroke="var(--cream)" stroke-width="2"/></g>
+ <rect x="168" y="208" width="150" height="70" rx="6" fill="#8a5a1f"/><rect x="178" y="218" width="130" height="50" rx="4" fill="none" stroke="var(--brass)" stroke-width="2"/>
+ <ellipse cx="243" cy="208" rx="70" ry="10" fill="#0d0b1c"/>
+ <path d="M226 200L236 192Q286 150 318 40Q382 92 372 152Q300 168 246 204Z" fill="var(--brass)"/><path d="M318 40Q382 92 372 152Q350 120 318 40Z" fill="#b07a22"/>
+ ${note(150,70,"var(--cream)",.85)}${ground}`,
+rnb:()=>`<g class="spin" style="animation-duration:3s"><circle cx="282" cy="104" r="78" fill="#0d0b1c"/>${grooves(282,104,34,76,9)}<circle cx="282" cy="104" r="30" fill="var(--brass)"/><circle cx="282" cy="104" r="11" fill="var(--ink2)"/></g>
+ ${keys()}
+ <g class="float">${note(60,110,"var(--rose)")}${note(120,80,"var(--jade)")}${note(170,130,"var(--cream)",.8)}</g>`,
+soul:()=>`${[0,1,2].map(i=>`<path d="M${130-i*26} ${70-i*6}Q${100-i*30} 120 ${130-i*26} ${170+i*6}" fill="none" stroke="var(--rose)" stroke-width="4" opacity="${.9-i*.25}"/><path d="M${270+i*26} ${70-i*6}Q${300+i*30} 120 ${270+i*26} ${170+i*6}" fill="none" stroke="var(--jade)" stroke-width="4" opacity="${.9-i*.25}"/>`).join("")}
+ <rect x="160" y="40" width="80" height="132" rx="40" fill="var(--brass)"/>
+ ${[0,1,2,3,4,5,6].map(i=>`<path d="M168 ${70+i*12}H232" stroke="#6b4a14" stroke-width="3"/>`).join("")}
+ <rect x="186" y="172" width="28" height="18" fill="var(--cream)"/><path d="M200 190V268" stroke="var(--cream)" stroke-width="6"/><ellipse cx="200" cy="272" rx="52" ry="8" fill="var(--cream)"/>`,
+funk:()=>`<circle cx="200" cy="140" r="120" fill="var(--rose)" opacity=".1" class="pulse" style="animation-duration:3.2s"/>${feathers()}
+ <rect x="150" y="236" width="100" height="44" rx="8" fill="var(--ink2)" stroke="var(--brass)" stroke-width="3"/>
+ ${[0,1,2,3,4].map(i=>`<circle cx="${166+i*17}" cy="258" r="5" fill="${["var(--rose)","var(--jade)","var(--brass)","var(--jade)","var(--rose)"][i]}"/>`).join("")}`,
+newbrass:()=>`<circle cx="100" cy="196" r="66" fill="none" stroke="var(--brass)" stroke-width="18"/>
+ <path d="M132 150Q180 70 250 60" stroke="var(--brass)" stroke-width="22" fill="none"/>
+ <circle cx="282" cy="108" r="86" fill="var(--brass)"/><circle cx="282" cy="108" r="68" fill="#b07a22"/><circle cx="282" cy="108" r="44" fill="#5a3d12"/><circle cx="282" cy="108" r="20" fill="#2a1b07"/>
+ <g class="float"><path d="M20 70Q60 20 100 70Z" fill="var(--jade)"/><path d="M60 70V120" stroke="var(--cream)" stroke-width="3"/>
+ <path d="M150 230q14-18 30 0q-8 22-30 0Z" fill="var(--cream)" opacity=".8"/></g>${note(220,250,"var(--rose)")}${ground}`,
+bounce:()=>`<rect x="40" y="70" width="150" height="208" rx="10" fill="#0d0b1c" stroke="var(--line)" stroke-width="2"/>
+ <circle cx="115" cy="122" r="34" fill="#2c2655"/><circle cx="115" cy="122" r="14" fill="var(--jade)" class="pulse" style="animation-duration:.6s"/><circle cx="115" cy="122" r="10" fill="#3a335f"/>
+ <circle cx="115" cy="218" r="46" fill="#2c2655"/><circle cx="115" cy="218" r="20" fill="var(--rose)" class="pulse" style="animation-duration:.6s;animation-delay:-.3s"/><circle cx="115" cy="218" r="14" fill="#3a335f"/>
+ ${pads()}${ground}`,
+katrina:()=>`<path d="${spiral(250,96,3.2,96)}" fill="none" stroke="var(--mute)" stroke-width="5" stroke-linecap="round" opacity=".7" class="spin" style="animation-duration:14s"/>
+ <path d="M48 196H132V158L90 126L48 158Z" fill="var(--cream)" opacity=".92"/><rect x="80" y="168" width="20" height="28" fill="var(--night)"/>
+ <path d="M56 196V236M124 196V236" stroke="var(--cream)" stroke-width="5"/>
+ ${[0,1,2].map(i=>`<path d="M0 ${228+i*18}q25-12 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0" fill="none" stroke="var(--jade)" stroke-width="3" opacity="${.8-i*.2}"/>`).join("")}
+ ${note(180,190,"var(--brass)",.9)}`,
+today:()=>`<path d="M60 0L140 220H-20Z" fill="var(--brass)" opacity=".08"/><path d="M340 0L420 220H260Z" fill="var(--rose)" opacity=".08"/>
+ ${house(20,"#4a4380",150)}${house(152,"#2f6b5f",170)}${house(284,"#7a3552",150)}
+ <g class="float"><path d="M60 230H300" stroke="var(--brass)" stroke-width="7" stroke-linecap="round"/><path d="M90 252H280" stroke="var(--brass)" stroke-width="7" stroke-linecap="round"/>
+ <path d="M300 230q16 11 0 22" stroke="var(--brass)" stroke-width="7" fill="none"/><path d="M40 216L76 241L40 266Z" fill="var(--brass)"/></g>`
+};
+
+/* ---------- Главы ---------- */
+const yt=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q);
+const ERAS=[
+{id:"congo",year:"1718",range:"1718 – 1860",label:"Конго-сквер",c:"var(--rose)",
+ title:"Конго-сквер и креольская опера",
+ text:["Город основан французами в 1718 году и с первых лет живёт на перекрёстке Франции, Испании, Африки и Карибов. По воскресеньям порабощённые африканцы собирались на Конго-сквер и танцевали бамбулу и калинду под барабаны. Больше нигде в Северной Америке африканские ритмы не звучали так открыто.","В это же время Новый Орлеан становится оперной столицей страны. Креольский пианист Луи Моро Готшалк вплетает ритмы площади в салонную музыку."],
+ facts:[["1718","основание города"],["1796","первая опера в США"],["1819","Латроб описывает танцы на площади"],["1859","Французский оперный театр"]],
+ songs:[["Луи Моро Готшалк","Bamboula","1840-е","Gottschalk Bamboula"],["Луи Моро Готшалк","Le Bananier","1840-е","Gottschalk Le Bananier"],["Барабаны Конго-сквер","современная реконструкция","","Congo Square drum circle New Orleans"]],
+ beat:{bpm:104,sw:0,k:"x.......x.......",t:"x..x..x.x..x..x.",s:"....x.......x..x",bell:"x..x..x...x.x..."}},
+{id:"brass",year:"1865",range:"1865 – 1895",label:"Брасс-бэнды",c:"var(--brass)",
+ title:"Духовые оркестры и «вторая линия»",
+ text:["После Гражданской войны в городе осталось много дешёвых армейских духовых инструментов. Чернокожие и креольские музыканты собирают оркестры для парадов, пикников и похорон, которые устраивали общества взаимопомощи.","Так рождаются джазовые похороны: на кладбище идут медленно, под гимн, а обратно весело и в пляс. Толпу, которая танцует за оркестром с зонтиками и платками, называют «второй линией» (second line)."],
+ facts:[["1865","конец Гражданской войны"],["1880-е","оркестры Excelsior и Onward"],["1890-е","регтайм в барах и салунах"]],
+ songs:[["Традиционный гимн","Just a Closer Walk with Thee","","Just a Closer Walk with Thee New Orleans brass band"],["Традиционная","Didn't He Ramble","","Didn't He Ramble New Orleans brass band"],["Традиционная","When the Saints Go Marching In","","When the Saints Go Marching In New Orleans brass band"]],
+ beat:{bpm:112,sw:0,root:41,k:"x.......x.......",s:"....x.x.....x.x.",bass:"0.......7.......",horn:"....x.......x...",chord:[0,4,7]}},
+{id:"jazz",year:"1895",range:"1895 – 1917",label:"Рождение джаза",c:"var(--jade)",
+ title:"Бадди Болден и Сторивилл",
+ text:["Корнетист Бадди Болден играл блюз и госпел громко, свободно и с импровизацией. Его считают первым джазменом, хотя ни одной его записи не сохранилось. В 1897 году открывается квартал Сторивилл, и молодые музыканты находят там работу каждую ночь.","В 1917 году новоорлеанский Original Dixieland Jass Band записывает в Нью-Йорке первую джазовую пластинку. В том же году Сторивилл закрывают, и музыканты разъезжаются на север."],
+ facts:[["~1895","оркестр Болдена"],["1897","открытие Сторивилла"],["1917","первая джазовая пластинка"],["1917","Сторивилл закрыт"]],
+ songs:[["Original Dixieland Jass Band","Livery Stable Blues","1917","Original Dixieland Jass Band Livery Stable Blues"],["Original Dixieland Jass Band","Tiger Rag","1918","Original Dixieland Jass Band Tiger Rag 1918"],["Джелли Ролл Мортон","Buddy Bolden's Blues","1939","Jelly Roll Morton Buddy Bolden's Blues"]],
+ beat:{bpm:120,sw:.2,root:39,k:"x.......x.......",s:"....x.......x...",h:"x.x.x.x.x.x.x.x.",bass:"0.......7.......",horn:"x.....x.....x...",chord:[0,4,7,10]}},
+{id:"armstrong",year:"1923",range:"1918 – 1930",label:"Армстронг",c:"var(--brass)",
+ title:"Эпоха Армстронга",
+ text:["Новоорлеанцы увозят джаз в Чикаго. Кинг Оливер зовёт к себе молодого Луи Армстронга, и в 1923 году его Creole Jazz Band делает записи, которые до сих пор считаются эталоном коллективной импровизации.","В 1925–1928 годах Армстронг записывается со своими Hot Five и Hot Seven, и джаз из коллективной музыки становится искусством солиста. В эти же годы Джелли Ролл Мортон пишет первые продуманные джазовые аранжировки."],
+ facts:[["1918","Оливер уезжает в Чикаго"],["1922","Армстронг у Оливера"],["1923","записи Creole Jazz Band"],["1928","«West End Blues»"]],
+ songs:[["King Oliver's Creole Jazz Band","Dipper Mouth Blues","1923","King Oliver Dipper Mouth Blues 1923"],["Джелли Ролл Мортон","Black Bottom Stomp","1926","Jelly Roll Morton Black Bottom Stomp"],["Луи Армстронг","Potato Head Blues","1927","Louis Armstrong Potato Head Blues"],["Луи Армстронг","West End Blues","1928","Louis Armstrong West End Blues 1928"]],
+ beat:{bpm:150,sw:.3,root:41,k:"x...x...x...x...",h:"x...x.x.x...x.x.",bass:"0...4...7...9...",horn:"......x.......x.",chord:[0,4,9]}},
+{id:"rnb",year:"1949",range:"1945 – 1959",label:"R&B",c:"var(--rose)",
+ title:"Ритм-энд-блюз и рождение рок-н-ролла",
+ text:["В 1945 году Косимо Матасса открывает маленькую студию J&M на Рампарт-стрит. Здесь пианисты играют «румба-буги», смесь блюза с карибским ритмом, а барабанщик Эрл Палмер ставит тот самый бэкбит.","Песню Фэтса Домино «The Fat Man» (1949) часто называют одной из первых рок-н-ролльных пластинок. На студии записываются Ллойд Прайс и Литтл Ричард, а Профессор Лонгхэр на десятилетия вперёд задаёт фортепианный стиль города."],
+ facts:[["1945","студия J&M"],["1949","«The Fat Man»"],["1952","«Lawdy Miss Clawdy»"],["1955","«Tutti Frutti»"]],
+ songs:[["Фэтс Домино","The Fat Man","1949","Fats Domino The Fat Man"],["Профессор Лонгхэр","Tipitina","1953","Professor Longhair Tipitina"],["Литтл Ричард","Tutti Frutti","1955","Little Richard Tutti Frutti"],["Фэтс Домино","Blueberry Hill","1956","Fats Domino Blueberry Hill"]],
+ beat:{bpm:116,sw:.3,root:40,k:"x...x...x...x...",s:"....x.......x...",h:"x.x.x.x.x.x.x.x.",bass:"0..4..7.9..7..4.",horn:"x.x.x.x.x.x.x.x.",chord:[0,4,7,10],hl:1}},
+{id:"soul",year:"1961",range:"1960 – 1968",label:"Соул 60-х",c:"var(--jade)",
+ title:"Соул Аллена Туссена",
+ text:["Пианист, автор песен и продюсер Аллен Туссен становится главным архитектором новоорлеанского звука 60-х: лёгкого, игривого, с хитрыми партиями духовых. Его песни поют Ли Дорси, Ирма Томас и Эрни Кей-Доу.","В 1961 году «Mother-in-Law» Кей-Доу поднимается на первое место в чартах, и в том же году открывается Preservation Hall, где до сих пор каждый вечер играют традиционный джаз. В 1968 году Dr. John выпускает психоделический вуду-альбом «Gris-Gris»."],
+ facts:[["1961","«Mother-in-Law» — №1"],["1961","открыт Preservation Hall"],["1964","«Chapel of Love»"],["1968","«Gris-Gris»"]],
+ songs:[["Эрни Кей-Доу","Mother-in-Law","1961","Ernie K-Doe Mother-in-Law"],["Ирма Томас","Time Is on My Side","1964","Irma Thomas Time Is on My Side"],["The Dixie Cups","Iko Iko","1965","The Dixie Cups Iko Iko"],["Ли Дорси","Working in the Coal Mine","1966","Lee Dorsey Working in the Coal Mine"]],
+ beat:{bpm:100,sw:.1,root:43,k:"x......x..x.....",s:"....x.......x...",h:"x.x.x.x.x.x.x.x.",bass:"0......7..5...7.",horn:"....x.......x...",chord:[0,4,7]}},
+{id:"funk",year:"1969",range:"1965 – 1979",label:"Фанк",c:"var(--rose)",
+ title:"Фанк и индейцы Марди Гра",
+ text:["The Meters, бывшая ритм-секция Туссена, выходят на первый план. Их скупой «рваный» грув вырос из уличных парадных ритмов и потом стал одним из самых сэмплируемых в хип-хопе.","В 1970 году проходит первый Jazz & Heritage Festival. В 1976 году выходит альбом The Wild Tchoupitoulas: песни индейцев Марди Гра под аккомпанемент The Meters. Так называют чернокожие общины, которые шьют огромные карнавальные костюмы из перьев и бисера. Через год братья Невилл собирают The Neville Brothers."],
+ facts:[["1969","«Cissy Strut»"],["1970","первый Jazz Fest"],["1976","The Wild Tchoupitoulas"],["1977","The Neville Brothers"]],
+ songs:[["The Meters","Cissy Strut","1969","The Meters Cissy Strut"],["Dr. John","Right Place Wrong Time","1973","Dr. John Right Place Wrong Time"],["The Meters","Hey Pocky A-Way","1974","The Meters Hey Pocky A-Way"],["The Wild Tchoupitoulas","Brother John","1976","The Wild Tchoupitoulas Brother John"]],
+ beat:{bpm:96,sw:.12,root:40,k:"x..x..x...x..x..",s:"....x.....x.x...",h:"xxxxxxxxxxxxxxxx",bass:"0..0..a.0..3.5.."}},
+{id:"newbrass",year:"1977",range:"1977 – 1990",label:"Новый брасс",c:"var(--brass)",
+ title:"Новые брасс-бэнды и молодые львы джаза",
+ text:["Dirty Dozen Brass Band добавляет в уличный оркестр бибоп и фанк. В 1983 году братья Фрейзер собирают Rebirth Brass Band, громкий, танцевальный и хулиганский. С этих двух оркестров начинается современная сцена брасс-бэндов.","Тогда же трубач Уинтон Марсалис из музыкальной семьи Марсалисов становится лицом нового акустического джаза. В 1984 году он первым получает «Грэмми» одновременно за джаз и за классику."],
+ facts:[["1977","Dirty Dozen Brass Band"],["1982","дебют Уинтона Марсалиса"],["1983","Rebirth Brass Band"],["1984","две «Грэмми» Марсалиса"]],
+ songs:[["Dirty Dozen Brass Band","My Feet Can't Fail Me Now","1984","Dirty Dozen Brass Band My Feet Can't Fail Me Now"],["Уинтон Марсалис","Black Codes (From the Underground)","1985","Wynton Marsalis Black Codes From the Underground"],["Rebirth Brass Band","Do Whatcha Wanna","1991","Rebirth Brass Band Do Whatcha Wanna"]],
+ beat:{bpm:108,sw:.15,root:41,k:"x..x....x..x.x..",s:"..x.x.xx..x.x.x.",bass:"0..0..7.5..5.7..",horn:"x.......x..x....",chord:[0,4,7,10],hl:3}},
+{id:"bounce",year:"1991",range:"1991 – 2004",label:"Баунс",c:"var(--jade)",
+ title:"Баунс и южный хип-хоп",
+ text:["В 1991 году трек «Where Dey At» MC T Tucker и DJ Irv запускает баунс, местный хип-хоп с кричалками, построенный на сэмпле «Triggerman» из трека Show Boys «Drag Rap». Под него танцуют на блок-пати по всему городу.","Лейблы Cash Money (основан в 1991 году) и No Limit Мастера Пи превращают город в одну из столиц южного рэпа. Juvenile, Лил Уэйн и B.G. становятся известны по всей стране."],
+ facts:[["1991","«Where Dey At»"],["1991","Cash Money Records"],["1997","«Make 'Em Say Uhh!»"],["1998","«400 Degreez»"]],
+ songs:[["MC T Tucker & DJ Irv","Where Dey At","1991","MC T Tucker DJ Irv Where Dey At"],["Master P","Make 'Em Say Uhh!","1997","Master P Make Em Say Uhh"],["Juvenile","Ha","1998","Juvenile Ha 1998"]],
+ beat:{bpm:98,sw:0,root:36,k:"x..x..x...x.....",s:"....x.......x..x",h:"x.x.x.x.x.x.x.x.",bass:"0.........3.....",bl:6}},
+{id:"katrina",year:"2005",range:"2005 – 2009",label:"Катрина",c:"var(--mute)",
+ title:"Катрина и возвращение",
+ text:["29 августа 2005 года ураган «Катрина» и прорывы дамб затопили около 80% города. Тысячи музыкантов потеряли дома и инструменты, и их разбросало по всей стране.","Музыка стала способом вернуться. Гарри Конник-младший и Брэнфорд Марсалис строят «Музыкальную деревню», посёлок для музыкантов, а клубы на Френчмен-стрит открываются снова. Теренс Бланшар записывает реквием «A Tale of God's Will»."],
+ facts:[["2005","ураган «Катрина»"],["2006","Jazz Fest проходит снова"],["2007","«A Tale of God's Will»"],["2008","«Tha Carter III» Лил Уэйна"]],
+ songs:[["Луи Армстронг","Do You Know What It Means to Miss New Orleans","1947","Louis Armstrong Do You Know What It Means to Miss New Orleans"],["Теренс Бланшар","A Tale of God's Will (A Requiem for Katrina)","2007","Terence Blanchard A Tale of God's Will"],["Лил Уэйн","Tie My Hands","2008","Lil Wayne Tie My Hands"]],
+ beat:{bpm:64,sw:0,root:38,k:"x.......x.......",bell:"x...............",bass:"0.......3.......",horn:"x.......x.......",chord:[0,3,7],hl:7}},
+{id:"today",year:"2010",range:"2010 – сегодня",label:"Сегодня",c:"var(--brass)",
+ title:"Город, который снова звучит",
+ text:["Сериал HBO «Тримей» (2010) показал миру, как музыка держит город после катастрофы. Тромбонист Trombone Shorty смешивает брасс, фанк и рок, Big Freedia выводит баунс на мировые сцены, а Tank and the Bangas в 2017 году побеждают в конкурсе NPR Tiny Desk.","В 2022 году Джон Батист получает «Грэмми» за альбом года «We Are». А на Френчмен-стрит, как и сто лет назад, музыка звучит каждую ночь."],
+ facts:[["2010","«Тримей» и «Backatown»"],["2017","Tank and the Bangas"],["2018","городу 300 лет"],["2022","«Грэмми» Джону Батисту"]],
+ songs:[["Trombone Shorty","Hurricane Season","2010","Trombone Shorty Hurricane Season"],["Big Freedia","Explode","2014","Big Freedia Explode"],["Tank and the Bangas","Quick","2017","Tank and the Bangas Quick"],["Jon Batiste","Freedom","2021","Jon Batiste Freedom"]],
+ beat:{bpm:112,sw:.1,root:41,k:"x..x..x.x..x.x..",s:"....x..x....x.x.",h:"x.xxx.xxx.xxx.xx",bass:"0..0..7.5..3.5..",horn:"..x...x.x.....x.",chord:[0,4,7,10],hl:1}}
+];
+
+/* ---------- Музыканты ---------- */
+const BANDS=[
+ {x:20,w:280,t:"Ранний джаз",c:"var(--brass)"},
+ {x:310,w:340,t:"R&B · 1940–50-е",c:"var(--rose)"},
+ {x:660,w:390,t:"Соул, фанк, индейцы · 60–70-е",c:"var(--jade)"},
+ {x:1060,w:370,t:"Брасс и новый джаз · 70-е →",c:"var(--cream)"},
+ {x:1440,w:340,t:"Хип-хоп и баунс · 90-е →",c:"var(--violet)"}
+];
+const M={
+ ory:{name:"Кид Ори",ini:"КО",x:90,y:260,b:0,life:"1886–1973",role:"тромбон, бэндлидер",ch:"jazz",
+  bio:"Руководил одним из главных оркестров Нового Орлеана 1910-х. В разные годы у него играли Кинг Оливер и Луи Армстронг. Его тромбон слышен на записях Hot Five Армстронга и Red Hot Peppers Мортона.",
+  songs:[["Muskrat Ramble","Hot Five, 1926","Louis Armstrong Hot Five Muskrat Ramble 1926"],["Ory's Creole Trombone","1922","Kid Ory Ory's Creole Trombone 1922"]]},
+ oliver:{name:"Кинг Оливер",ini:"КОл",x:100,y:120,b:0,life:"1881–1938",role:"корнет, бэндлидер",ch:"armstrong",
+  bio:"Корнетист, которого в Новом Орлеане называли «королём». В 1918 году уехал в Чикаго, а в 1922-м позвал туда Армстронга второй трубой. Записи его Creole Jazz Band 1923 года — первые великие пластинки чёрного новоорлеанского джаза.",
+  songs:[["Dipper Mouth Blues","1923","King Oliver Dipper Mouth Blues 1923"],["Snake Rag","1923","King Oliver Snake Rag 1923"]]},
+ morton:{name:"Джелли Ролл Мортон",ini:"ДМ",x:200,y:380,b:0,life:"1890–1941",role:"фортепиано, композитор",ch:"armstrong",
+  bio:"Креольский пианист, называвший себя изобретателем джаза. Он преувеличивал, но первым стал записывать джаз как продуманную композицию с аранжировкой. В 1926–1927 годах записывался в Чикаго со своим ансамблем Red Hot Peppers.",
+  songs:[["Black Bottom Stomp","1926","Jelly Roll Morton Black Bottom Stomp"],["King Porter Stomp","1923","Jelly Roll Morton King Porter Stomp"]]},
+ armstrong:{name:"Луи Армстронг",ini:"ЛА",x:230,y:190,b:0,life:"1901–1971",role:"труба, вокал",ch:"armstrong",
+  bio:"Вырос в бедном районе Нового Орлеана и научился играть на корнете в приюте для мальчиков. Ученик Кинга Оливера. Записи Hot Five и Hot Seven 1925–1928 годов сделали джаз искусством солиста, а его голос и улыбка сделали джаз мировой музыкой.",
+  songs:[["West End Blues","1928","Louis Armstrong West End Blues 1928"],["What a Wonderful World","1967","Louis Armstrong What a Wonderful World"]]},
+ bechet:{name:"Сидни Беше",ini:"СБ",x:100,y:500,b:0,life:"1897–1959",role:"кларнет, сопрано-саксофон",ch:"jazz",
+  bio:"Первый великий джазовый солист на сопрано-саксофоне. В 1924 году записывался вместе с Армстронгом в ансамбле Clarence Williams' Blue Five. В 1950 году переехал во Францию и стал там звездой.",
+  songs:[["Petite Fleur","1952","Sidney Bechet Petite Fleur"],["Summertime","1939","Sidney Bechet Summertime 1939"]]},
+
+ bartholomew:{name:"Дейв Бартоломью",ini:"ДБ",x:400,y:130,b:1,life:"1918–2019",role:"труба, продюсер, автор песен",ch:"rnb",
+  bio:"Трубач и бэндлидер, ставший главным продюсером Нового Орлеана 1950-х. Вместе с Фэтсом Домино написал «The Fat Man», «Ain't That a Shame» и десятки других хитов. Продюсировал «Lawdy Miss Clawdy» Ллойда Прайса и «I Hear You Knocking» Смайли Льюиса.",
+  songs:[["The Monkey","1957","Dave Bartholomew The Monkey"],["Ain't That a Shame","Фэтс Домино, 1955","Fats Domino Ain't That a Shame"]]},
+ matassa:{name:"Косимо Матасса",ini:"КМ",x:455,y:250,b:1,life:"1926–2014",role:"звукоинженер, владелец студии J&M",ch:"rnb",
+  bio:"Владелец студии J&M, где записан почти весь новоорлеанский R&B 1950-х: Фэтс Домино, Литтл Ричард, Ллойд Прайс, Guitar Slim. Именно он познакомил Арта Рупа с лейбла Specialty с Дейвом Бартоломью. Его называют одним из создателей звука рок-н-ролла.",
+  songs:[["Lawdy Miss Clawdy","записано на J&M, 1952","Lloyd Price Lawdy Miss Clawdy"],["The Things That I Used to Do","записано на J&M, 1953","Guitar Slim The Things That I Used to Do"]]},
+ fats:{name:"Фэтс Домино",ini:"ФД",x:560,y:120,b:1,life:"1928–2017",role:"фортепиано, вокал",ch:"rnb",
+  bio:"Пианист из Нижнего Девятого района и одна из главных звёзд рок-н-ролла 1950-х. Все главные хиты записал с Дейвом Бартоломью на студии Косимо Матассы. Сыграл вступление на фортепиано в «Lawdy Miss Clawdy» Ллойда Прайса. Во время Катрины его сначала считали пропавшим, но спасатели нашли его живым.",
+  songs:[["The Fat Man","1949","Fats Domino The Fat Man"],["Blueberry Hill","1956","Fats Domino Blueberry Hill"]]},
+ lloydprice:{name:"Ллойд Прайс",ini:"ЛП",x:590,y:265,b:1,life:"1933–2021",role:"вокал, автор песен",ch:"rnb",
+  bio:"Совсем юным записал на студии J&M «Lawdy Miss Clawdy» (1952): продюсер — Дейв Бартоломью, на фортепиано — Фэтс Домино, на барабанах — Эрл Палмер. Песня стала первой в R&B-чарте. Позже — хит «Stagger Lee».",
+  songs:[["Lawdy Miss Clawdy","1952","Lloyd Price Lawdy Miss Clawdy"],["Stagger Lee","1958","Lloyd Price Stagger Lee"]]},
+ palmer:{name:"Эрл Палмер",ini:"ЭП",x:380,y:330,b:1,life:"1924–2008",role:"барабаны",ch:"rnb",
+  bio:"Барабанщик оркестра Бартоломью и студии J&M, которого считают одним из авторов рок-н-ролльного бэкбита. Играл у Фэтса Домино, Литтл Ричарда и Ллойда Прайса. В 1957 году переехал в Лос-Анджелес и стал одним из самых востребованных сессионных музыкантов Голливуда.",
+  songs:[["Tutti Frutti","Литтл Ричард, 1955","Little Richard Tutti Frutti"],["Lawdy Miss Clawdy","Ллойд Прайс, 1952","Lloyd Price Lawdy Miss Clawdy"]]},
+ richard:{name:"Литтл Ричард",ini:"ЛР",x:570,y:380,b:1,life:"1932–2020",role:"вокал, фортепиано",ch:"rnb",
+  bio:"Родом из Джорджии, но свои главные хиты, «Tutti Frutti» (1955) и «Long Tall Sally», записал в Новом Орлеане на студии J&M с местными студийными музыкантами.",
+  songs:[["Tutti Frutti","1955","Little Richard Tutti Frutti"],["Long Tall Sally","1956","Little Richard Long Tall Sally"]]},
+ smiley:{name:"Смайли Льюис",ini:"СЛ",x:390,y:460,b:1,life:"1913–1966",role:"вокал, гитара",ch:"rnb",
+  bio:"Его главный хит «I Hear You Knocking» (1955) написал и спродюсировал Дейв Бартоломью, а знаменитую партию фортепиано сыграл Хьюи «Пиано» Смит. Песню потом пели многие, от Гейл Сторм до Дейва Эдмундса.",
+  songs:[["I Hear You Knocking","1955","Smiley Lewis I Hear You Knocking"],["One Night","1956","Smiley Lewis One Night"]]},
+ huey:{name:"Хьюи «Пиано» Смит",ini:"ХС",x:520,y:500,b:1,life:"1934–2023",role:"фортепиано",ch:"rnb",
+  bio:"Сессионный пианист, учившийся на манере Профессора Лонгхэра. Играл на «I Hear You Knocking» Смайли Льюиса и «Those Lonely Lonely Nights» Эрла Кинга, был пианистом первых сессий Литтл Ричарда для Specialty. В 1957 году со своей группой The Clowns выпустил хит «Rockin' Pneumonia and the Boogie Woogie Flu».",
+  songs:[["Rockin' Pneumonia and the Boogie Woogie Flu","1957","Huey Piano Smith Rockin Pneumonia and the Boogie Woogie Flu"],["Don't You Just Know It","1958","Huey Piano Smith Don't You Just Know It"]]},
+ longhair:{name:"Профессор Лонгхэр",ini:"ПЛ",x:610,y:600,b:1,life:"1918–1980",role:"фортепиано, вокал",ch:"rnb",
+  bio:"Генри Роланд Бёрд смешал блюз с румбой и калипсо, и его манера стала основой новоорлеанского фортепиано. Аллен Туссен, Dr. John и Хьюи Смит учились на его игре. В 1964 году записал карнавальный гимн Эрла Кинга «Big Chief». Клуб Tipitina's назван в честь его песни.",
+  songs:[["Tipitina","1953","Professor Longhair Tipitina"],["Big Chief","1964","Professor Longhair Big Chief"],["Go to the Mardi Gras","1959","Professor Longhair Go to the Mardi Gras"]]},
+ guitarslim:{name:"Guitar Slim",ini:"GS",x:390,y:600,b:1,life:"1926–1959",role:"гитара, вокал",ch:"rnb",
+  bio:"Эдди Джонс, шоумен в ярких костюмах и с крашеными в тон волосами. «The Things That I Used to Do» (1953) записал на студии Матассы: аранжировку и фортепиано сделал молодой Рэй Чарльз. Песня стала одним из главных R&B-хитов десятилетия.",
+  songs:[["The Things That I Used to Do","1953","Guitar Slim The Things That I Used to Do"],["The Story of My Life","1954","Guitar Slim The Story of My Life"]]},
+ earlking:{name:"Эрл Кинг",ini:"ЭК",x:500,y:700,b:1,life:"1934–2003",role:"гитара, вокал, автор песен",ch:"soul",
+  bio:"Ученик Guitar Slim: однажды даже подменял его на гастролях, и публика не заметила. Написал «Come On» (её потом записал Джими Хендрикс), «Trick Bag» и карнавальный гимн «Big Chief», который в 1964 году записал Профессор Лонгхэр с вокалом и свистом самого Кинга. Писал для Ли Дорси и Вилли Ти.",
+  songs:[["Come On (Let the Good Times Roll)","1960","Earl King Come On Let the Good Times Roll"],["Trick Bag","1962","Earl King Trick Bag"]]},
+
+ toussaint:{name:"Аллен Туссен",ini:"АТ",x:810,y:330,b:2,life:"1938–2015",role:"фортепиано, продюсер, автор песен",ch:"soul",
+  bio:"Скромный гений за кадром. Написал и спродюсировал «Mother-in-Law» Эрни Кей-Доу, «Ooh Poo Pah Doo» Джесси Хилла, «I Like It Like That» Криса Кеннера, хиты Ли Дорси и Ирмы Томас. С The Meters в роли студийной группы спродюсировал «Right Place Wrong Time» Dr. John и «Lady Marmalade» группы Labelle. В 2006 году записал альбом с Элвисом Костелло.",
+  songs:[["Southern Nights","1975","Allen Toussaint Southern Nights"],["Working in the Coal Mine","Ли Дорси, 1966","Lee Dorsey Working in the Coal Mine"]]},
+ irma:{name:"Ирма Томас",ini:"ИТ",x:725,y:235,b:2,life:"р. 1941",role:"вокал",ch:"soul",
+  bio:"Её называют «королевой соула Нового Орлеана». Ранние хиты для неё писал и продюсировал Аллен Туссен. Песню «Time Is on My Side» из её репертуара в том же 1964 году записали Rolling Stones. Ирма до сих пор выступает на Jazz Fest.",
+  songs:[["It's Raining","1962","Irma Thomas It's Raining"],["Time Is on My Side","1964","Irma Thomas Time Is on My Side"]]},
+ kdoe:{name:"Эрни Кей-Доу",ini:"КД",x:700,y:420,b:2,life:"1933–2001",role:"вокал",ch:"soul",
+  bio:"«Mother-in-Law» (1961) — песню написал, спродюсировал и сыграл в ней соло на фортепиано Аллен Туссен — поднялась на первое место и в поп-, и в R&B-чарте. Басом «mother-in-law» поёт Бенни Спеллман. Сам Кей-Доу называл себя «императором вселенной».",
+  songs:[["Mother-in-Law","1961","Ernie K-Doe Mother-in-Law"],["Here Come the Girls","1970","Ernie K-Doe Here Come the Girls"]]},
+ kenner:{name:"Крис Кеннер",ini:"КК",x:820,y:470,b:2,life:"1929–1976",role:"вокал, автор песен",ch:"soul",
+  bio:"Автор «Land of 1000 Dances», которую потом пели Уилсон Пикетт и многие другие. С Алленом Туссеном записал свой главный хит «I Like It Like That» (1961), поднявшийся на второе место.",
+  songs:[["I Like It Like That","1961","Chris Kenner I Like It Like That"],["Land of 1000 Dances","1962","Chris Kenner Land of 1000 Dances"]]},
+ dorsey:{name:"Ли Дорси",ini:"ЛД",x:940,y:400,b:2,life:"1924–1986",role:"вокал",ch:"soul",
+  bio:"Бывший боксёр. Почти все его хиты — «Ya Ya» (1961), «Ride Your Pony», «Working in the Coal Mine» (1966), «Yes We Can» — спродюсировал Аллен Туссен, а аккомпанировали The Meters. «Do-Re-Mi» для него написал Эрл Кинг.",
+  songs:[["Ya Ya","1961","Lee Dorsey Ya Ya"],["Ride Your Pony","1965","Lee Dorsey Ride Your Pony"],["Yes We Can Can","1970","Lee Dorsey Yes We Can Can"]]},
+ jessiehill:{name:"Джесси Хилл",ini:"ДХ",x:710,y:580,b:2,life:"1932–1996",role:"вокал, барабаны",ch:"soul",
+  bio:"Был барабанщиком у Профессора Лонгхэра и Хьюи «Пиано» Смита. Его «Ooh Poo Pah Doo» (1960), спродюсированная Алленом Туссеном, стала карнавальным гимном. Дед трубача Джеймса Эндрюса и Trombone Shorty.",
+  songs:[["Ooh Poo Pah Doo","1960","Jessie Hill Ooh Poo Pah Doo"]]},
+ drjohn:{name:"Dr. John",ini:"DJ",x:760,y:110,b:2,life:"1941–2019",role:"фортепиано, гитара, вокал",ch:"funk",
+  bio:"Мак Ребеннак подростком начинал сессионным гитаристом на студии Косимо Матассы. После того как в 1961 году ему прострелили палец, перешёл на фортепиано. Учителем считал Профессора Лонгхэра. Образ «Night Tripper» с вуду-психоделией появился на альбоме «Gris-Gris» (1968). На «Gumbo» (1972) он перепел классику города, а «Right Place Wrong Time» (1973) записал с Туссеном и The Meters. Шесть «Грэмми», Зал славы рок-н-ролла с 2011 года.",
+  songs:[["Right Place Wrong Time","1973","Dr. John Right Place Wrong Time"],["Such a Night","1973","Dr. John Such a Night"],["I Walk on Guilded Splinters","1968","Dr. John I Walk on Guilded Splinters"]]},
+ meters:{name:"The Meters",ini:"M",x:890,y:200,b:2,life:"с 1965",role:"фанк-группа",ch:"funk",
+  bio:"Арт Невилл (клавишные), Лео Ноцентелли (гитара), Джордж Портер-младший (бас) и Зигабу Модалисте (барабаны). Были студийной группой Аллена Туссена и аккомпанировали Ли Дорси, Dr. John и Labelle. В 1975 году открывали концерты Rolling Stones. Их грув — один из самых сэмплируемых в хип-хопе.",
+  songs:[["Cissy Strut","1969","The Meters Cissy Strut"],["Look-Ka Py Py","1969","The Meters Look-Ka Py Py"]]},
+ nevilles:{name:"The Neville Brothers",ini:"NB",x:960,y:90,b:2,life:"с 1977",role:"семейная группа",ch:"funk",
+  bio:"Арт, Чарльз, Аарон и Сирил Невиллы. Их дядя Джордж Лэндри, Биг Чиф Джолли из племени Wild Tchoupitoulas, собрал племянников и The Meters для альбома 1976 года, и после этого братья создали свою группу. У Аарона Невилла был хит «Tell It Like It Is» (1966) и дуэты с Линдой Ронстадт.",
+  songs:[["Yellow Moon","1989","The Neville Brothers Yellow Moon"],["Tell It Like It Is","Аарон Невилл, 1966","Aaron Neville Tell It Like It Is"]]},
+ jolly:{name:"Биг Чиф Джолли",ini:"БЧ",x:1000,y:250,b:2,life:"Wild Tchoupitoulas",role:"вокал, Биг Чиф",ch:"funk",
+  bio:"Джордж Лэндри, вождь племени индейцев Марди Гра Wild Tchoupitoulas и дядя братьев Невилл. В 1976 году записал альбом The Wild Tchoupitoulas с The Meters и племянниками. После этой записи братья собрали The Neville Brothers.",
+  songs:[["Brother John","1976","The Wild Tchoupitoulas Brother John"],["Meet de Boys on the Battlefront","1976","The Wild Tchoupitoulas Meet de Boys on the Battlefront"]]},
+ willietee:{name:"Вилли Ти",ini:"ВТ",x:900,y:560,b:2,life:"1944–2007",role:"клавишные, продюсер",ch:"funk",
+  bio:"Уилсон Тёрбинтон. Записал соул-песню Эрла Кинга «Teasin' You» (1965), а в 1974 году спродюсировал и сыграл на альбоме The Wild Magnolias — одном из первых, где песни индейцев Марди Гра прозвучали как фанк.",
+  songs:[["Teasin' You","1965","Willie Tee Teasin' You"],["Smoke My Peace Pipe","The Wild Magnolias, 1974","Wild Magnolias Smoke My Peace Pipe"]]},
+ bodollis:{name:"Бо Доллис",ini:"БД",x:1000,y:500,b:2,life:"1944–2015",role:"вокал, Биг Чиф Wild Magnolias",ch:"funk",
+  bio:"Биг Чиф племени Wild Magnolias. Вместе с Монком Будро вывел песни индейцев Марди Гра на пластинки: сингл «Handa Wanda» (1970), выступление на первом Jazz Fest и альбом 1974 года с группой Вилли Ти, после которого Wild Magnolias выступили в Карнеги-холле.",
+  songs:[["Handa Wanda","1970","Wild Magnolias Handa Wanda"],["Smoke My Peace Pipe","1974","Wild Magnolias Smoke My Peace Pipe"]]},
+ monk:{name:"Монк Будро",ini:"МБ",x:1000,y:660,b:2,life:"р. 1941",role:"вокал, Биг Чиф Golden Eagles",ch:"funk",
+  bio:"Биг Чиф племени Golden Eagles и друг детства Бо Доллиса. Вместе с ним вёл Wild Magnolias и записал знаменитый альбом 1974 года.",
+  songs:[["Indian Red","Монк Будро","Monk Boudreaux Indian Red"]]},
+ booker:{name:"Джеймс Букер",ini:"ДжБ",x:820,y:720,b:2,life:"1939–1983",role:"фортепиано",ch:"newbrass",
+  bio:"Виртуоз по прозвищу «Пиано-принц Нового Орлеана», соединявший классическую технику с блюзом и буги. Гарри Конник-младший мальчиком брал у него уроки.",
+  songs:[["Junco Partner","1976","James Booker Junco Partner"],["Gonzo","1960","James Booker Gonzo 1960"]]},
+
+ barker:{name:"Дэнни Баркер",ini:"ДнБ",x:1120,y:110,b:3,life:"1909–1994",role:"банджо, гитара, педагог",ch:"newbrass",
+  bio:"Банджоист и гитарист, игравший с Джелли Ролл Мортоном, Сидни Беше и много лет в оркестре Кэба Кэллоуэя. Вернувшись в Новый Орлеан, в 1970 году собрал детский оркестр при баптистской церкви Fairview. Через него прошли Уинтон и Брэнфорд Марсалисы, а выпускники основали Dirty Dozen Brass Band. Без него новой волны брасс-бэндов могло бы не случиться.",
+  songs:[["My Indian Red","Дэнни Баркер","Danny Barker My Indian Red"],["Don't You Feel My Leg","Blue Lu Barker, 1938","Blue Lu Barker Don't You Feel My Leg"]]},
+ dirtydozen:{name:"Dirty Dozen Brass Band",ini:"DD",x:1350,y:110,b:3,life:"с 1977",role:"брасс-бэнд",ch:"newbrass",
+  bio:"Выросли из детского оркестра Дэнни Баркера: бывшие участники Fairview и Hurricane Brass Band в 1977 году собрали новый оркестр. Добавили в уличную музыку бибоп, фанк и R&B и снова сделали брасс-бэнды модными.",
+  songs:[["My Feet Can't Fail Me Now","1984","Dirty Dozen Brass Band My Feet Can't Fail Me Now"],["Voodoo","1989","Dirty Dozen Brass Band Voodoo"]]},
+ wynton:{name:"Уинтон Марсалис",ini:"УМ",x:1250,y:190,b:3,life:"р. 1961",role:"труба",ch:"newbrass",
+  bio:"Подростком играл в детском оркестре Дэнни Баркера. В 18 лет попал в Jazz Messengers Арта Блейки, а в 1980-х стал лидером «молодых львов», вернувших моду на акустический джаз. В 1984 году первым получил «Грэмми» одновременно за джаз и за классику, в 1997-м первым из джазменов получил Пулитцеровскую премию. Руководит Jazz at Lincoln Center.",
+  songs:[["Black Codes (From the Underground)","1985","Wynton Marsalis Black Codes From the Underground"],["Blood on the Fields","1997","Wynton Marsalis Blood on the Fields"]]},
+ blanchard:{name:"Теренс Бланшар",ini:"ТБ",x:1130,y:290,b:3,life:"р. 1962",role:"труба, композитор",ch:"katrina",
+  bio:"Ученик Эллиса Марсалиса. В 1982 году вместе с Дональдом Харрисоном сменил братьев Марсалисов в Jazz Messengers, потом они вели общий квинтет. Пишет музыку к фильмам Спайка Ли, а реквием «A Tale of God's Will» (2007) вырос из музыки к его фильму о Катрине «When the Levees Broke». В 2021 году его «Fire Shut Up in My Bones» стала первой оперой чернокожего композитора в Метрополитен-опере.",
+  songs:[["A Tale of God's Will","2007","Terence Blanchard A Tale of God's Will"],["Black Pearl","с Дональдом Харрисоном, 1988","Donald Harrison Terence Blanchard Black Pearl"]]},
+ ellis:{name:"Эллис Марсалис",ini:"ЭМ",x:1250,y:340,b:3,life:"1934–2020",role:"фортепиано, педагог",ch:"newbrass",
+  bio:"Пианист и, пожалуй, самый влиятельный джазовый педагог города. Отец Уинтона, Брэнфорда, Делфейо и Джейсона Марсалисов. Среди его учеников Гарри Конник-младший, Теренс Бланшар и Дональд Харрисон.",
+  songs:[["Swingin' at the Haven","Эллис Марсалис","Ellis Marsalis Swingin' at the Haven"]]},
+ branford:{name:"Брэнфорд Марсалис",ini:"БМ",x:1370,y:260,b:3,life:"р. 1960",role:"саксофон",ch:"katrina",
+  bio:"Старший брат Уинтона, тоже прошёл через оркестр Дэнни Баркера. Играл в квинтете брата, потом в группе Стинга, в 1992–1995 годах руководил оркестром The Tonight Show. После Катрины вместе с Гарри Конником-младшим придумал «Музыкальную деревню» для музыкантов.",
+  songs:[["Englishman in New York","Стинг, саксофон — Брэнфорд, 1987","Sting Englishman in New York"],["Branford Marsalis Quartet","концерт","Branford Marsalis Quartet live"]]},
+ harrison:{name:"Дональд Харрисон-мл.",ini:"ДХм",x:1140,y:460,b:3,life:"р. 1960",role:"альт-саксофон, Биг Чиф",ch:"newbrass",
+  bio:"Саксофонист и Биг Чиф Congo Square Nation. Сын Биг Чифа Дональда Харрисона-старшего, в костюме индейца Марди Гра выходил с двух лет. В 1980-х вместе с Теренсом Бланшаром играл в Jazz Messengers Арта Блейки, потом они вели общий квинтет. Наставник Christian Scott, Trombone Shorty и Джона Батиста; NEA Jazz Master.",
+  songs:[["Black Pearl","с Теренсом Бланшаром, 1988","Donald Harrison Terence Blanchard Black Pearl"],["Nouveau Swing","1996","Donald Harrison Nouveau Swing"]]},
+ connick:{name:"Гарри Конник-мл.",ini:"ГК",x:1370,y:420,b:3,life:"р. 1967",role:"фортепиано, вокал",ch:"katrina",
+  bio:"Мальчиком брал уроки у Джеймса Букера и учился у Эллиса Марсалиса. Прославился саундтреком к фильму «Когда Гарри встретил Салли» (1989). После Катрины вместе с Брэнфордом Марсалисом основал «Музыкальную деревню».",
+  songs:[["It Had to Be You","1989","Harry Connick Jr It Had to Be You"]]},
+ shorty:{name:"Trombone Shorty",ini:"TS",x:1260,y:520,b:3,life:"р. 1986",role:"тромбон, труба, вокал",ch:"today",
+  bio:"Трой Эндрюс, внук Джесси Хилла и младший брат трубача Джеймса Эндрюса. Наставниками называет Сирила Невилла, Уинтона Марсалиса, Кермита Раффинса, Аллена Туссена и Ленни Кравица. Учился в NOCCA вместе с Джоном Батистом. Смешивает брасс, фанк, хип-хоп и рок; прорывом стал альбом «Backatown» (2010).",
+  songs:[["Hurricane Season","2010","Trombone Shorty Hurricane Season"],["Backatown","2010","Trombone Shorty Backatown"]]},
+ rebirth:{name:"Rebirth Brass Band",ini:"RB",x:1380,y:590,b:3,life:"с 1983",role:"брасс-бэнд",ch:"newbrass",
+  bio:"Основан в 1983 году школьниками из Треме: братьями Филипом и Китом Фрейзерами и трубачом Кермитом Раффинсом. Их вдохновил успех Dirty Dozen. Смешивают вторую линию с фанком и хип-хопом. «Do Whatcha Wanna» написал Раффинс, и она стала классикой брасс-бэндов.",
+  songs:[["Do Whatcha Wanna","1991","Rebirth Brass Band Do Whatcha Wanna"],["Feel Like Funkin' It Up","1989","Rebirth Brass Band Feel Like Funkin' It Up"]]},
+ kermit:{name:"Кермит Раффинс",ini:"КР",x:1270,y:660,b:3,life:"р. 1964",role:"труба, вокал",ch:"newbrass",
+  bio:"Сооснователь Rebirth Brass Band. В 1990-х ушёл в традиционный джаз и собрал квинтет Barbecue Swingers; главным влиянием называет Луи Армстронга. Один из наставников Trombone Shorty.",
+  songs:[["Do Whatcha Wanna","Rebirth Brass Band","Rebirth Brass Band Do Whatcha Wanna"],["Kermit Ruffins & the Barbecue Swingers","концерт","Kermit Ruffins Barbecue Swingers live"]]},
+ christian:{name:"Christian Scott",ini:"CS",x:1130,y:620,b:3,life:"р. 1983",role:"труба",ch:"today",
+  bio:"Сейчас выступает как Chief Xian aTunde Adjuah. Внук Биг Чифа Дональда Харрисона-старшего. Джазу начал учиться у дяди, Дональда Харрисона-младшего, в 12 лет, а в 16 уже играл в его квинтете. Сыграл на дебютном альбоме Джона Батиста.",
+  songs:[["Ruler Rebel","2017","Christian Scott aTunde Adjuah Ruler Rebel"],["Kind of New","с Дональдом Харрисоном, 2002","Donald Harrison Kind of New"]]},
+ batiste:{name:"Джон Батист",ini:"JB",x:1210,y:760,b:3,life:"р. 1986",role:"фортепиано, вокал",ch:"today",
+  bio:"Из музыкальной династии Батистов: среди родных — Лайонел Батист из Treme Brass Band и Рассел Батист-младший из Funky Meters. Учился в NOCCA вместе с Trombone Shorty, потом в Джульярде; наставником называет Уинтона Марсалиса. Дебютный альбом записал в 17 лет с Дональдом Харрисоном и Christian Scott. «Оскар» за музыку к «Душе» и «Грэмми» за альбом года «We Are» (2022).",
+  songs:[["Freedom","2021","Jon Batiste Freedom"],["Cry","2021","Jon Batiste Cry"]]},
+ booker2:null,
+
+ mannie:{name:"Mannie Fresh",ini:"MF",x:1520,y:150,b:4,life:"р. 1969",role:"продюсер, диджей",ch:"bounce",
+  bio:"Главный продюсер Cash Money Records в 1990-х. Его биты с баунс-ритмом определили звук лейбла: «400 Degreez» Juvenile, ранние альбомы Лил Уэйна, группа Hot Boys. Вместе с Birdman выступал дуэтом Big Tymers.",
+  songs:[["Still Fly","Big Tymers, 2002","Big Tymers Still Fly"]]},
+ birdman:{name:"Birdman",ini:"BM",x:1680,y:120,b:4,life:"р. 1969",role:"рэп, сооснователь Cash Money",ch:"bounce",
+  bio:"Брайан Уильямс в 1991 году вместе с братом Рональдом «Слимом» Уильямсом основал Cash Money Records. С Mannie Fresh выступал дуэтом Big Tymers, с Лил Уэйном записал совместный альбом.",
+  songs:[["Still Fly","Big Tymers, 2002","Big Tymers Still Fly"],["Stuntin' Like My Daddy","с Лил Уэйном, 2006","Birdman Lil Wayne Stuntin Like My Daddy"]]},
+ juvenile:{name:"Juvenile",ini:"J",x:1530,y:310,b:4,life:"р. 1975",role:"рэп",ch:"bounce",
+  bio:"Начинал на баунс-сцене начала 90-х. Альбом «400 Degreez» (1998), спродюсированный Mannie Fresh, стал многократно платиновым. Вместе с Лил Уэйном, B.G. и Turk входил в группу Hot Boys.",
+  songs:[["Ha","1998","Juvenile Ha 1998"],["Slow Motion","2004","Juvenile Slow Motion"]]},
+ wayne:{name:"Лил Уэйн",ini:"LW",x:1690,y:300,b:4,life:"р. 1982",role:"рэп",ch:"katrina",
+  bio:"Подписал контракт с Cash Money в 11 лет и начинал в Hot Boys. «Tha Carter III» (2008) разошёлся тиражом больше миллиона копий за первую неделю, а песня с него «Tie My Hands» — о городе после Катрины. На его лейбле Young Money начинали Дрейк и Ники Минаж.",
+  songs:[["A Milli","2008","Lil Wayne A Milli"],["Tie My Hands","2008","Lil Wayne Tie My Hands"]]},
+ masterp:{name:"Master P",ini:"MP",x:1530,y:470,b:4,life:"р. 1970",role:"рэп, основатель No Limit",ch:"bounce",
+  bio:"Перси Миллер основал No Limit Records и превратил его в империю южного рэпа: диски расходились без радио и MTV, за счёт продаж на местах. В 1997–1998 годах на лейбле вышли платиновые альбомы Mystikal.",
+  songs:[["Make 'Em Say Uhh!","1997","Master P Make Em Say Uhh"],["I Miss My Homies","1997","Master P I Miss My Homies"]]},
+ mystikal:{name:"Mystikal",ini:"My",x:1690,y:500,b:4,life:"р. 1970",role:"рэп",ch:"bounce",
+  bio:"Самый напористый рэпер No Limit: в 1997 году лейбл Master P выпустил его альбом «Unpredictable», в 1998-м — «Ghetto Fabulous». В 2000 году записал хит «Shake Ya Ass».",
+  songs:[["Ain't No Limit","1997","Mystikal Ain't No Limit"],["Shake Ya Ass","2000","Mystikal Shake Ya Ass"]]},
+ katey:{name:"Katey Red",ini:"KR",x:1530,y:650,b:4,life:"р. 1983",role:"баунс",ch:"bounce",
+  bio:"Одна из первых трансгендерных исполнительниц баунса, с неё начинается стиль sissy bounce. Альбом «Melpomene Block Party» (1999) вышел на главном баунс-лейбле города Take Fo' Records. Big Freedia начинала у неё бэк-вокалисткой.",
+  songs:[["Melpomene Block Party","1999","Katey Red Melpomene Block Party"]]},
+ freedia:{name:"Big Freedia",ini:"BF",x:1690,y:700,b:4,life:"р. 1978",role:"баунс",ch:"today",
+  bio:"«Королева баунса». Начинала бэк-вокалисткой и танцовщицей у Katey Red, а после Катрины стала главным послом жанра: снималась в «Тримее», вела своё реалити-шоу, её голос звучит в песне Бейонсе «Formation».",
+  songs:[["Explode","2014","Big Freedia Explode"],["Azz Everywhere","2010","Big Freedia Azz Everywhere"]]}
+};
+delete M.booker2;
+const EDGES=[
+ ["ory","oliver","Оливер играл в оркестре Ори в 1910-х"],
+ ["ory","armstrong","Армстронг играл у Ори в 1919 году, а Ори — тромбонист в Hot Five"],
+ ["ory","morton","Ори — тромбонист в Red Hot Peppers Мортона (1926)"],
+ ["oliver","armstrong","Армстронг — ученик Оливера и вторая труба в его Creole Jazz Band (1922–1924)"],
+ ["bechet","armstrong","Вместе записывались в Clarence Williams' Blue Five (1924)"],
+ ["bartholomew","fats","Соавтор и продюсер почти всех хитов Домино, начиная с «The Fat Man»"],
+ ["bartholomew","palmer","Палмер — барабанщик оркестра Бартоломью"],
+ ["palmer","fats","Палмер играл на барабанах на ранних записях Домино"],
+ ["palmer","richard","Палмер играл на барабанах на «Tutti Frutti» и других хитах Ричарда"],
+ ["matassa","fats","Хиты Домино записаны на студии Матассы"],
+ ["matassa","bartholomew","Матасса познакомил Арта Рупа из Specialty с Бартоломью"],
+ ["matassa","guitarslim","«The Things That I Used to Do» записан на студии Матассы"],
+ ["matassa","drjohn","Мак Ребеннак подростком начинал сессионным гитаристом на студии Матассы"],
+ ["lloydprice","fats","Домино играет вступление на фортепиано в «Lawdy Miss Clawdy»"],
+ ["lloydprice","bartholomew","Бартоломью спродюсировал «Lawdy Miss Clawdy» (1952)"],
+ ["lloydprice","palmer","Палмер — барабанщик на «Lawdy Miss Clawdy»"],
+ ["smiley","bartholomew","Бартоломью написал и спродюсировал «I Hear You Knocking»"],
+ ["smiley","huey","Смит сыграл фортепиано в «I Hear You Knocking»"],
+ ["huey","richard","Смит — пианист первых сессий Ричарда для Specialty (1955)"],
+ ["huey","longhair","Смит учился на манере Лонгхэра"],
+ ["huey","earlking","Смит играет на «Those Lonely Lonely Nights» Кинга"],
+ ["guitarslim","earlking","Кинг — ученик Slim и однажды подменял его на гастролях"],
+ ["earlking","longhair","Кинг написал «Big Chief», Лонгхэр записал её в 1964 году"],
+ ["earlking","dorsey","Кинг написал для Дорси «Do-Re-Mi»"],
+ ["earlking","willietee","Кинг написал для Вилли Ти «Teasin' You»"],
+ ["earlking","meters","The Meters записали его «Trick Bag»"],
+ ["longhair","drjohn","Dr. John считал Лонгхэра учителем и перепел «Tipitina» на альбоме «Gumbo» (1972)"],
+ ["longhair","toussaint","Туссен называл Лонгхэра своим главным влиянием"],
+ ["jessiehill","longhair","Хилл был барабанщиком у Лонгхэра"],
+ ["jessiehill","huey","Хилл играл на барабанах в группе Смита"],
+ ["jessiehill","toussaint","Туссен спродюсировал «Ooh Poo Pah Doo» (1960)"],
+ ["jessiehill","shorty","Дед и внук"],
+ ["toussaint","irma","Туссен писал и продюсировал ранние хиты Ирмы"],
+ ["toussaint","meters","The Meters — студийная группа Туссена"],
+ ["toussaint","drjohn","Туссен спродюсировал альбом «In the Right Place» (1973)"],
+ ["kdoe","toussaint","Туссен написал, спродюсировал и сыграл соло в «Mother-in-Law»"],
+ ["kenner","toussaint","Вместе сделали «I Like It Like That» (1961)"],
+ ["dorsey","toussaint","Туссен спродюсировал почти все хиты Дорси"],
+ ["dorsey","meters","The Meters аккомпанировали Дорси на записях и гастролях"],
+ ["meters","drjohn","The Meters аккомпанируют на «In the Right Place»"],
+ ["meters","nevilles","Арт и Сирил Невиллы играли в обеих группах"],
+ ["jolly","nevilles","Джолли — дядя братьев Невилл"],
+ ["jolly","meters","The Meters аккомпанируют на альбоме The Wild Tchoupitoulas (1976)"],
+ ["willietee","bodollis","Вилли Ти спродюсировал альбом The Wild Magnolias (1974)"],
+ ["bodollis","monk","Друзья детства, вместе вели Wild Magnolias"],
+ ["booker","connick","Букер давал Коннику уроки фортепиано"],
+ ["barker","morton","Баркер играл с Мортоном в Нью-Йорке"],
+ ["barker","bechet","Баркер играл с Беше"],
+ ["barker","wynton","Уинтон подростком играл в детском оркестре Баркера"],
+ ["barker","branford","Брэнфорд тоже прошёл через оркестр Fairview"],
+ ["barker","dirtydozen","Dirty Dozen выросли из оркестра Fairview"],
+ ["barker","drjohn","Баркер записал монологи для альбома Dr. John «Going Back to New Orleans»"],
+ ["dirtydozen","rebirth","Успех Dirty Dozen вдохновил основателей Rebirth"],
+ ["rebirth","kermit","Раффинс — сооснователь Rebirth (1983)"],
+ ["kermit","shorty","Раффинс — один из наставников Шорти"],
+ ["ellis","wynton","Отец и учитель"],
+ ["ellis","branford","Отец и учитель"],
+ ["ellis","blanchard","Бланшар учился у Эллиса Марсалиса"],
+ ["ellis","connick","Конник учился у Эллиса Марсалиса"],
+ ["ellis","harrison","Харрисон учился у Эллиса Марсалиса"],
+ ["wynton","branford","Братья. Брэнфорд играл в квинтете Уинтона в начале 1980-х"],
+ ["wynton","blanchard","Бланшар сменил Уинтона в Jazz Messengers Арта Блейки (1982)"],
+ ["branford","connick","Вместе основали «Музыкальную деревню» после Катрины"],
+ ["harrison","blanchard","Вместе в Jazz Messengers, потом общий квинтет"],
+ ["harrison","christian","Дядя и первый учитель"],
+ ["harrison","batiste","Харрисон — наставник Батиста и играл на его дебютном альбоме"],
+ ["harrison","shorty","Харрисон — один из наставников Шорти"],
+ ["christian","batiste","Играл на дебютном альбоме Батиста «Times in New Orleans»"],
+ ["shorty","batiste","Учились вместе в NOCCA"],
+ ["shorty","toussaint","Туссен — один из наставников Шорти"],
+ ["shorty","nevilles","Сирил Невилл — один из наставников Шорти"],
+ ["shorty","wynton","Уинтон — один из наставников Шорти"],
+ ["batiste","wynton","Батист называет Уинтона своим наставником"],
+ ["mannie","juvenile","Спродюсировал «400 Degreez» (1998)"],
+ ["mannie","wayne","Продюсер ранних альбомов Уэйна на Cash Money"],
+ ["juvenile","wayne","Вместе в группе Hot Boys (с 1997)"],
+ ["birdman","mannie","Вместе — дуэт Big Tymers"],
+ ["birdman","wayne","Подписал Уэйна на Cash Money, записали совместный альбом"],
+ ["birdman","juvenile","Juvenile выпускался на Cash Money"],
+ ["masterp","mystikal","Mystikal выпускал альбомы на No Limit (1997–1998)"],
+ ["katey","freedia","Freedia начинала бэк-вокалисткой у Katey Red"]
+];
+const PEOPLE={
+ jazz:["ory","morton","bechet"],
+ armstrong:["oliver","armstrong","morton","ory","barker"],
+ rnb:["bartholomew","matassa","fats","palmer","lloydprice","smiley","huey","guitarslim","longhair","richard"],
+ soul:["toussaint","irma","kdoe","jessiehill","kenner","dorsey","earlking","drjohn"],
+ funk:["meters","drjohn","nevilles","jolly","bodollis","monk","willietee"],
+ newbrass:["barker","dirtydozen","rebirth","kermit","ellis","wynton","branford","blanchard","harrison"],
+ bounce:["mannie","birdman","juvenile","wayne","masterp","mystikal","katey"],
+ katrina:["blanchard","connick","branford","wayne","fats"],
+ today:["shorty","batiste","christian","harrison","freedia","kermit"]
+};
+
+/* ---------- Расширение глав ---------- */
+(function(){
+ const X={
+  rnb:{text:"Гитарист Guitar Slim записывает на студии Матассы «The Things That I Used to Do» (1953): аранжировку и фортепиано делает молодой Рэй Чарльз. Его ученик Эрл Кинг станет одним из главных авторов города, а сессионный пианист Хьюи «Пиано» Смит сыграет на чужих хитах и в 1957 году выпустит свой — «Rockin' Pneumonia».",
+   facts:[["1953","«The Things That I Used to Do»"],["1957","«Rockin' Pneumonia»"]],
+   songs:[["Ллойд Прайс","Lawdy Miss Clawdy","1952","Lloyd Price Lawdy Miss Clawdy"],["Guitar Slim","The Things That I Used to Do","1953","Guitar Slim The Things That I Used to Do"],["Смайли Льюис","I Hear You Knocking","1955","Smiley Lewis I Hear You Knocking"],["Хьюи «Пиано» Смит","Rockin' Pneumonia and the Boogie Woogie Flu","1957","Huey Piano Smith Rockin Pneumonia"]]},
+  soul:{text:"Туссен и лейбл Minit выпускают хит за хитом: «Ooh Poo Pah Doo» Джесси Хилла (1960), «Ya Ya» Ли Дорси и «I Like It Like That» Криса Кеннера (1961). Эрл Кинг дарит Профессору Лонгхэру карнавальный гимн «Big Chief» (1964).",
+   facts:[["1960","«Ooh Poo Pah Doo»"],["1964","«Big Chief» Лонгхэра"]],
+   songs:[["Джесси Хилл","Ooh Poo Pah Doo","1960","Jessie Hill Ooh Poo Pah Doo"],["Ли Дорси","Ya Ya","1961","Lee Dorsey Ya Ya"],["Крис Кеннер","I Like It Like That","1961","Chris Kenner I Like It Like That"],["Профессор Лонгхэр","Big Chief","1964","Professor Longhair Big Chief"]]},
+  funk:{text:"Индейцы Марди Гра выходят на большую сцену. Биг Чифы Бо Доллис и Монк Будро выпускают сингл «Handa Wanda» (1970), выступают на первом Jazz Fest, а в 1974 году записывают альбом The Wild Magnolias с группой Вилли Ти.",
+   facts:[["1970","«Handa Wanda»"],["1974","альбом The Wild Magnolias"]],
+   songs:[["The Wild Magnolias","Handa Wanda","1970","Wild Magnolias Handa Wanda"],["The Wild Magnolias","Smoke My Peace Pipe","1974","Wild Magnolias Smoke My Peace Pipe"],["Ли Дорси и The Meters","Yes We Can Can","1970","Lee Dorsey Yes We Can Can"]]},
+  newbrass:{text:"Корни этого возрождения — в детском оркестре, который банджоист Дэнни Баркер собрал в 1970 году при баптистской церкви Fairview. Через него прошли Уинтон и Брэнфорд Марсалисы, а выпускники основали Dirty Dozen. В те же годы Биг Чиф Дональд Харрисон-младший вместе с Теренсом Бланшаром играет в Jazz Messengers Арта Блейки.",
+   facts:[["1970","оркестр Fairview Дэнни Баркера"]],
+   songs:[["Rebirth Brass Band","Feel Like Funkin' It Up","1989","Rebirth Brass Band Feel Like Funkin' It Up"],["Дональд Харрисон и Теренс Бланшар","Black Pearl","1988","Donald Harrison Terence Blanchard Black Pearl"]]},
+  bounce:{text:"Параллельно растёт No Limit Мастера Пи: в 1997 году на лейбле выходит альбом Mystikal «Unpredictable». В конце 90-х Katey Red, одна из первых трансгендерных исполнительниц баунса, выпускает «Melpomene Block Party», а её бэк-вокалистка Big Freedia позже выведет жанр на мировые сцены.",
+   facts:[["1998","Big Tymers"],["1999","«Melpomene Block Party»"]],
+   songs:[["Big Tymers","Still Fly","2002","Big Tymers Still Fly"],["Mystikal","Shake Ya Ass","2000","Mystikal Shake Ya Ass"]]},
+  today:{text:"Новое поколение выросло на тех же традициях. Trombone Shorty — внук Джесси Хилла. Christian Scott, теперь Chief Xian aTunde Adjuah, — племянник и ученик Биг Чифа Дональда Харрисона-младшего. Джон Батист и Шорти учились вместе в NOCCA.",
+   facts:[],
+   songs:[["Christian Scott aTunde Adjuah","Ruler Rebel","2017","Christian Scott aTunde Adjuah Ruler Rebel"],["Kermit Ruffins","концерт","Kermit Ruffins Barbecue Swingers live"]]}
+ };
+ ERAS.forEach(e=>{const x=X[e.id];if(!x)return;e.text.push(x.text);e.facts.push(...x.facts);e.facts.sort((a,b)=>parseInt(a[0].replace(/\D/g,""))-parseInt(b[0].replace(/\D/g,"")));
+  const have=new Set(e.songs.map(s=>s[3]));x.songs.forEach(s=>{if(!have.has(s[3]))e.songs.push(s)})});
+})();
+
+
+/* ---------- Новые исполнители (индейцы Марди Гра и вокруг) ---------- */
+Object.assign(M,{
+ sugarboy:{name:"Sugar Boy Crawford",ini:"SB",x:410,y:800,b:1,life:"1934–2012",role:"вокал, фортепиано",ch:"rnb",
+  bio:"Джеймс Кроуфорд в 1953 году положил на музыку два клича индейцев Марди Гра и выпустил песню «Jock-A-Mo» со своей группой Cane Cutters. Тогда она не попала в чарты, но через двенадцать лет The Dixie Cups перепели её как «Iko Iko», и песня облетела мир."},
+ dixiecups:{name:"The Dixie Cups",ini:"DC",x:690,y:790,b:2,life:"1960-е",role:"вокальное трио",ch:"soul",
+  bio:"Сёстры Барбара и Роза Хокинс и их двоюродная сестра Джоан Джонсон. В 1964 году их «Chapel of Love» возглавила чарт США, а в 1965-м они записали «Iko Iko» — почти случайно, дурачась в студии. В 1967 году по соглашению с Sugar Boy Crawford авторство песни разделили."},
+ chawa:{name:"Cha Wa",ini:"CW",x:1370,y:780,b:3,life:"2010-е →",role:"фанк-группа индейцев Марди Гра",ch:"today",
+  bio:"Название — клич индейцев Марди Гра: «мы идём за вами». Группу собрал барабанщик Джо Джелини, игравший с Wild Magnolias Бо Доллиса и с Монком Будро. Поёт Джуан Будро — внук Монка и Spy Boy племени Golden Eagles. Альбомы «Spyboy» (2018) и «My People» номинировались на «Грэмми» в категории Best Regional Roots."}
+});
+EDGES.push(
+ ["sugarboy","dixiecups","The Dixie Cups перепели «Jock-A-Mo» как «Iko Iko» (1965)"],
+ ["chawa","monk","Вокалист Джуан Будро — внук Монка; Джелини играл с ним"],
+ ["chawa","bodollis","Основатели Cha Wa играли с Wild Magnolias Бо Доллиса"],
+ ["harrison","drjohn","Dr. John играет на альбоме Харрисона «Indian Blues» (1992)"]
+);
+PEOPLE.rnb.push("sugarboy");PEOPLE.soul.push("dixiecups");PEOPLE.today.push("chawa");
+
+/* ---------- Треки: исполнители, главы, подборка индейцев ---------- */
+const AT={
+ ory:["ory-creole","hot5-muskrat","hot5-savoy"],
+ oliver:["oliver-dipper","oliver-snake","oliver-canal"],
+ morton:["morton-blackbottom","morton-kingporter","morton-deadman","morton-bolden"],
+ armstrong:["armstrong-westend","armstrong-potato","armstrong-wonderful","armstrong-miss"],
+ bechet:["bechet-petite","bechet-summertime","cw-wildcat"],
+ bartholomew:["bartholomew-country","bartholomew-monkey","fats-shame"],
+ matassa:["lloydprice-lawdy","guitarslim-things","richard-tutti"],
+ fats:["fats-fatman","fats-shame","fats-blueberry","fats-walkin"],
+ lloydprice:["lloydprice-lawdy","lloydprice-stagger","lloydprice-personality"],
+ palmer:["richard-tutti","fats-walkin","lloydprice-lawdy"],
+ richard:["richard-tutti","richard-sally","richard-molly"],
+ smiley:["smiley-knocking","smiley-onenight","smiley-shame"],
+ huey:["huey-pneumonia","huey-justknow","huey-blood"],
+ longhair:["longhair-tipitina","longhair-bigchief","longhair-mardigras"],
+ guitarslim:["guitarslim-things","guitarslim-story","guitarslim-overit"],
+ earlking:["earlking-comeon","earlking-trickbag","earlking-lonely"],
+ toussaint:["toussaint-southern","toussaint-onyourway","toussaint-java"],
+ irma:["irma-raining","irma-timeside","irma-ruler"],
+ kdoe:["kdoe-motherinlaw","kdoe-girls","kdoe-certain"],
+ kenner:["kenner-likeit","kenner-1000","kenner-something"],
+ dorsey:["dorsey-yaya","dorsey-coalmine","dorsey-pony","dorsey-yeswecan"],
+ jessiehill:["jessiehill-oohpoo","jessiehill-whip","jessiehill-oogsey"],
+ drjohn:["drjohn-rightplace","drjohn-suchanight","drjohn-splinters","harrison-indianblues"],
+ meters:["meters-cissy","meters-lookka","meters-pocky"],
+ nevilles:["nevilles-yellowmoon","nevilles-sisterrosa","aaron-tellit"],
+ jolly:["jolly-indianred","jolly-brotherjohn","jolly-battlefront"],
+ willietee:["willietee-teasin","willietee-oneway","wildmag-peacepipe"],
+ bodollis:["wildmag-handa","wildmag-peacepipe","wildmag-crown"],
+ monk:["monk-wontbow","monk-mardigras","monk-wwoz"],
+ booker:["booker-junco","booker-gonzo","booker-classified"],
+ barker:["barker-chockomo","barker-indianred","barker-leg"],
+ dirtydozen:["dd-feet","dd-voodoo","dd-liza"],
+ wynton:["wynton-blackcodes","wynton-blood","wynton-django"],
+ blanchard:["blanchard-congo","blanchard-levees","harrison-alabama"],
+ ellis:["ellis-haven","ellis-twelves","ellis-lorraine"],
+ branford:["sting-englishman","branford-dreamblue","ellis-lorraine"],
+ harrison:["harrison-indianblues","harrison-nouveau","harrison-hutanay","harrison-alabama"],
+ connick:["connick-ithadtobe","connick-recipe","connick-donotget"],
+ shorty:["shorty-hurricane","shorty-backatown","shorty-dirtywater"],
+ rebirth:["rebirth-dowhatcha","rebirth-funkin","rebirth-casanova"],
+ kermit:["kermit-dropme","kermit-treme","kermit-marie","brass-closerwalk"],
+ christian:["christian-ruler","christian-yesterday","christian-kkpd"],
+ batiste:["batiste-freedom","batiste-cry","batiste-butterfly"],
+ mannie:["bigtymers-stillfly","juvenile-backthat","mannie-realbig"],
+ birdman:["bigtymers-stillfly","birdman-stuntin","birdman-stunna"],
+ juvenile:["juvenile-ha","juvenile-backthat","juvenile-slowmotion"],
+ wayne:["wayne-amilli","wayne-tiemyhands","wayne-lollipop"],
+ masterp:["masterp-uhh","masterp-homies","masterp-icecream"],
+ mystikal:["mystikal-shake","mystikal-nolimit","mystikal-danger"],
+ katey:["katey-tiddy","katey-ready"],
+ freedia:["freedia-explode","freedia-rent","freedia-azz"],
+ sugarboy:["sugarboy-jockamo","sugarboy-bowed","sugarboy-cried"],
+ dixiecups:["dixiecups-iko","dixiecups-chapel","dixiecups-peoplesay"],
+ chawa:["chawa-mypeople","chawa-heybaby","chawa-tinydesk"]
+};
+const CH={
+ congo:["gottschalk-bamboula","gottschalk-bananier","gottschalk-banjo"],
+ brass:["brass-closerwalk","brass-ramble","brass-saints"],
+ jazz:["odjb-livery","odjb-tiger","ory-creole","morton-bolden"],
+ armstrong:["oliver-dipper","oliver-canal","cw-wildcat","morton-blackbottom","armstrong-potato","armstrong-westend"],
+ rnb:["fats-fatman","lloydprice-lawdy","guitarslim-things","sugarboy-jockamo","longhair-tipitina","richard-tutti","smiley-knocking","fats-blueberry","huey-pneumonia"],
+ soul:["jessiehill-oohpoo","kdoe-motherinlaw","dorsey-yaya","kenner-likeit","irma-timeside","longhair-bigchief","dixiecups-iko","dorsey-coalmine"],
+ funk:["meters-cissy","wildmag-handa","drjohn-rightplace","meters-pocky","wildmag-peacepipe","jolly-brotherjohn","dorsey-yeswecan"],
+ newbrass:["barker-chockomo","dd-feet","wynton-blackcodes","harrison-alabama","rebirth-funkin","rebirth-dowhatcha"],
+ bounce:["bounce-wheredeyat","masterp-uhh","juvenile-ha","juvenile-backthat","bigtymers-stillfly","mystikal-shake","katey-tiddy"],
+ katrina:["armstrong-miss","blanchard-congo","wayne-tiemyhands","shorty-hurricane"],
+ today:["shorty-hurricane","freedia-explode","tank-quick","christian-ruler","batiste-freedom","chawa-mypeople","kermit-dropme"]
+};
+const MGI_LIST=["barker-chockomo","sugarboy-jockamo","longhair-bigchief","dixiecups-iko","wildmag-handa","wildmag-peacepipe","wildmag-crown","jolly-indianred","jolly-brotherjohn","jolly-battlefront","meters-pocky","harrison-indianblues","monk-wontbow","monk-mardigras","chawa-mypeople"];
+ERAS.forEach(e=>{e.tracks=CH[e.id]||[]});
+
+/* ---------- Плеер ---------- */
+document.addEventListener("error",e=>{const t=e.target;if(t&&t.classList&&t.classList.contains("real"))t.remove()},true);
+const TR=window.TRACKS||{};
+const LISTS={};
+function listId(keys){const id="l"+keys.join("|").split("").reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7).toString(36);LISTS[id]=keys.filter(k=>TR[k]);return id}
+const watchUrl=k=>TR[k]&&TR[k].id?"https://www.youtube.com/watch?v="+TR[k].id:"#";
+function trackRows(keys){const L=listId(keys);const ks=LISTS[L];
+ return `<ul class="tracks">${ks.map((k,i)=>{const t=TR[k];return `<li><button class="trk" type="button" data-l="${L}" data-i="${i}" data-k="${k}"><span class="pl" aria-hidden="true"></span><span class="t"><b>${esc(t.t)}</b><br><small>${esc(t.a)}</small></span><span class="y">${esc(t.y||"")}</span></button><a class="ext" href="${watchUrl(k)}" target="_blank" rel="noopener" title="Открыть на YouTube" aria-label="Открыть «${esc(t.t)}» на YouTube">↗</a></li>`}).join("")}</ul>`}
+function playAllBtn(keys,label){const L=listId(keys);return `<button class="playall" type="button" data-l="${L}"><span class="ico"></span>${label||"Слушать всё"} · ${LISTS[L].length}</button>`}
+let ytReady=false,ytPlayer=null,Q=null,ytFallbackTimer=null;
+window.onYouTubeIframeAPIReady=function(){ytReady=true};
+(function(){try{const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";s.async=true;document.head.appendChild(s)}catch(e){}})();
+function playList(L,i){if(!LISTS[L]||!LISTS[L].length)return;Q={L,i:Math.max(0,Math.min(i,LISTS[L].length-1))};loadCur()}
+function loadCur(){const k=LISTS[Q.L][Q.i],t=TR[k];const dock=document.getElementById("dock");
+ dock.hidden=false;document.body.classList.add("docked");
+ document.getElementById("dTitle").textContent=t.t;document.getElementById("dArtist").textContent=t.a+(t.y?" · "+t.y:"");
+ document.getElementById("dPos").textContent=(Q.i+1)+" / "+LISTS[Q.L].length;
+ const ext=document.getElementById("dExt");ext.href=watchUrl(k);
+ document.querySelectorAll(".trk.playing").forEach(b=>b.classList.remove("playing"));
+ document.querySelectorAll(`.trk[data-k="${k}"]`).forEach(b=>b.classList.add("playing"));
+ const wrap=document.getElementById("ytwrap");
+ if(t.embed){if(ytPlayer){try{ytPlayer.destroy()}catch(e){}ytPlayer=null}wrap.innerHTML=`<iframe src="${esc(t.embed)}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="${esc(t.t)}"></iframe>`;return}
+ if(ytReady&&window.YT&&YT.Player){
+  if(ytPlayer&&ytPlayer.loadVideoById){ytPlayer.loadVideoById(t.id);return}
+  wrap.innerHTML='<div id="ytp"></div>';
+  ytPlayer=new YT.Player("ytp",{videoId:t.id,width:"100%",height:"100%",
+   playerVars:{autoplay:1,rel:0,playsinline:1,modestbranding:1},
+   events:{onStateChange:e=>{if(e.data===0)nextTrack()},onError:()=>{document.getElementById("dNote").hidden=false}}});
+  return}
+ if(ytPlayer){try{ytPlayer.destroy()}catch(e){}ytPlayer=null}
+ wrap.innerHTML=`<iframe src="https://www.youtube.com/embed/${encodeURIComponent(t.id)}?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="${esc(t.t)}"></iframe>`;
+ document.getElementById("dNote").hidden=false}
+function nextTrack(){if(!Q)return;if(Q.i<LISTS[Q.L].length-1){Q.i++;loadCur()}}
+function prevTrack(){if(!Q)return;if(Q.i>0){Q.i--;loadCur()}}
+function closeDock(){if(ytPlayer){try{ytPlayer.stopVideo()}catch(e){}}document.getElementById("ytwrap").innerHTML='<div id="ytp"></div>';ytPlayer=null;
+ document.getElementById("dock").hidden=true;document.body.classList.remove("docked");document.querySelectorAll(".trk.playing").forEach(b=>b.classList.remove("playing"))}
+document.addEventListener("click",e=>{
+ const b=e.target.closest(".trk");if(b){playList(b.dataset.l,+b.dataset.i);return}
+ const pa=e.target.closest(".playall");if(pa){playList(pa.dataset.l,0);return}
+});
+
+/* ---------- Разметка ---------- */
+const track=document.getElementById("track"),chips=document.getElementById("chips");
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+ERAS.forEach((e,i)=>{
+  const sl=document.createElement("section");
+  sl.className="slide";sl.id="era-"+e.id;sl.style.setProperty("--c",e.c);
+  sl.setAttribute("aria-label",e.range+": "+e.title);
+  sl.innerHTML=`<div class="art"><div class="big">${e.year}</div><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Иллюстрация: ${esc(e.title)}">${ART[e.id]()}</svg></div>
+  <div class="copy">
+    <div class="range">${e.range} · глава ${i+1}</div>
+    <h2>${esc(e.title)}</h2>
+    ${e.text.map(t=>`<p>${esc(t)}</p>`).join("")}
+    <ul class="facts">${e.facts.map(f=>`<li><b>${f[0]}</b>${esc(f[1])}</li>`).join("")}</ul>
+    ${PEOPLE[e.id]?`<div class="who"><span>Ключевые люди</span>${PEOPLE[e.id].map(id=>`<button class="who-btn" type="button" data-m="${id}">${esc(M[id].name)}</button>`).join("")}</div>`:""}
+    <div class="listen">
+      <div class="listen-head"><h3>Послушать</h3>${playAllBtn(e.tracks,"Вся глава")}</div>
+      ${trackRows(e.tracks)}
+    </div>
+  </div>`;
+  track.appendChild(sl);
+  const ch=document.createElement("button");
+  ch.className="chip";ch.type="button";ch.innerHTML=`<b>${e.year}</b><span>${e.label}</span>`;
+  ch.addEventListener("click",()=>{stopFilm();go(i)});
+  chips.appendChild(ch);
+});
+
+/* ---------- Навигация ---------- */
+let idx=0;
+const slides=[...track.children],chipEls=[...chips.children];
+function go(i){i=Math.max(0,Math.min(ERAS.length-1,i));track.scrollTo({left:i*track.clientWidth,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});setIdx(i)}
+function setIdx(i){
+  if(i===idx&&chipEls[i].getAttribute("aria-current")==="true")return;
+  idx=i;
+  chipEls.forEach((c,k)=>{c.setAttribute("aria-current",k===i?"true":"false");if(k!==i)c.style.setProperty("--p","0%")});
+  const cc=chips;cc.scrollLeft=chipEls[i].offsetLeft-cc.offsetLeft-(cc.clientWidth-chipEls[i].offsetWidth)/2;
+  document.getElementById("count").textContent=(i+1)+" / "+ERAS.length;
+  document.getElementById("prev").disabled=i===0;document.getElementById("next").disabled=i===ERAS.length-1;
+}
+let st;track.addEventListener("scroll",()=>{clearTimeout(st);st=setTimeout(()=>{setIdx(Math.round(track.scrollLeft/track.clientWidth))},80)});
+document.getElementById("prev").onclick=()=>{stopFilm();go(idx-1)};
+document.getElementById("next").onclick=()=>{stopFilm();go(idx+1)};
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();stopFilm();go(idx+1)}if(e.key==="ArrowLeft"){e.preventDefault();stopFilm();go(idx-1)}});
+document.getElementById("startBtn").onclick=()=>{document.getElementById("stage").scrollIntoView({behavior:"smooth"});track.focus({preventScroll:true})};
+window.addEventListener("resize",()=>{track.scrollLeft=idx*track.clientWidth});
+
+/* ---------- Фильм ---------- */
+const SLIDE_MS=12000;let film=null;
+const filmBtn=document.getElementById("film");
+function startFilm(){
+  film={i:idx===ERAS.length-1?0:idx,t0:performance.now()};
+  go(film.i);
+  document.getElementById("stage").scrollIntoView({behavior:"smooth",block:"start"});
+  filmBtn.classList.add("on");filmBtn.querySelector(".lbl").textContent="Остановить фильм";
+  requestAnimationFrame(tick);
+}
+function tick(now){
+  if(!film)return;
+  const p=(now-film.t0)/SLIDE_MS;
+  chipEls[film.i].style.setProperty("--p",Math.min(100,p*100)+"%");
+  if(p>=1){
+    chipEls[film.i].style.setProperty("--p","100%");
+    if(film.i>=ERAS.length-1){stopFilm();return}
+    film.i++;film.t0=now;go(film.i);
+  }
+  requestAnimationFrame(tick);
+}
+function stopFilm(){if(!film)return;film=null;filmBtn.classList.remove("on");filmBtn.querySelector(".lbl").textContent="Смотреть как слайд-шоу";chipEls.forEach(c=>c.style.setProperty("--p","0%"))}
+filmBtn.addEventListener("click",()=>{if(film)stopFilm();else startFilm()});
+
+
+/* ---------- Полароиды ---------- */
+const PHOTO={/* сюда встанут присланные фото: armstrong:"photos/armstrong.jpg" */};
+const INS={sugarboy:"piano",dixiecups:"mic",chawa:"feather",ory:"trombone",oliver:"trumpet",morton:"piano",armstrong:"trumpet",bechet:"clarinet",bartholomew:"trumpet",matassa:"turntable",fats:"piano",lloydprice:"mic",palmer:"drums",richard:"mic",smiley:"bass",huey:"piano",longhair:"piano",guitarslim:"bass",earlking:"bass",toussaint:"piano",irma:"mic",kdoe:"mic",kenner:"mic",dorsey:"mic",jessiehill:"drums",drjohn:"piano",meters:"bass",nevilles:"feather",jolly:"feather",willietee:"piano",bodollis:"feather",monk:"feather",booker:"piano",barker:"banjo",dirtydozen:"trumpet",wynton:"trumpet",blanchard:"trumpet",ellis:"piano",branford:"sax",harrison:"sax",connick:"piano",shorty:"trombone",rebirth:"drums",kermit:"trumpet",christian:"trumpet",batiste:"piano",mannie:"turntable",birdman:"mic",juvenile:"mic",wayne:"mic",masterp:"mic",mystikal:"mic",katey:"mic",freedia:"mic"};
+const ICON={
+ trumpet:`<path fill="currentColor" d="M18 66Q62 100 18 134L104 107V93Z"/><rect fill="currentColor" x="100" y="91" width="70" height="18" rx="7"/><rect fill="currentColor" x="114" y="64" width="10" height="28" rx="3"/><rect fill="currentColor" x="130" y="64" width="10" height="28" rx="3"/><rect fill="currentColor" x="146" y="64" width="10" height="28" rx="3"/><rect fill="currentColor" x="168" y="94" width="16" height="12" rx="3"/><path d="M110 109q20 26 50 0" fill="none" stroke="currentColor" stroke-width="7"/>`,
+ trombone:`<path fill="currentColor" d="M10 52Q50 80 10 108L84 88V72Z"/><rect fill="currentColor" x="80" y="72" width="100" height="12" rx="5"/><rect fill="currentColor" x="48" y="124" width="132" height="12" rx="5"/><path d="M180 78q20 26 0 52" fill="none" stroke="currentColor" stroke-width="12"/><rect fill="currentColor" x="110" y="84" width="10" height="40"/>`,
+ piano:`<rect x="16" y="64" width="168" height="80" rx="8" fill="none" stroke="currentColor" stroke-width="7"/>${[1,2,3,4,5,6,7].map(i=>`<path d="M${16+i*21} 64V144" stroke="currentColor" stroke-width="4"/>`).join("")}${[0,1,3,4,5].map(i=>`<rect fill="currentColor" x="${29+i*21}" y="64" width="12" height="46"/>`).join("")}`,
+ drums:`<ellipse cx="100" cy="92" rx="66" ry="20" fill="none" stroke="currentColor" stroke-width="7"/><path fill="currentColor" d="M34 92V146Q100 176 166 146V92Q100 120 34 92Z"/><path d="M40 30L112 84M160 30L88 84" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>`,
+ mic:`<rect fill="currentColor" x="72" y="20" width="56" height="88" rx="28"/><path d="M60 80q0 44 40 44t40-44" fill="none" stroke="currentColor" stroke-width="7"/><path d="M100 124V170M64 174H136" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>`,
+ clarinet:`<g transform="rotate(-40 100 100)"><rect fill="currentColor" x="92" y="14" width="16" height="150" rx="5"/><path fill="currentColor" d="M88 160H112L124 190H76Z"/>${[40,62,84,106,128].map(y=>`<circle cx="100" cy="${y}" r="9" fill="none" stroke="currentColor" stroke-width="4"/>`).join("")}</g>`,
+ sax:`<path d="M120 20V120Q120 168 84 168Q52 168 52 136" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round"/><path fill="currentColor" d="M36 120H70L64 146H42Z"/><path d="M120 20L150 8" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>${[44,66,88,110].map(y=>`<circle cx="138" cy="${y}" r="7" fill="currentColor"/>`).join("")}`,
+ bass:`<g transform="rotate(35 100 100)"><rect fill="currentColor" x="92" y="6" width="16" height="104" rx="4"/><path fill="currentColor" d="M100 100c-40 0-48 30-38 48 8 14-6 22 4 34 12 14 56 14 68 0 10-12-4-20 4-34 10-18 2-48-38-48Z"/><rect x="84" y="140" width="32" height="8" fill="var(--paper)" opacity=".6"/></g>`,
+ feather:`${[-50,-25,0,25,50].map(a=>`<ellipse transform="rotate(${a} 100 168)" cx="100" cy="88" rx="16" ry="70" fill="currentColor" opacity="${.55+Math.abs(a)/150}"/>`).join("")}`,
+ banjo:`<g transform="rotate(-35 100 100)"><circle cx="100" cy="140" r="44" fill="none" stroke="currentColor" stroke-width="8"/><circle cx="100" cy="140" r="32" fill="currentColor" opacity=".5"/><rect fill="currentColor" x="93" y="10" width="14" height="96" rx="4"/><path d="M88 14h24" stroke="currentColor" stroke-width="8"/></g>`,
+ turntable:`<rect x="14" y="40" width="172" height="124" rx="12" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="86" cy="102" r="46" fill="currentColor"/><circle cx="86" cy="102" r="10" fill="var(--paper)" opacity=".6"/><path d="M160 54V124L118 136" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>`
+};
+const rot=id=>{let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))%97;return (h%9)-4};
+function photo(id){const m=M[id];return `<div class="ph" style="--pc:${BC(m.b)==="var(--cream)"?"#d8c9a8":BC(m.b)}"><img class="real" src="photos/${id}.jpg" alt="" loading="lazy">${false?``:`<svg viewBox="0 0 200 200" aria-hidden="true">${ICON[INS[id]]}</svg><span class="ini2" aria-hidden="true">${m.ini}</span>`}</div>`}
+function bigPolaroid(id){const m=M[id];return `<figure class="pol drop" style="--r:${rot(id)}deg">${photo(id)}<figcaption>${esc(m.name)}<small>${m.life}</small>${(window.PHOTO_CREDITS||{})[id]?`<span class="credit">${esc(window.PHOTO_CREDITS[id])}</span>`:""}</figcaption></figure>`}
+
+/* ---------- Карта музыкантов ---------- */
+const net=document.getElementById("net"),panel=document.getElementById("panel"),roster=document.getElementById("roster");
+const BC=b=>BANDS[b].c;
+(function drawNet(){
+  let s=BANDS.map(b=>`<g class="band"><rect x="${b.x}" y="14" width="${b.w}" height="832" rx="16" fill="${b.c}" opacity=".05"/><text x="${b.x+14}" y="38">${b.t}</text></g>`).join("");
+  EDGES.forEach(([a,b,l],k)=>{const A=M[a],B=M[b],mx=(A.x+B.x)/2,my=(A.y+B.y)/2,dx=B.x-A.x,dy=B.y-A.y,len=Math.hypot(dx,dy)||1,bend=.12*len;
+    s+=`<path class="edge" data-k="${k}" d="M${A.x} ${A.y}Q${(mx-dy/len*bend).toFixed(1)} ${(my+dx/len*bend).toFixed(1)} ${B.x} ${B.y}"><title>${esc(A.name)} — ${esc(B.name)}: ${esc(l)}</title></path>`});
+  for(const id in M){const m=M[id];
+    s+=`<g class="node" data-m="${id}" tabindex="0" role="button" aria-label="${esc(m.name)}"><circle cx="${m.x}" cy="${m.y}" r="28" fill="${BC(m.b)}"/><text class="ini" x="${m.x}" y="${m.y+5}">${m.ini}</text><text class="nm" x="${m.x}" y="${m.y+50}">${esc(m.name)}</text></g>`}
+  net.innerHTML=s;
+  net.querySelectorAll(".node").forEach(n=>{n.addEventListener("click",()=>selectM(n.dataset.m));n.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();selectM(n.dataset.m)}})});
+  roster.innerHTML=BANDS.map((B,bi)=>{const ids=Object.keys(M).filter(id=>M[id].b===bi);const [t,yrs]=B.t.split(" · ");
+    return `<div class="rgroup" style="--c:${B.c}"><div class="rhead">${esc(t)}${(yrs||(bi===0?"1900–30-е":""))?`<small>${esc(yrs||"1900–30-е")}</small>`:""}</div><div class="rlist">${ids.map(id=>`<button class="ros" type="button" data-m="${id}" aria-pressed="false"><span class="rph">${photo(id)}</span><span class="rn">${esc(M[id].name)}</span></button>`).join("")}</div></div>`}).join("");
+  roster.querySelectorAll(".ros").forEach(b=>b.addEventListener("click",()=>selectM(b.dataset.m)));
+})();
+function selectM(id){
+  const m=M[id];
+  const mine=EDGES.map((e,k)=>[e,k]).filter(([e])=>e[0]===id||e[1]===id);
+  const near=new Set([id,...mine.map(([e])=>e[0]===id?e[1]:e[0])]);
+  net.querySelectorAll(".node").forEach(n=>{n.classList.toggle("sel",n.dataset.m===id);n.classList.toggle("off",!near.has(n.dataset.m))});
+  const on=new Set(mine.map(([,k])=>String(k)));
+  net.querySelectorAll(".edge").forEach(e=>{e.classList.toggle("on",on.has(e.dataset.k));e.classList.toggle("off",!on.has(e.dataset.k))});
+  roster.querySelectorAll(".ros").forEach(b=>{const on=b.dataset.m===id;b.setAttribute("aria-pressed",on?"true":"false");if(on&&roster.scrollWidth>roster.clientWidth)roster.scrollLeft=b.offsetLeft-roster.offsetLeft-(roster.clientWidth-b.offsetWidth)/2});
+  const ci=ERAS.findIndex(e=>e.id===m.ch);
+  panel.style.setProperty("--c",BC(m.b)==="var(--cream)"?"var(--brass)":BC(m.b));
+  panel.innerHTML=`${bigPolaroid(id)}<div><div class="meta">${m.life} · ${esc(m.role)}</div><h3>${esc(m.name)}</h3><p>${esc(m.bio)}</p>
+   ${ci>=0?`<button class="chap" type="button" data-i="${ci}">Глава «${esc(ERAS[ci].title)}» ↑</button>`:""}</div><div><h4>С кем работал</h4><ul class="conn">${mine.map(([e])=>{const o=e[0]===id?e[1]:e[0];return `<li><button type="button" data-m="${o}"><b>${esc(M[o].name)}</b> · ${esc(e[2])}</button></li>`}).join("")}</ul>
+   <h4>Послушать</h4>${playAllBtn(AT[id]||[],"Слушать всё")}${trackRows(AT[id]||[])}</div>`;
+  panel.querySelectorAll(".conn button").forEach(b=>b.addEventListener("click",()=>selectM(b.dataset.m)));
+  const cb=panel.querySelector(".chap");if(cb)cb.addEventListener("click",()=>{stopFilm();go(+cb.dataset.i);document.getElementById("stage").scrollIntoView({behavior:"smooth"})});
+}
+document.querySelectorAll(".who-btn").forEach(b=>b.addEventListener("click",()=>{stopFilm();selectM(b.dataset.m);document.getElementById("people").scrollIntoView({behavior:"smooth"})}));
+selectM("drjohn");
+
+
+/* ---------- Раздел: индейцы Марди Гра ---------- */
+(function(){
+ const roles=[
+  ["Big Chief","Вождь","Ведёт племя и решает, куда оно идёт. У него самый роскошный костюм."],
+  ["Spy Boy","Разведчик","Идёт на несколько кварталов впереди и высматривает другие племена."],
+  ["Flag Boy","Знаменосец","Несёт флаг племени и передаёт сигналы от разведчика вождю."],
+  ["Wild Man","Дикарь","Расчищает дорогу вождю на улице."],
+  ["Big Queen","Королева","Идёт рядом с вождём в собственном костюме."],
+  ["Trail Chief","Замыкающий вождь","Прикрывает вождя сзади. Бывают ещё Second Chief и принцессы."]
+ ];
+ document.getElementById("mgiRoles").innerHTML=roles.map(r=>`<div class="role"><b>${r[0]}</b><span>${r[1]}</span><p>${r[2]}</p></div>`).join("");
+ const days=[
+  ["Марди Гра","Жирный вторник","Главный день: племена выходят в новых костюмах, и вожди встречаются на улицах."],
+  ["Ночь Святого Иосифа","19 марта","Выход после заката. Бисер и стразы горят под уличными фонарями."],
+  ["Super Sunday","воскресенье около 19 марта","Дневное шествие племён. Традиция появилась в 1970-х."]
+ ];
+ document.getElementById("mgiDays").innerHTML=days.map(d=>`<div class="day"><span>${d[1]}</span><b>${d[0]}</b><p>${d[2]}</p></div>`).join("");
+ const line=[
+  ["1953","Дэнни Баркер выпускает четыре песни по мотивам песен индейцев, среди них «Chocko Mo Feendo Hey».","barker-chockomo"],
+  ["1953","Sugar Boy Crawford соединяет два клича в песню «Jock-A-Mo».","sugarboy-jockamo"],
+  ["1964","Профессор Лонгхэр записывает «Big Chief» Эрла Кинга — карнавальный гимн.","longhair-bigchief"],
+  ["1965","The Dixie Cups перепевают «Jock-A-Mo» как «Iko Iko».","dixiecups-iko"],
+  ["1970","Wild Magnolias выпускают сингл «Handa Wanda» и выступают на первом Jazz Fest.","wildmag-handa"],
+  ["1974","Альбом The Wild Magnolias с группой Вилли Ти: песни индейцев становятся фанком.","wildmag-peacepipe"],
+  ["1976","Биг Чиф Джолли, его племянники Невиллы и The Meters записывают The Wild Tchoupitoulas.","jolly-indianred"],
+  ["1992","Биг Чиф Дональд Харрисон-младший и Dr. John: альбом «Indian Blues».","harrison-indianblues"],
+  ["2018","Cha Wa — альбом «Spyboy», номинация на «Грэмми».","chawa-mypeople"]
+ ];
+ const L=listId(line.map(x=>x[2]));
+ document.getElementById("mgiLine").innerHTML=line.map((x,i)=>`<li><span class="yr">${x[0]}</span><p>${esc(x[1])}</p><button class="trk mini-play" type="button" data-l="${L}" data-i="${LISTS[L].indexOf(x[2])}" data-k="${x[2]}" aria-label="Слушать"><span class="pl" aria-hidden="true"></span></button></li>`).join("");
+ const tribes=[["Creole Wild West","старейшее известное племя, 1880-е"],["Yellow Pocahontas","племя Тути Монтаны"],["Wild Magnolias","Биг Чиф Бо Доллис"],["Golden Eagles","Биг Чиф Монк Будро"],["Wild Tchoupitoulas","Биг Чиф Джолли"],["Guardians of the Flame","Биг Чиф Дональд Харрисон-старший"],["Congo Square Nation","Биг Чиф Дональд Харрисон-младший, с 1999 года"],["Golden Blades","одно из племён Аптауна"],["Comanche Hunters","племя Девятого округа"]];
+ document.getElementById("mgiTribes").innerHTML=tribes.map(t=>`<li><b>${t[0]}</b><span>${t[1]}</span></li>`).join("");
+ const ppl=["bodollis","monk","jolly","harrison","willietee","sugarboy","dixiecups","chawa","barker"];
+ document.getElementById("mgiCards").innerHTML=ppl.map(id=>{const m=M[id];return `<article class="mcard" style="--c:${BC(m.b)==="var(--cream)"?"var(--brass)":BC(m.b)}">
+   ${bigPolaroid(id).replace('class="pol drop"','class="pol"')}
+   <div class="mbody"><div class="meta">${m.life} · ${esc(m.role)}</div><h3>${esc(m.name)}</h3><p>${esc(m.bio)}</p></div>
+   <div class="mtracks">${playAllBtn(AT[id]||[],"Слушать")}${trackRows(AT[id]||[])}<button class="tomap" type="button" data-m="${id}">Связи на карте ↓</button></div></article>`}).join("");
+ document.getElementById("mgiPlay").outerHTML=playAllBtn(MGI_LIST,"Слушать подборку индейцев");
+ document.querySelectorAll("#mgiCards .tomap").forEach(b=>b.addEventListener("click",()=>{selectM(b.dataset.m);document.getElementById("people").scrollIntoView({behavior:"smooth"})}));
+})();
+
+document.getElementById("dNext").addEventListener("click",nextTrack);
+document.getElementById("dPrev").addEventListener("click",prevTrack);
+document.getElementById("dClose").addEventListener("click",closeDock);
+(function(){const a=document.createElement("a");a.className="chip mgi-chip";a.href="#mgi";a.innerHTML="<b>Индейцы</b><span>Марди Гра</span>";chips.appendChild(a)})();
+setIdx(0);chipEls[0].setAttribute("aria-current","true");
+</script>
+</body>
+</html>
