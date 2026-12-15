@@ -1067,8 +1067,78 @@ const ICON={
  turntable:`<rect x="14" y="40" width="172" height="124" rx="12" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="86" cy="102" r="46" fill="currentColor"/><circle cx="86" cy="102" r="10" fill="var(--paper)" opacity=".6"/><path d="M160 54V124L118 136" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>`
 };
 const rot=id=>{let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))%97;return (h%9)-4};
-function photo(id){const m=M[id];return `<div class="ph" style="--pc:${BC(m.b)==="var(--cream)"?"#d8c9a8":BC(m.b)}"><img class="real" src="photos/${id}.jpg" alt="" loading="lazy">${false?``:`<svg viewBox="0 0 200 200" aria-hidden="true">${ICON[INS[id]]}</svg><span class="ini2" aria-hidden="true">${m.ini}</span>`}</div>`}
-function bigPolaroid(id){const m=M[id];return `<figure class="pol drop" style="--r:${rot(id)}deg">${photo(id)}<figcaption>${esc(m.name)}<small>${m.life}</small>${(window.PHOTO_CREDITS||{})[id]?`<span class="credit">${esc(window.PHOTO_CREDITS[id])}</span>`:""}</figcaption></figure>`}
+function photo(id){const m=M[id];return `<div class="ph" style="--pc:${BC(m.b)==="var(--cream)"?"#d8c9a8":BC(m.b)}"><img class="real" data-photo-id="${id}" src="photos/${id}.jpg" alt="Портрет: ${esc(m.name)}" loading="lazy" onerror="this.style.display='none'">${`<svg viewBox="0 0 200 200" aria-hidden="true">${ICON[INS[id]]}</svg><span class="ini2" aria-hidden="true">${m.ini}</span>`}</div>`}
+
+/* ---------- Портреты из Wikimedia Commons ---------- */
+/* Загружаются только изображения с открытой лицензией; если подходящего файла нет,
+   остаётся фирменная иллюстрация. Подпись к фото содержит автора, лицензию и источник. */
+const COMMONS_NAMES={
+  ory:"Kid Ory",oliver:"King Oliver jazz musician",morton:"Jelly Roll Morton",
+  armstrong:"Louis Armstrong",bechet:"Sidney Bechet",bartholomew:"Dave Bartholomew musician",
+  matassa:"Cosimo Matassa",fats:"Fats Domino",lloydprice:"Lloyd Price singer",
+  palmer:"Earl Palmer drummer",richard:"Little Richard",smiley:"Smiley Lewis",
+  huey:"Huey Piano Smith",longhair:"Professor Longhair",guitarslim:"Guitar Slim musician",
+  earlking:"Earl King musician",toussaint:"Allen Toussaint",irma:"Irma Thomas singer",
+  kdoe:"Ernie K-Doe",kenner:"Chris Kenner singer",dorsey:"Lee Dorsey",
+  jessiehill:"Jessie Hill musician",drjohn:"Dr John musician",meters:"The Meters band",
+  nevilles:"Neville Brothers band",jolly:"Big Chief Jolly Mardi Gras Indian",
+  willietee:"Willie Tee musician",bodollis:"Bo Dollis",monk:"Monk Boudreaux",
+  booker:"James Booker pianist",barker:"Danny Barker musician",
+  dirtydozen:"Dirty Dozen Brass Band",wynton:"Wynton Marsalis",
+  blanchard:"Terence Blanchard",ellis:"Ellis Marsalis",branford:"Branford Marsalis",
+  harrison:"Donald Harrison jazz musician",connick:"Harry Connick Jr",
+  shorty:"Trombone Shorty",rebirth:"Rebirth Brass Band",kermit:"Kermit Ruffins",
+  christian:"Christian Scott aTunde Adjuah",batiste:"Jon Batiste",
+  mannie:"Mannie Fresh",birdman:"Birdman rapper",juvenile:"Juvenile rapper",
+  wayne:"Lil Wayne",masterp:"Master P",mystikal:"Mystikal rapper",
+  katey:"Katey Red",freedia:"Big Freedia"
+};
+const COMMONS_OK=/^(public domain|cc0|cc by(?:-sa)?(?:\s|$))/i;
+const COMMONS_BAD=/(logo|poster|album.?cover|record.?cover|book.?cover|drawing|painting|statue|sculpture|stamp|ticket)/i;
+const commonsCache={};
+async function findCommonsPortrait(id){
+  const query=COMMONS_NAMES[id]; if(!query)return null;
+  const api="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=10&gsrsearch="+encodeURIComponent(query+" portrait")+"&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=640&format=json&origin=*";
+  try{
+    const response=await fetch(api); if(!response.ok)return null;
+    const data=await response.json();
+    const pages=Object.values(data.query?.pages||{});
+    const candidates=pages.map(page=>{
+      const info=page.imageinfo?.[0], meta=info?.extmetadata||{};
+      const license=(meta.LicenseShortName?.value||"").replace(/<[^>]*>/g,"").trim();
+      const artist=(meta.Artist?.value||"").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();
+      const credit=(meta.Credit?.value||"").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();
+      const title=(page.title||"").replace(/^File:/,"");
+      const desc=(meta.ImageDescription?.value||"").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();
+      if(!info?.thumburl||!COMMONS_OK.test(license)||COMMONS_BAD.test(title))return null;
+      const text=(title+" "+desc).toLowerCase();
+      const terms=query.toLowerCase().split(/\\s+/).filter(w=>w.length>2);
+      const matches=terms.filter(w=>text.includes(w)).length;
+      return {url:info.thumburl,title,license,artist:artist||credit||"Автор не указан",page:"https://commons.wikimedia.org/wiki/"+encodeURIComponent(page.title),matches};
+    }).filter(Boolean).sort((a,b)=>b.matches-a.matches);
+    return candidates[0]||null;
+  }catch(e){return null}
+}
+async function loadCommonsPortraits(){
+  const ids=Object.keys(COMMONS_NAMES);
+  let cursor=0;
+  async function worker(){
+    while(cursor<ids.length){
+      const id=ids[cursor++];
+      try{const local=await fetch("photos/"+id+".jpg",{method:"HEAD"});if(local.ok)continue;}catch(e){}
+      const result=await findCommonsPortrait(id);
+      if(!result)continue;
+      commonsCache[id]=result;
+      document.querySelectorAll(`[data-photo-id="${id}"]`).forEach(el=>{
+        if(el.tagName.toLowerCase()==="image")el.setAttribute("href",result.url);
+        else {el.src=result.url;el.style.display="";}
+      });
+    }
+  }
+  await Promise.all(Array.from({length:4},()=>worker()));
+}
+
+function bigPolaroid(id){const m=M[id];return `<figure class="pol drop" style="--r:${rot(id)}deg">${photo(id)}<figcaption>${esc(m.name)}<small>${m.life}</small>${commonsCache[id]?`<span class="credit">Фото: ${esc(commonsCache[id].artist)} · ${esc(commonsCache[id].license)} · <a href="${commonsCache[id].page}" target="_blank" rel="noopener">Wikimedia Commons</a></span>`:((window.PHOTO_CREDITS||{})[id]?`<span class="credit">${esc(window.PHOTO_CREDITS[id])}</span>`:"")}</figcaption></figure>`}
 
 /* ---------- Карта музыкантов ---------- */
 const net=document.getElementById("net"),panel=document.getElementById("panel"),roster=document.getElementById("roster");
@@ -1091,13 +1161,14 @@ const BC=b=>BANDS[b].c;
     else{const mx=(B.x-A.x)/2;d=`M${A.x} ${A.y}C${A.x+mx} ${A.y} ${B.x-mx} ${B.y} ${B.x} ${B.y}`}
     s+=`<path class="edge" data-k="${k}" d="${d}"><title>${esc(M[a].name)} — ${esc(M[b].name)}: ${esc(l)}</title></path>`});
   for(const id in M){const m=M[id];
-    s+=`<g class="node" data-m="${id}" tabindex="0" role="button" aria-label="${esc(m.name)}"><circle cx="${m.x}" cy="${m.y}" r="14" fill="${BC(m.b)}"/><text class="ini" x="${m.x}" y="${m.y+3.5}">${m.ini.slice(0,2)}</text><image class="real" href="photos/${id}.jpg" x="${m.x-14}" y="${m.y-14}" width="28" height="28" clip-path="url(#nc)" preserveAspectRatio="xMidYMid slice"/><circle class="ring" cx="${m.x}" cy="${m.y}" r="14"/><text class="nm" x="${m.x+22}" y="${m.y+5}">${esc(m.name)}</text></g>`}
+    s+=`<g class="node" data-m="${id}" tabindex="0" role="button" aria-label="${esc(m.name)}"><circle cx="${m.x}" cy="${m.y}" r="14" fill="${BC(m.b)}"/><text class="ini" x="${m.x}" y="${m.y+3.5}">${m.ini.slice(0,2)}</text><image class="real" data-photo-id="${id}" href="photos/${id}.jpg" x="${m.x-14}" y="${m.y-14}" width="28" height="28" clip-path="url(#nc)" preserveAspectRatio="xMidYMid slice"/><circle class="ring" cx="${m.x}" cy="${m.y}" r="14"/><text class="nm" x="${m.x+22}" y="${m.y+5}">${esc(m.name)}</text></g>`}
   net.innerHTML=s;
   net.querySelectorAll(".node").forEach(n=>{n.addEventListener("click",()=>{selectM(n.dataset.m);const r=panel.getBoundingClientRect();if(r.top>innerHeight-120)panel.scrollIntoView({behavior:"smooth",block:"start"})});n.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();selectM(n.dataset.m)}})});
   roster.innerHTML=BANDS.map((B,bi)=>{const ids=Object.keys(M).filter(id=>M[id].b===bi);const [t,yrs]=B.t.split(" · ");
     return `<div class="rgroup" style="--c:${B.c}"><div class="rhead">${esc(t)}${(yrs||(bi===0?"1900–30-е":""))?`<small>${esc(yrs||"1900–30-е")}</small>`:""}</div><div class="rlist">${ids.map(id=>`<button class="ros" type="button" data-m="${id}" aria-pressed="false"><span class="rph">${photo(id)}</span><span class="rn">${esc(M[id].name)}</span></button>`).join("")}</div></div>`}).join("");
   roster.querySelectorAll(".ros").forEach(b=>b.addEventListener("click",()=>selectM(b.dataset.m)));
 })();
+loadCommonsPortraits();
 function selectM(id){
   const m=M[id];
   const mine=EDGES.map((e,k)=>[e,k]).filter(([e])=>e[0]===id||e[1]===id);
