@@ -53,12 +53,25 @@ h1 em{font-style:normal;color:var(--rose)}
 /* ---------- Лента лет ---------- */
 .years{position:sticky;top:0;z-index:5;background:rgba(20,17,42,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .years-in{max-width:1180px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 24px;scrollbar-width:thin}
-.chip{position:relative;flex:0 0 auto;border:1px solid var(--line);background:var(--ink2);border-radius:12px;padding:7px 12px 8px;text-align:left;overflow:hidden;min-width:96px}
-.chip b{display:block;font-family:var(--display);font-weight:600;font-size:1rem;font-variant-numeric:tabular-nums}
-.chip span{display:block;font-size:.72rem;color:var(--mute);white-space:nowrap}
-.chip::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:var(--p,0%);background:var(--brass)}
-.chip[aria-current="true"]{border-color:var(--brass);background:#2b2350}
-.chip[aria-current="true"] b{color:var(--brass)}
+.chip{--g:linear-gradient(115deg,#e7ae45,#ec5f86,#46bfa3,#9d8cff,#e7ae45);position:relative;flex:0 0 auto;border:1.5px solid transparent;
+  background:linear-gradient(var(--ink2),var(--ink2)) padding-box,var(--g) border-box;background-size:100% 100%,300% 100%;
+  animation:chipflow 7s linear infinite;animation-delay:calc(var(--i,0) * -.6s);border-radius:12px;padding:7px 12px 8px;text-align:left;overflow:hidden;min-width:96px;
+  transition:transform .25s cubic-bezier(.2,.9,.3,1.3),box-shadow .25s}
+.chip b{position:relative;z-index:1;display:block;font-family:var(--display);font-weight:600;font-size:1rem;font-variant-numeric:tabular-nums}
+.chip span{position:relative;z-index:1;display:block;font-size:.72rem;color:var(--mute);white-space:nowrap}
+.chip::before{content:"";position:absolute;inset:-2px;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.22) 48%,rgba(255,255,255,.05) 56%,transparent 70%);
+  transform:translateX(-130%);animation:sheen 5.5s ease-in-out infinite;animation-delay:calc(var(--i,0) * .28s);pointer-events:none}
+.chip::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:var(--p,0%);background:var(--cream);z-index:2}
+.chip:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 8px 22px rgba(236,95,134,.28),0 0 0 1px rgba(255,255,255,.06)}
+.chip:hover span{color:var(--cream)}
+.chip[aria-current="true"]{background:var(--g) border-box;background-size:300% 100%;animation:chipflow 4s linear infinite;
+  box-shadow:0 6px 24px rgba(231,174,69,.35),0 0 18px rgba(236,95,134,.25);transform:translateY(-2px)}
+.chip[aria-current="true"] b,.chip[aria-current="true"] span{color:var(--night)}
+.chip[aria-current="true"] span{font-weight:600}
+@keyframes chipflow{from{background-position:0 0,0% 50%}to{background-position:0 0,300% 50%}}
+.chip[aria-current="true"]{animation-name:chipflow1}
+@keyframes chipflow1{from{background-position:0% 50%}to{background-position:300% 50%}}
+@keyframes sheen{0%,62%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
 
 /* ---------- Сцена ---------- */
 .stage{max-width:1180px;margin:0 auto;padding:28px 24px 12px}
@@ -124,7 +137,7 @@ footer p{margin:0 0 6px;max-width:80ch}
 .people-head p{margin:0;color:var(--mute);max-width:62ch}
 .net-wrap{display:grid;gap:18px}
 .net{overflow-x:auto;border:1px solid var(--line);border-radius:22px;background:var(--ink2)}
-.net svg{display:block;min-width:1320px;width:100%;height:auto}
+.net svg{display:block;min-width:880px;width:100%;height:auto}
 .net .band text{font-family:var(--display);font-size:15px;letter-spacing:.08em;fill:var(--mute);text-transform:uppercase}
 .edge{fill:none;stroke:var(--mute);stroke-width:2;opacity:.35;transition:opacity .25s,stroke .25s}
 .edge.on{stroke:var(--brass);opacity:1;stroke-width:3}
@@ -250,7 +263,7 @@ body.docked footer{padding-bottom:340px}
 .mbody p{margin:0;font-size:.9rem;line-height:1.45}
 .mbody .tracks{margin-top:2px}
 .tomap{justify-self:start;border:0;background:transparent;color:var(--mute);font-size:.82rem;padding:2px 0;text-decoration:underline}
-.chip.mgi-chip{background:linear-gradient(135deg,rgba(236,95,134,.25),rgba(70,191,163,.2));border-color:var(--rose);text-decoration:none;color:var(--cream)}
+.chip.mgi-chip{text-decoration:none;color:var(--cream);background:linear-gradient(135deg,#3b2050,#173a3a) padding-box,var(--g) border-box;background-size:100% 100%,300% 100%}
 .credit{display:block;font-family:var(--body);font-size:.62rem;font-weight:400;opacity:.6;margin-top:4px}
 .ph img.real{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
 @media (max-width:900px){.mgi .grid2{grid-template-columns:1fr}}
@@ -272,6 +285,127 @@ body.docked footer{padding-bottom:340px}
 .rn{min-width:0}
 @media (max-width:1000px){.roster{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:640px){.roster{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- Карта: пять колонок ---------- */
+.net .band .bt{font-family:var(--display);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.net .band .by{font-family:var(--body);font-size:12px;fill:var(--mute);letter-spacing:0;text-transform:none}
+.node circle{stroke:var(--night);stroke-width:2}
+.node .ring{fill:none}
+.node image.real{opacity:0;transition:opacity .3s}.node image.real.ok{opacity:1}
+.node .ini{font-size:9px}
+.node .nm{font-size:14px;text-anchor:start;stroke-width:4px}
+.node:hover .nm{fill:var(--brass)}
+.node.sel .ring{stroke:var(--cream);stroke-width:3}
+.node.sel .nm{fill:var(--brass);font-weight:700}
+.edge{stroke-width:1.5;opacity:.22}
+.edge.on{stroke-width:2.5}
+
+/* ---------- Полоса эпох: кнопки справа ---------- */
+.years-row{display:flex;align-items:center;gap:10px;padding-right:16px}
+.years-row .years-in{flex:1;min-width:0;max-width:none;margin:0}
+.eramusic{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--ink2);border-radius:999px;padding:8px 14px;font-size:.82rem;font-weight:600;color:var(--mute)}
+.eramusic .eq{height:12px;opacity:.35}
+.eramusic .eq i{animation-play-state:paused}
+.eramusic.on{color:var(--cream);border-color:rgba(70,191,163,.7)}
+.eramusic.on .eq{opacity:1;color:var(--jade)}
+.eramusic.playing .eq i{animation-play-state:running}
+.eramusic:hover{border-color:var(--jade)}
+.more{position:relative;flex:0 0 auto}
+.more-btn{position:relative;font-family:var(--display);font-weight:800;font-size:.88rem;letter-spacing:.02em;border:1.5px solid transparent;border-radius:999px;padding:10px 18px;color:var(--brass);
+ background:linear-gradient(#1b1736,#1b1736) padding-box,linear-gradient(115deg,#e7ae45,#ec5f86,#46bfa3,#9d8cff,#e7ae45) border-box;background-size:100% 100%,300% 100%;animation:chipflow 6s linear infinite;
+ transition:color .25s,box-shadow .3s,transform .25s;overflow:visible;white-space:nowrap}
+.more-btn .txt{position:relative;z-index:1}
+.more:hover .more-btn,.more.open .more-btn{color:#000;background:linear-gradient(115deg,#ffd77a,#e7ae45,#ffcf6a,#f6b4c8,#ffd77a) border-box;background-size:300% 100%;animation:chipflow1 3s linear infinite;
+ box-shadow:0 0 0 3px rgba(231,174,69,.25),0 8px 30px rgba(231,174,69,.45);transform:translateY(-1px)}
+.spark{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;pointer-events:none;z-index:3;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);
+ animation:spark 1s cubic-bezier(.2,.7,.3,1) forwards;filter:drop-shadow(0 0 3px rgba(255,215,122,.9))}
+@keyframes spark{0%{transform:translate(0,0) scale(0) rotate(0);opacity:1}25%{transform:translate(calc(var(--dx)*.35),calc(var(--dy)*.35)) scale(var(--s)) rotate(calc(var(--r)*.5));opacity:1}100%{transform:translate(var(--dx),calc(var(--dy) + 22px)) scale(0) rotate(var(--r));opacity:0}}
+.more-live{position:absolute;right:-6px;top:-8px;z-index:4;background:#e0334f;color:#fff;font-size:.62rem;font-weight:800;letter-spacing:.06em;border-radius:999px;padding:2px 7px;cursor:pointer;animation:livepulse 1.4s ease-in-out infinite}
+.more-live[hidden]{display:none}
+@keyframes livepulse{50%{box-shadow:0 0 0 5px rgba(224,51,79,.25)}}
+.more-menu{position:absolute;right:0;top:calc(100% + 10px);width:300px;display:grid;gap:4px;padding:8px;border-radius:16px;background:#1b1736;border:1px solid var(--line);box-shadow:0 24px 50px rgba(0,0,0,.6);
+ opacity:0;visibility:hidden;transform:translateY(-8px) scale(.98);transform-origin:top right;transition:opacity .2s,transform .2s,visibility 0s .2s;z-index:20}
+.more-menu::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.more:hover .more-menu,.more.open .more-menu,.more:focus-within .more-menu{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
+.more-menu button{display:grid;gap:2px;text-align:left;border:0;background:transparent;border-radius:12px;padding:10px 12px;color:var(--cream)}
+.more-menu button b{font-family:var(--display);font-weight:600;font-size:.95rem}
+.more-menu button small{color:var(--mute);font-size:.8rem}
+.more-menu button:hover,.more-menu button:focus-visible{background:linear-gradient(115deg,rgba(231,174,69,.18),rgba(236,95,134,.14),rgba(70,191,163,.14))}
+.more-menu button:hover b{color:var(--brass)}
+@media (max-width:700px){.eramusic .lbl{display:none}.more-btn{padding:9px 13px;font-size:.78rem}}
+
+/* ---------- Окна ---------- */
+.sheet{position:fixed;inset:0;z-index:70;background:rgba(10,8,22,.72);backdrop-filter:blur(6px);display:flex;justify-content:center;align-items:flex-start;padding:5vh 16px;overflow-y:auto}
+.sheet[hidden]{display:none}
+.sheet-in{width:min(1000px,100%);background:#17132f;border:1px solid var(--line);border-radius:24px;padding:26px 28px 30px;box-shadow:0 30px 80px rgba(0,0,0,.6);display:grid;gap:16px;animation:sheetin .3s cubic-bezier(.2,.9,.3,1.1)}
+.sheet-in.narrow{width:min(720px,100%)}
+@keyframes sheetin{from{opacity:0;transform:translateY(18px) scale(.98)}}
+.sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.sheet-head h2{margin:4px 0 0;font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.05}
+.sheet-close{flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--ink2);font-size:1.1rem}
+.sheet-close:hover{border-color:var(--brass)}
+.sheet-lede{margin:0;color:var(--mute);max-width:70ch}
+body.sheet-open{overflow:hidden}
+body.docked .sheet{padding-bottom:360px}
+.dock{z-index:80}
+.dict-q{width:100%;font:inherit;color:var(--cream);background:var(--ink2);border:1px solid var(--line);border-radius:12px;padding:11px 14px}
+.dict-q:focus{outline:none;border-color:var(--brass)}
+.dict{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.term{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:rgba(0,0,0,.18)}
+.term b{display:block;font-family:var(--display);font-weight:600;color:var(--brass)}
+.term span{display:block;color:var(--mute);font-size:.82rem;margin-top:1px}
+.term p{margin:6px 0 0;font-size:.92rem;line-height:1.45}
+.empty{color:var(--mute)}
+.roots{display:grid;gap:16px}
+.root{border:1px solid var(--line);border-radius:18px;padding:16px 18px;background:rgba(0,0,0,.18);display:grid;grid-template-columns:minmax(200px,260px) minmax(0,1fr);gap:18px}
+.root-head{display:grid;gap:8px;align-content:start}
+.root-head h3{margin:0;font-family:var(--display);font-weight:800;font-size:1.4rem;color:var(--brass)}
+.root-head p{margin:0;font-size:.92rem}
+.chain{list-style:none;margin:0;padding:0;display:grid;gap:0;position:relative}
+.chain li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;position:relative;padding-bottom:10px}
+.chain li::before{content:"";position:absolute;left:25px;top:26px;bottom:-2px;width:2px;background:linear-gradient(var(--rose),var(--jade));opacity:.45}
+.chain li:last-child::before{display:none}
+.cy{font-family:var(--display);font-weight:600;font-size:.82rem;color:var(--rose);background:#17132f;border:1px solid var(--line);border-radius:999px;height:26px;display:grid;place-items:center;position:relative;z-index:1}
+.cbody p{margin:0 0 0 46px;font-size:.88rem;color:var(--mute);line-height:1.4}
+.crow{display:flex;align-items:center;gap:4px}
+.crow .trk{padding:4px 8px}
+.quiz{display:grid;gap:14px}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--mute);font-size:.88rem}
+.qtop b{color:var(--brass)}
+.qdots{display:flex;gap:5px}.qdots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.qdots i.was{background:var(--jade)}.qdots i.now{background:var(--brass);box-shadow:0 0 0 3px rgba(231,174,69,.25)}
+.qq{margin:0;font-family:var(--display);font-weight:600;font-size:clamp(1.15rem,3vw,1.45rem);line-height:1.25;text-wrap:balance}
+.qlisten{justify-self:start}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qopt{border:1px solid var(--line);background:var(--ink2);border-radius:14px;padding:14px 16px;text-align:left;font-size:1rem;transition:transform .15s,border-color .15s}
+.qopt:hover:not(:disabled){border-color:var(--brass);transform:translateY(-2px)}
+.qopt.right{border-color:var(--jade);background:rgba(70,191,163,.2)}
+.qopt.wrong{border-color:var(--rose);background:rgba(236,95,134,.2)}
+.qopt:disabled{cursor:default}
+.qfeed{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.qfeed .ok{color:var(--jade)}.qfeed .no{color:var(--rose)}
+.qfeed .btn{margin-left:auto}
+.qres{text-align:center;display:grid;gap:10px;justify-items:center;padding:10px 0}
+.qscore{font-family:var(--display);font-weight:800;font-size:4rem;line-height:1;background:linear-gradient(115deg,#e7ae45,#ec5f86,#46bfa3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.qscore small{font-size:1.4rem}
+.qres h3{margin:0;font-family:var(--display);font-size:1.5rem}
+.qres p{margin:0;color:var(--mute);max-width:44ch}
+.oz{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;align-items:center}
+.oz-disc{width:180px;height:180px;border-radius:50%;background:repeating-radial-gradient(circle,#0d0b1c 0 3px,#1a1636 3px 5px);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.oz-disc span{width:74px;height:74px;border-radius:50%;background:linear-gradient(135deg,#ec5f86,#e7ae45);display:grid;place-items:center;font-family:var(--display);font-weight:800;color:var(--night)}
+body.oz-on .oz-disc{animation:spin 4s linear infinite}
+.oz-body{display:grid;gap:10px}
+.oz-body p{margin:0}
+.oz-time b{color:var(--brass);text-transform:capitalize}
+.oz-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+#ozPlay .ico{width:0;height:0;border-left:11px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent}
+#ozPlay.on .ico{width:11px;height:11px;border:0;background:currentColor;border-radius:2px}
+.oz-vol{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:.88rem}
+.oz-vol input{accent-color:var(--brass)}
+.oz-state{color:var(--mute);font-size:.9rem;min-height:1.3em}
+.oz-state[data-s="play"]{color:var(--jade)}.oz-state[data-s="err"]{color:var(--rose)}
+.oz-note{font-size:.84rem;color:var(--mute)}
+.oz-note a{color:var(--brass)}
+@media (max-width:760px){.root{grid-template-columns:1fr}.qopts{grid-template-columns:1fr}.oz{grid-template-columns:1fr;justify-items:center}.oz-disc{width:140px;height:140px}.sheet-in{padding:20px 16px 24px}}
 @media (max-width:820px){
   .slide{grid-template-columns:1fr;gap:20px}
   .hero{padding-top:44px}
@@ -301,7 +435,20 @@ body.docked footer{padding-bottom:340px}
 </header>
 
 <nav class="years" aria-label="Годы">
+  <div class="years-row">
   <div class="years-in" id="chips"></div>
+  <button class="eramusic on" id="eraMusic" type="button" aria-pressed="true" title="Включать музыку эпохи при переключении глав"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="lbl">Музыка эпох</span></button>
+  <div class="more" id="more">
+    <button class="more-btn" id="moreBtn" type="button" aria-haspopup="true" aria-expanded="false"><span class="txt">Больше Джаза</span></button>
+    <span class="more-live" id="moreLive" hidden title="Остановить радио">● LIVE</span>
+    <div class="more-menu" role="menu">
+      <button role="menuitem" type="button" data-open="slovar"><b>Словарь</b><small>Second line, Spy Boy, баунс и другие слова</small></button>
+      <button role="menuitem" type="button" data-open="rodoslovnye"><b>Родословные песен</b><small>Как «Jock-A-Mo» стала «Iko Iko»</small></button>
+      <button role="menuitem" type="button" data-open="viktorina"><b>Викторина</b><small>10 вопросов с музыкальными подсказками</small></button>
+      <button role="menuitem" type="button" data-open="wwoz"><b>Радио WWOZ</b><small>Новый Орлеан в прямом эфире</small></button>
+    </div>
+  </div>
+  </div>
 </nav>
 
 <main class="stage" id="stage">
@@ -354,14 +501,44 @@ body.docked footer{padding-bottom:340px}
   <div class="people-head">
     <div class="kicker">Кто с кем играл</div>
     <h2 id="people-h">Карта музыкантов</h2>
-    <p>Выберите музыканта в списке или нажмите на кружок на карте, чтобы прочитать о нём, послушать его записи и увидеть связи. Линии соединяют учителей и учеников, партнёров по записям, продюсеров и артистов. На карте 54 музыканта и группы, её можно прокручивать вбок.</p>
+    <p>Колонки — эпохи, линии — связи: учителя и ученики, партнёры по записям, продюсеры и артисты. Нажмите на имя, чтобы увидеть связи музыканта, прочитать о нём и послушать его записи.</p>
   </div>
-  <div class="roster" id="roster" aria-label="Музыканты по эпохам"></div>
+  <div class="roster" id="roster" hidden></div>
   <div class="net-wrap">
-    <div class="net"><svg id="net" viewBox="0 0 1800 860" role="group" aria-label="Связи между музыкантами"></svg></div>
+    <div class="net"><svg id="net" viewBox="0 0 1130 700" role="group" aria-label="Связи между музыкантами"></svg></div>
     <div class="panel" id="panel" aria-live="polite"></div>
   </div>
 </section>
+
+<div class="sheet" id="sh-dict" hidden role="dialog" aria-modal="true" aria-labelledby="dict-h"><div class="sheet-in">
+  <div class="sheet-head"><div><div class="kicker">Больше Джаза</div><h2 id="dict-h">Словарь</h2></div><button class="sheet-close" type="button" aria-label="Закрыть">✕</button></div>
+  <p class="sheet-lede">Слова, которые встречаются в гиде. Всего: <b id="dictCount"></b>.</p>
+  <input class="dict-q" id="dictQ" type="search" placeholder="Найти слово: second line, баунс, Spy Boy…" autocomplete="off">
+  <div class="dict" id="dictList"></div>
+</div></div>
+<div class="sheet" id="sh-roots" hidden role="dialog" aria-modal="true" aria-labelledby="roots-h"><div class="sheet-in">
+  <div class="sheet-head"><div><div class="kicker">Больше Джаза</div><h2 id="roots-h">Родословные песен</h2></div><button class="sheet-close" type="button" aria-label="Закрыть">✕</button></div>
+  <p class="sheet-lede">Новоорлеанские песни уходили в мир и возвращались в новых версиях. Слушайте цепочку целиком или по звеньям.</p>
+  <div class="roots" id="rootsList"></div>
+</div></div>
+<div class="sheet" id="sh-quiz" hidden role="dialog" aria-modal="true" aria-labelledby="quiz-h"><div class="sheet-in narrow">
+  <div class="sheet-head"><div><div class="kicker">Больше Джаза</div><h2 id="quiz-h">Викторина</h2></div><button class="sheet-close" type="button" aria-label="Закрыть">✕</button></div>
+  <div class="quiz" id="quizBox"></div>
+</div></div>
+<div class="sheet" id="sh-wwoz" hidden role="dialog" aria-modal="true" aria-labelledby="oz-h"><div class="sheet-in narrow">
+  <div class="sheet-head"><div><div class="kicker">Больше Джаза · прямой эфир</div><h2 id="oz-h">WWOZ 90.7 FM</h2></div><button class="sheet-close" type="button" aria-label="Закрыть">✕</button></div>
+  <div class="oz">
+    <div class="oz-disc" aria-hidden="true"><span>90.7</span></div>
+    <div class="oz-body">
+      <p>Некоммерческая радиостанция Нового Орлеана, которая живёт на пожертвования слушателей. В эфире джаз, блюз, брасс, фанк, R&amp;B, песни индейцев Марди Гра и трансляции с Jazz Fest. Станция в эфире с 4 декабря 1980 года, а её позывной означает «Wonderful Wizard of OZ».</p>
+      <p class="oz-time">В Новом Орлеане сейчас: <b id="ozTime"></b></p>
+      <div class="oz-ctl"><button class="btn primary" id="ozPlay" type="button"><span class="ico"></span><span class="lbl">Слушать эфир</span></button>
+        <label class="oz-vol">Громкость <input id="ozVol" type="range" min="0" max="1" step="0.05" value="1"></label></div>
+      <p class="oz-state" id="ozState" data-s="stop"></p>
+      <p class="oz-note">Радио играет, даже если закрыть это окно: выключить его можно здесь или кнопкой ● LIVE рядом с «Больше Джаза». Сайт станции: <a href="https://www.wwoz.org/" target="_blank" rel="noopener">wwoz.org</a></p>
+    </div>
+  </div>
+</div></div>
 
 <div class="dock" id="dock" hidden role="region" aria-label="Плеер">
   <div id="ytwrap"><div id="ytp"></div></div>
@@ -370,6 +547,7 @@ body.docked footer{padding-bottom:340px}
     <b id="dTitle"></b><small id="dArtist"></small>
     <div class="dock-ctl">
       <button id="dPrev" type="button" aria-label="Предыдущий трек">⏮</button>
+      <button id="dPlay" type="button" aria-label="Пауза">⏸</button>
       <button id="dNext" type="button" aria-label="Следующий трек">⏭</button>
       <a id="dExt" href="#" target="_blank" rel="noopener">YouTube ↗</a>
       <button id="dClose" type="button" aria-label="Закрыть плеер">✕</button>
@@ -913,6 +1091,7 @@ ERAS.forEach(e=>{e.tracks=CH[e.id]||[]});
 
 /* ---------- Плеер ---------- */
 document.addEventListener("error",e=>{const t=e.target;if(t&&t.classList&&t.classList.contains("real"))t.remove()},true);
+document.addEventListener("load",e=>{const t=e.target;if(t&&t.classList&&t.classList.contains("real"))t.classList.add("ok")},true);
 const TR=window.TRACKS||{};
 const LISTS={};
 function listId(keys){const id="l"+keys.join("|").split("").reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7).toString(36);LISTS[id]=keys.filter(k=>TR[k]);return id}
@@ -924,7 +1103,7 @@ let ytReady=false,ytPlayer=null,Q=null,ytFallbackTimer=null;
 window.onYouTubeIframeAPIReady=function(){ytReady=true};
 (function(){try{const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";s.async=true;document.head.appendChild(s)}catch(e){}})();
 function playList(L,i){if(!LISTS[L]||!LISTS[L].length)return;Q={L,i:Math.max(0,Math.min(i,LISTS[L].length-1))};loadCur()}
-function loadCur(){const k=LISTS[Q.L][Q.i],t=TR[k];const dock=document.getElementById("dock");
+function loadCur(){try{if(typeof radio!=="undefined"&&!radio.paused)radioStop()}catch(e){}const k=LISTS[Q.L][Q.i],t=TR[k];const dock=document.getElementById("dock");
  dock.hidden=false;document.body.classList.add("docked");
  document.getElementById("dTitle").textContent=t.t;document.getElementById("dArtist").textContent=t.a+(t.y?" · "+t.y:"");
  document.getElementById("dPos").textContent=(Q.i+1)+" / "+LISTS[Q.L].length;
@@ -938,14 +1117,14 @@ function loadCur(){const k=LISTS[Q.L][Q.i],t=TR[k];const dock=document.getElemen
   wrap.innerHTML='<div id="ytp"></div>';
   ytPlayer=new YT.Player("ytp",{videoId:t.id,width:"100%",height:"100%",
    playerVars:{autoplay:1,rel:0,playsinline:1,modestbranding:1},
-   events:{onStateChange:e=>{if(e.data===0)nextTrack()},onError:()=>{document.getElementById("dNote").hidden=false}}});
+   events:{onStateChange:e=>{ytState=e.data;dockState();if(e.data===0)nextTrack()},onError:()=>{document.getElementById("dNote").hidden=false}}});
   return}
  if(ytPlayer){try{ytPlayer.destroy()}catch(e){}ytPlayer=null}
  wrap.innerHTML=`<iframe src="https://www.youtube.com/embed/${encodeURIComponent(t.id)}?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="${esc(t.t)}"></iframe>`;
  document.getElementById("dNote").hidden=false}
 function nextTrack(){if(!Q)return;if(Q.i<LISTS[Q.L].length-1){Q.i++;loadCur()}}
 function prevTrack(){if(!Q)return;if(Q.i>0){Q.i--;loadCur()}}
-function closeDock(){if(ytPlayer){try{ytPlayer.stopVideo()}catch(e){}}document.getElementById("ytwrap").innerHTML='<div id="ytp"></div>';ytPlayer=null;
+function closeDock(){try{ytState=-1;setTimeout(dockState,0)}catch(e){}if(ytPlayer){try{ytPlayer.stopVideo()}catch(e){}}document.getElementById("ytwrap").innerHTML='<div id="ytp"></div>';ytPlayer=null;
  document.getElementById("dock").hidden=true;document.body.classList.remove("docked");document.querySelectorAll(".trk.playing").forEach(b=>b.classList.remove("playing"))}
 document.addEventListener("click",e=>{
  const b=e.target.closest(".trk");if(b){playList(b.dataset.l,+b.dataset.i);return}
@@ -973,8 +1152,8 @@ ERAS.forEach((e,i)=>{
   </div>`;
   track.appendChild(sl);
   const ch=document.createElement("button");
-  ch.className="chip";ch.type="button";ch.innerHTML=`<b>${e.year}</b><span>${e.label}</span>`;
-  ch.addEventListener("click",()=>{stopFilm();go(i)});
+  ch.className="chip";ch.type="button";ch.style.setProperty("--i",i);ch.innerHTML=`<b>${e.year}</b><span>${e.label}</span>`;
+  ch.addEventListener("click",()=>{stopFilm();go(i);try{maybeEra(i)}catch(e){}});
   chips.appendChild(ch);
 });
 
@@ -989,6 +1168,7 @@ function setIdx(i){
   const cc=chips;cc.scrollLeft=chipEls[i].offsetLeft-cc.offsetLeft-(cc.clientWidth-chipEls[i].offsetWidth)/2;
   document.getElementById("count").textContent=(i+1)+" / "+ERAS.length;
   document.getElementById("prev").disabled=i===0;document.getElementById("next").disabled=i===ERAS.length-1;
+  try{maybeEra(i)}catch(e){}
 }
 let st;track.addEventListener("scroll",()=>{clearTimeout(st);st=setTimeout(()=>{setIdx(Math.round(track.scrollLeft/track.clientWidth))},80)});
 document.getElementById("prev").onclick=()=>{stopFilm();go(idx-1)};
@@ -998,7 +1178,7 @@ document.getElementById("startBtn").onclick=()=>{document.getElementById("stage"
 window.addEventListener("resize",()=>{track.scrollLeft=idx*track.clientWidth});
 
 /* ---------- Фильм ---------- */
-const SLIDE_MS=12000;let film=null;
+const SLIDE_MS=20000;let film=null;
 const filmBtn=document.getElementById("film");
 function startFilm(){
   film={i:idx===ERAS.length-1?0:idx,t0:performance.now()};
@@ -1046,13 +1226,26 @@ function bigPolaroid(id){const m=M[id];return `<figure class="pol drop" style="-
 const net=document.getElementById("net"),panel=document.getElementById("panel"),roster=document.getElementById("roster");
 const BC=b=>BANDS[b].c;
 (function drawNet(){
-  let s=BANDS.map(b=>`<g class="band"><rect x="${b.x}" y="14" width="${b.w}" height="832" rx="16" fill="${b.c}" opacity=".05"/><text x="${b.x+14}" y="38">${b.t}</text></g>`).join("");
-  EDGES.forEach(([a,b,l],k)=>{const A=M[a],B=M[b],mx=(A.x+B.x)/2,my=(A.y+B.y)/2,dx=B.x-A.x,dy=B.y-A.y,len=Math.hypot(dx,dy)||1,bend=.12*len;
-    s+=`<path class="edge" data-k="${k}" d="M${A.x} ${A.y}Q${(mx-dy/len*bend).toFixed(1)} ${(my+dx/len*bend).toFixed(1)} ${B.x} ${B.y}"><title>${esc(A.name)} — ${esc(B.name)}: ${esc(l)}</title></path>`});
+  const ORDER=[["oliver","ory","armstrong","morton","bechet"],
+   ["bartholomew","fats","matassa","lloydprice","palmer","richard","smiley","huey","longhair","guitarslim","earlking","sugarboy"],
+   ["drjohn","toussaint","irma","kdoe","kenner","dorsey","jessiehill","meters","nevilles","jolly","willietee","bodollis","monk","dixiecups","booker"],
+   ["barker","dirtydozen","rebirth","kermit","ellis","wynton","branford","blanchard","harrison","christian","connick","shorty","batiste","chawa"],
+   ["mannie","birdman","juvenile","wayne","masterp","mystikal","katey","freedia"]];
+  for(const id in M){if(!ORDER[M[id].b].includes(id))ORDER[M[id].b].push(id)}
+  const W=1130,CW=W/5,TOP=76,RH=40,H=TOP+Math.max(...ORDER.map(o=>o.length))*RH+10;
+  ORDER.forEach((ids,c)=>ids.forEach((id,r)=>{if(M[id]){M[id].x=c*CW+32;M[id].y=TOP+r*RH+16}}));
+  net.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  let s=`<defs><clipPath id="nc" clipPathUnits="objectBoundingBox"><circle cx=".5" cy=".5" r=".5"/></clipPath></defs>`;
+  s+=BANDS.map((b,c)=>{const [t,y]=b.t.split(" · ");return `<g class="band"><rect x="${c*CW+4}" y="4" width="${CW-8}" height="${H-8}" rx="14" fill="${b.c}" opacity=".06"/><rect x="${c*CW+18}" y="4" width="${CW-36}" height="3" rx="1.5" fill="${b.c}"/><text class="bt" x="${c*CW+18}" y="34" style="fill:${b.c}">${esc(t)}</text><text class="by" x="${c*CW+18}" y="54">${esc(y||(c===0?"1900–30-е":""))}</text></g>`}).join("");
+  EDGES.forEach(([a,b,l],k)=>{let A=M[a],B=M[b];if(!A||!B)return;if(A.x>B.x){const t=A;A=B;B=t}
+    let d;
+    if(Math.abs(A.x-B.x)<1){const bend=Math.min(26,8+Math.abs(B.y-A.y)*.05);d=`M${A.x} ${A.y}C${A.x-bend} ${A.y} ${B.x-bend} ${B.y} ${B.x} ${B.y}`}
+    else{const mx=(B.x-A.x)/2;d=`M${A.x} ${A.y}C${A.x+mx} ${A.y} ${B.x-mx} ${B.y} ${B.x} ${B.y}`}
+    s+=`<path class="edge" data-k="${k}" d="${d}"><title>${esc(M[a].name)} — ${esc(M[b].name)}: ${esc(l)}</title></path>`});
   for(const id in M){const m=M[id];
-    s+=`<g class="node" data-m="${id}" tabindex="0" role="button" aria-label="${esc(m.name)}"><circle cx="${m.x}" cy="${m.y}" r="28" fill="${BC(m.b)}"/><text class="ini" x="${m.x}" y="${m.y+5}">${m.ini}</text><text class="nm" x="${m.x}" y="${m.y+50}">${esc(m.name)}</text></g>`}
+    s+=`<g class="node" data-m="${id}" tabindex="0" role="button" aria-label="${esc(m.name)}"><circle cx="${m.x}" cy="${m.y}" r="14" fill="${BC(m.b)}"/><text class="ini" x="${m.x}" y="${m.y+3.5}">${m.ini.slice(0,2)}</text><image class="real" href="photos/${id}.jpg" x="${m.x-14}" y="${m.y-14}" width="28" height="28" clip-path="url(#nc)" preserveAspectRatio="xMidYMid slice"/><circle class="ring" cx="${m.x}" cy="${m.y}" r="14"/><text class="nm" x="${m.x+22}" y="${m.y+5}">${esc(m.name)}</text></g>`}
   net.innerHTML=s;
-  net.querySelectorAll(".node").forEach(n=>{n.addEventListener("click",()=>selectM(n.dataset.m));n.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();selectM(n.dataset.m)}})});
+  net.querySelectorAll(".node").forEach(n=>{n.addEventListener("click",()=>{selectM(n.dataset.m);const r=panel.getBoundingClientRect();if(r.top>innerHeight-120)panel.scrollIntoView({behavior:"smooth",block:"start"})});n.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();selectM(n.dataset.m)}})});
   roster.innerHTML=BANDS.map((B,bi)=>{const ids=Object.keys(M).filter(id=>M[id].b===bi);const [t,yrs]=B.t.split(" · ");
     return `<div class="rgroup" style="--c:${B.c}"><div class="rhead">${esc(t)}${(yrs||(bi===0?"1900–30-е":""))?`<small>${esc(yrs||"1900–30-е")}</small>`:""}</div><div class="rlist">${ids.map(id=>`<button class="ros" type="button" data-m="${id}" aria-pressed="false"><span class="rph">${photo(id)}</span><span class="rn">${esc(M[id].name)}</span></button>`).join("")}</div></div>`}).join("");
   roster.querySelectorAll(".ros").forEach(b=>b.addEventListener("click",()=>selectM(b.dataset.m)));
@@ -1121,7 +1314,221 @@ selectM("drjohn");
 document.getElementById("dNext").addEventListener("click",nextTrack);
 document.getElementById("dPrev").addEventListener("click",prevTrack);
 document.getElementById("dClose").addEventListener("click",closeDock);
-(function(){const a=document.createElement("a");a.className="chip mgi-chip";a.href="#mgi";a.innerHTML="<b>Индейцы</b><span>Марди Гра</span>";chips.appendChild(a)})();
+(function(){const a=document.createElement("a");a.className="chip mgi-chip";a.style.setProperty("--i",ERAS.length);a.href="#mgi";a.innerHTML="<b>Индейцы</b><span>Марди Гра</span>";chips.appendChild(a)})();
+
+/* ================= Больше Джаза: словарь, родословные, викторина, WWOZ, музыка эпох ================= */
+const GLOSS=[
+ ["Second line","Вторая линия","Толпа, которая танцует за брасс-бэндом во время парада, и сам такой парад. «Первая линия» — оркестр и члены клуба, «вторая» — все, кто присоединился."],
+ ["Social Aid & Pleasure Club","Клуб взаимопомощи","Общества, которые с XIX века помогали своим членам с лечением и похоронами. Сегодня они устраивают воскресные парады second line с брасс-бэндами."],
+ ["Jazz funeral","Джазовые похороны","Похоронная процессия с оркестром: к кладбищу идут под медленные гимны, обратно — под весёлую музыку и танцы."],
+ ["Brass band","Брасс-бэнд","Уличный духовой оркестр: трубы, тромбоны, саксофоны, сузафон и барабаны. Из таких оркестров вырос джаз."],
+ ["Sousaphone","Сузафон","Туба, которая обвивает музыканта и смотрит раструбом вперёд. Играет бас в брасс-бэнде."],
+ ["Mardi Gras","Марди Гра","«Жирный вторник» — последний день карнавала перед Великим постом и главный праздник города."],
+ ["Krewe","Крю","Карнавальное общество, которое устраивает парады и балы Марди Гра. Самые известные — Rex и Zulu."],
+ ["Masking","Выход в костюме","Так индейцы Марди Гра называют выход на улицу в новом костюме: «to mask Indian»."],
+ ["Big Chief","Биг Чиф","Вождь племени индейцев Марди Гра. Ведёт племя, у него самый роскошный костюм."],
+ ["Spy Boy","Разведчик","Идёт впереди племени и высматривает другие племена."],
+ ["Flag Boy","Знаменосец","Несёт флаг племени и передаёт сигналы от разведчика вождю."],
+ ["Wild Man","Дикарь","Расчищает дорогу вождю на улице."],
+ ["Big Queen","Королева","Идёт рядом с вождём в собственном костюме."],
+ ["Indian Red","Индиан Ред","Песня-молитва, которой племена открывают и закрывают свой выход."],
+ ["Super Sunday","Супер-воскресенье","Дневное шествие индейцев Марди Гра в воскресенье около 19 марта."],
+ ["Congo Square","Конго-сквер","Площадь, где в XVIII–XIX веках по воскресеньям собирались порабощённые африканцы, чтобы танцевать и играть на барабанах. Сейчас это часть парка Луи Армстронга."],
+ ["Storyville","Сторивилл","Квартал развлечений (1897–1917), где по ночам работали первые джазмены."],
+ ["Treme","Треме","Один из старейших чёрных районов Америки, родина многих брасс-бэндов. Так же называется сериал HBO."],
+ ["Frenchmen Street","Френчмен-стрит","Улица клубов в районе Марини, где живая музыка звучит каждый вечер."],
+ ["Spanish tinge","«Испанский оттенок»","Выражение Джелли Ролла Мортона: карибские и латинские ритмы, без которых, по его словам, нет настоящего джаза."],
+ ["Tresillo","Тресильо","Ритмическая фигура 3+3+2 кубинского происхождения. Её слышно от регтайма до фанка и баунса."],
+ ["Bounce","Баунс","Новоорлеанский хип-хоп с кличами и танцевальным битом. Появился в начале 1990-х."],
+ ["Triggerman","Триггермен","Бит из трека Show Boys «Drag Rap», на котором построен почти весь баунс."],
+ ["Sissy bounce","Сисси-баунс","Ветвь баунса, которую создали квир-исполнители, например Katey Red и Big Freedia."],
+ ["Creole","Креолы","Потомки французских и испанских колонистов, африканцев и выходцев с Карибов. Креольская культура — основа музыки и кухни города."],
+ ["Gumbo","Гамбо","Густой суп из всего сразу и символ смешения культур. Так называется и альбом Dr. John 1972 года."],
+ ["Jazz Fest","Джаз-фест","New Orleans Jazz & Heritage Festival. Проходит весной, впервые прошёл в 1970 году."],
+ ["Preservation Hall","Презервейшн-холл","Маленький зал во Французском квартале, где с 1961 года каждый вечер играют традиционный джаз."],
+ ["Tipitina's","Типитинас","Клуб, названный в честь песни Профессора Лонгхэра."],
+ ["NOCCA","Школа искусств","New Orleans Center for Creative Arts — школа, где учились многие музыканты новых поколений."],
+ ["Crescent City / Big Easy","«Город-полумесяц» / «Биг Изи»","Прозвища Нового Орлеана. Первое — из-за изгиба Миссисипи, вдоль которого стоит город."],
+ ["Lagniappe","Ланьяп","Местное словечко: маленький бонус «сверху», который дарит продавец."],
+ ["Who Dat","«Ху дат»","Клич болельщиков футбольной команды New Orleans Saints."]
+];
+const ROOTS=[
+ {t:"Iko Iko",d:"Два клича индейцев Марди Гра, которые стали мировым хитом.",items:[
+  ["sugarboy-jockamo","Sugar Boy Crawford соединяет два клича индейцев в песню «Jock-A-Mo». В чарты она не попала."],
+  ["dixiecups-iko","The Dixie Cups записывают её почти случайно, дурачась в студии, и получают международный хит."],
+  ["drjohn-iko","Dr. John берёт её в «Gumbo» — альбом, посвящённый музыке его детства."],
+  ["bellestars-iko","Британская версия 1982 года. В 1989-м, после фильма «Человек дождя», она поднялась на 14-е место в США."],
+  ["wellington-iko","Версия с Папуа — Новой Гвинеи и Соломоновых островов: вышла в 2017 году, а в 2021-м разлетелась по TikTok."]]},
+ {t:"Hey Pocky Way",d:"Клич индейцев, ставший фанком.",items:[
+  ["meters-pocky","The Meters строят песню на кличах индейцев Марди Гра (альбом «Rejuvenation», 1974)."],
+  ["jolly-pocky","Через два года её поёт Биг Чиф Джолли с племянниками Невиллами и The Meters."],
+  ["nevilles-pocky","The Neville Brothers берут её в альбом «Fiyo on the Bayou» (1981). Здесь — их концертная версия."],
+  ["dead-pocky","Grateful Dead играли её на концертах в 1987–1990 годах, около тридцати раз."]]},
+ {t:"Junco Partner",d:"Старый блюз новоорлеанских улиц: Dr. John называл его гимном городского дна.",items:[
+  ["waynes-junco","Первая запись (1951). К тому времени песню давно знали музыканты Нового Орлеана."],
+  ["drjohn-junko","Dr. John перепевает её на «Gumbo» (1972)."],
+  ["booker-junco","Джеймс Букер делает её заглавной песней своего альбома 1976 года. Здесь — его концертная версия."],
+  ["clash-junco","The Clash записывают регги-версию для альбома «Sandinista!» (1980)."]]},
+ {t:"I Hear You Knocking",d:"Песня Дейва Бартоломью, которая трижды стала хитом.",items:[
+  ["smiley-knocking","Смайли Льюис, на фортепиано — Хьюи «Пиано» Смит (1955)."],
+  ["gale-knocking","В том же году свою поп-версию выпускает Гейл Сторм — так тогда часто поступали с хитами чёрных артистов."],
+  ["edmunds-knocking","Дэйв Эдмундс в 1970 году поднимает песню на первое место в Великобритании."]]},
+ {t:"Land of 1000 Dances",d:"Песня-перечень танцев, которую подхватила вся Америка.",items:[
+  ["kenner-1000","Крис Кеннер пишет и записывает её (1962)."],
+  ["cannibal-1000","Cannibal & the Headhunters из Лос-Анджелеса добавляют знаменитое «на-на-на-на-на» (1965)."],
+  ["pickett-1000","Уилсон Пикетт превращает её в соул-хит 1966 года."]]},
+ {t:"Ya Ya",d:"Первый хит Ли Дорси и шутка Джона Леннона.",items:[
+  ["dorsey-yaya","Ли Дорси, 1961."],
+  ["lennon-yaya","Джон Леннон записывает короткую версию для альбома «Walls and Bridges» (1974). На барабанах — его сын Джулиан."]]},
+ {t:"Working in the Coal Mine",d:"От новоорлеанского соула к нью-вейву.",items:[
+  ["dorsey-coalmine","Песню пишет и продюсирует Аллен Туссен, поёт Ли Дорси (1966)."],
+  ["devo-coalmine","Devo делают из неё нью-вейв (1981)."]]},
+ {t:"Southern Nights",d:"Песня Туссена о детстве в Луизиане.",items:[
+  ["toussaint-southern","Аллен Туссен поёт сам (1975)."],
+  ["campbell-southern","Глен Кэмпбелл в 1977 году выводит её на первое место в США."]]},
+ {t:"Lady Marmalade",d:"Хит, записанный в Новом Орлеане, — дважды номер один.",items:[
+  ["labelle-marmalade","Туссен приносит песню группе Labelle и записывает её на своей студии Sea-Saint. В 1975 году она на первом месте."],
+  ["moulin-marmalade","Кристина Агилера, Lil' Kim, Mýa и Pink перепевают её для фильма «Мулен Руж!» (2001) и снова занимают первое место."]]},
+ {t:"Indian Red",d:"Песня-молитва индейцев Марди Гра.",items:[
+  ["barker-indianred","Версия Дэнни Баркера."],
+  ["jolly-indianred","The Wild Tchoupitoulas, 1976."]]}
+];
+const QUIZ=[
+ {q:"Как называлась студия Косимо Матассы, где записывались Фэтс Домино и Литтл Ричард?",a:["J&M","Sea-Saint","Sun","Chess"]},
+ {q:"Кто написал карнавальный гимн «Big Chief»?",a:["Эрл Кинг","Профессор Лонгхэр","Dr. John","Аллен Туссен"],e:"Песню написал Эрл Кинг, а записал в 1964 году Профессор Лонгхэр.",k:"longhair-bigchief"},
+ {q:"Из какой песни выросла «Iko Iko»?",a:["«Jock-A-Mo»","«Hey Pocky Way»","«Indian Red»","«Handa Wanda»"],k:"sugarboy-jockamo"},
+ {q:"Кто в 1970 году собрал детский оркестр при церкви Fairview?",a:["Дэнни Баркер","Эллис Марсалис","Аллен Туссен","Кид Ори"],e:"Через него прошли Уинтон и Брэнфорд Марсалисы, а выпускники основали Dirty Dozen."},
+ {q:"Внуком какого музыканта является Trombone Shorty?",a:["Джесси Хилла","Ли Дорси","Фэтса Домино","Эрни Кей-Доу"],k:"jessiehill-oohpoo"},
+ {q:"Кто в племени индейцев Марди Гра идёт впереди и высматривает другие племена?",a:["Spy Boy","Flag Boy","Wild Man","Big Queen"]},
+ {q:"Кого называли «вождём вождей»?",a:["Тути Монтану","Бо Доллиса","Монка Будро","Биг Чифа Джолли"]},
+ {q:"Какая группа была студийной командой Аллена Туссена?",a:["The Meters","Dirty Dozen Brass Band","Rebirth Brass Band","The Dixie Cups"],k:"meters-cissy"},
+ {q:"В каком году прошёл первый Jazz Fest?",a:["1970","1961","1977","1983"]},
+ {q:"Кто первым записал «Junco Partner»?",a:["Джеймс Уэйнс","Dr. John","The Clash","Джеймс Букер"],k:"waynes-junco"},
+ {q:"Кого Кинг Оливер позвал в Чикаго второй трубой?",a:["Луи Армстронга","Кида Ори","Сидни Беше","Джелли Ролла Мортона"],k:"oliver-dipper"},
+ {q:"Что такое second line?",a:["Толпа, которая танцует за брасс-бэндом","Второй голос в хоре","Запасной состав оркестра","Название ночного клуба"]},
+ {q:"Кто спродюсировал «Lady Marmalade» группы Labelle?",a:["Аллен Туссен","Дейв Бартоломью","Mannie Fresh","Косимо Матасса"],k:"labelle-marmalade"},
+ {q:"Какой лейбл в 1991 году основали Birdman и его брат Слим?",a:["Cash Money","No Limit","Minit","Specialty"]},
+ {q:"На каком бите построен почти весь баунс?",a:["«Triggerman» из «Drag Rap»","«Cissy Strut»","«Funky Drummer»","«Iko Iko»"]},
+ {q:"Когда индейцы Марди Гра выходят после заката 19 марта?",a:["В ночь Святого Иосифа","В Super Sunday","На Марди Гра","На Хэллоуин"]},
+ {q:"Какой квартал закрыли в 1917 году?",a:["Сторивилл","Треме","Френчмен-стрит","Марини"]},
+ {q:"Кто первым записал «Hey Pocky A-Way»?",a:["The Meters","The Neville Brothers","The Wild Magnolias","Dirty Dozen Brass Band"],k:"meters-pocky"},
+ {q:"Кто сыграл фортепиано в «I Hear You Knocking» Смайли Льюиса?",a:["Хьюи «Пиано» Смит","Фэтс Домино","Аллен Туссен","Джеймс Букер"],k:"smiley-knocking"},
+ {q:"Чем знаменита улица Френчмен-стрит?",a:["Клубами с живой музыкой","Карнавальным парадом Rex","Студией J&M","Кладбищем Сент-Луис"]}
+];
+
+/* ---------- окна ---------- */
+const SHEETS={slovar:"sh-dict",rodoslovnye:"sh-roots",viktorina:"sh-quiz",wwoz:"sh-wwoz"};
+let openSheet=null;
+function showSheet(name){const id=SHEETS[name];if(!id)return;if(openSheet&&openSheet!==id)document.getElementById(openSheet).hidden=true;
+ const el=document.getElementById(id);el.hidden=false;openSheet=id;document.body.classList.add("sheet-open");
+ if(location.hash!=="#"+name)history.replaceState(null,"","#"+name);
+ const c=el.querySelector(".sheet-close");c&&c.focus({preventScroll:true});
+ if(name==="viktorina"&&!quizState)newQuiz();if(name==="wwoz")tickClock()}
+function hideSheet(){if(!openSheet)return;document.getElementById(openSheet).hidden=true;openSheet=null;document.body.classList.remove("sheet-open");
+ if(Object.keys(SHEETS).includes(location.hash.slice(1)))history.replaceState(null,"",location.pathname+location.search)}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&openSheet){hideSheet();e.stopPropagation()}},true);
+document.querySelectorAll(".sheet").forEach(s=>s.addEventListener("click",e=>{if(e.target===s||e.target.closest(".sheet-close"))hideSheet()}));
+document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>{showSheet(b.dataset.open);document.getElementById("more").classList.remove("open")}));
+function routeHash(){const n=location.hash.slice(1);if(SHEETS[n])showSheet(n)}
+window.addEventListener("hashchange",routeHash);
+
+/* ---------- словарь ---------- */
+(function(){
+ const list=document.getElementById("dictList"),q=document.getElementById("dictQ");
+ const items=[...GLOSS].sort((a,b)=>a[0].localeCompare(b[0],"en"));
+ function render(f){f=(f||"").trim().toLowerCase();
+  const r=items.filter(g=>!f||g.join(" ").toLowerCase().includes(f));
+  list.innerHTML=r.length?r.map(g=>`<div class="term"><b>${esc(g[0])}</b><span>${esc(g[1])}</span><p>${esc(g[2])}</p></div>`).join(""):`<p class="empty">Ничего не нашлось. Попробуйте другое слово.</p>`}
+ q.addEventListener("input",()=>render(q.value));render("");
+ document.getElementById("dictCount").textContent=GLOSS.length;
+})();
+
+/* ---------- родословные ---------- */
+(function(){
+ document.getElementById("rootsList").innerHTML=ROOTS.map(r=>{const keys=r.items.map(x=>x[0]).filter(k=>TR[k]);const L=listId(keys);
+  return `<article class="root"><div class="root-head"><h3>${esc(r.t)}</h3><p>${esc(r.d)}</p>${playAllBtn(keys,"Вся цепочка")}</div>
+   <ol class="chain">${r.items.filter(x=>TR[x[0]]).map(([k,n])=>{const t=TR[k],i=LISTS[L].indexOf(k);return `<li><span class="cy">${esc(t.y||"·")}</span><div class="cbody">
+    <div class="crow"><button class="trk" type="button" data-l="${L}" data-i="${i}" data-k="${k}"><span class="pl" aria-hidden="true"></span><span class="t"><b>${esc(t.t)}</b><br><small>${esc(t.a)}</small></span><span class="y"></span></button><a class="ext" href="${watchUrl(k)}" target="_blank" rel="noopener" aria-label="Открыть на YouTube">↗</a></div>
+    <p>${esc(n)}</p></div></li>`}).join("")}</ol></article>`}).join("");
+})();
+
+/* ---------- викторина ---------- */
+let quizState=null;
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function autoQs(n){const pool=Object.keys(TR).filter(k=>{const a=TR[k].a;return !/Традиц|\s(и|&)\s|feat|,|—/.test(a)});
+ const artists=[...new Set(pool.map(k=>TR[k].a))];const out=[];
+ for(const k of shuf(pool)){if(out.length>=n)break;const t=TR[k];if(out.some(o=>o.a[0]===t.a))continue;
+  const wrong=shuf(artists.filter(a=>a!==t.a)).slice(0,3);out.push({q:`Кто исполнил «${t.t}»${t.y?` (${t.y})`:""}?`,a:[t.a,...wrong],k})}
+ return out}
+function newQuiz(){const qs=shuf([...shuf(QUIZ).slice(0,6),...autoQs(4)]);quizState={qs,i:0,score:0,done:false};renderQuiz()}
+function renderQuiz(){const box=document.getElementById("quizBox"),s=quizState;
+ if(s.i>=s.qs.length){const n=s.score,tot=s.qs.length;
+  const title=n===tot?"Биг Чиф!":n>=7?"Spy Boy — зоркий глаз":n>=4?"Вторая линия — танцуете с нами":"Новичок на Френчмен-стрит";
+  const sub=n===tot?"Все ответы верные. Племя гордится вами.":n>=7?"Почти всё знаете. Осталось пару глав перечитать.":n>=4?"Неплохо! Послушайте родословные песен — там много подсказок.":"Загляните в главы и словарь и попробуйте ещё раз.";
+  box.innerHTML=`<div class="qres"><div class="qscore">${n}<small> из ${tot}</small></div><h3>${title}</h3><p>${sub}</p><button class="btn primary" id="qAgain" type="button">Ещё раунд</button></div>`;
+  document.getElementById("qAgain").onclick=newQuiz;return}
+ const q=s.qs[s.i];if(!q.order)q.order=shuf(q.a.map((_,j)=>j));
+ box.innerHTML=`<div class="qtop"><span>Вопрос ${s.i+1} из ${s.qs.length}</span><span class="qdots">${s.qs.map((_,j)=>`<i class="${j<s.i?"was":j===s.i?"now":""}"></i>`).join("")}</span><span>Счёт: <b>${s.score}</b></span></div>
+  <h3 class="qq">${esc(q.q)}</h3>${q.k&&TR[q.k]?`<button class="playall qlisten" type="button" data-l="${listId([q.k])}"><span class="ico"></span>Послушать подсказку</button>`:""}
+  <div class="qopts">${q.order.map(j=>`<button class="qopt" type="button" data-j="${j}">${esc(q.a[j])}</button>`).join("")}</div>
+  <div class="qfeed" id="qFeed" hidden></div>`;
+ box.querySelectorAll(".qopt").forEach(b=>b.addEventListener("click",()=>{if(q.answered)return;q.answered=true;const j=+b.dataset.j,ok=j===0;if(ok)s.score++;
+  box.querySelectorAll(".qopt").forEach(o=>{const jj=+o.dataset.j;o.disabled=true;if(jj===0)o.classList.add("right");else if(jj===j)o.classList.add("wrong")});
+  const f=document.getElementById("qFeed");f.hidden=false;
+  f.innerHTML=`<b class="${ok?"ok":"no"}">${ok?"Верно!":"Не совсем."}</b> ${esc(q.e||(ok?"":"Правильный ответ: "+q.a[0]+"."))} <button class="btn primary" id="qNext" type="button">${s.i+1<s.qs.length?"Дальше →":"Итог"}</button>`;
+  document.getElementById("qNext").onclick=()=>{s.i++;renderQuiz()}}));
+}
+
+/* ---------- WWOZ ---------- */
+const radio=new Audio();radio.preload="none";
+const RADIO_URL="https://wwoz-sc.streamguys1.com/wwoz-hi.mp3";
+function radioUI(state){document.body.classList.toggle("oz-on",state==="play");const b=document.getElementById("ozPlay"),st=document.getElementById("ozState");
+ b.classList.toggle("on",state==="play"||state==="load");b.querySelector(".lbl").textContent=state==="play"||state==="load"?"Стоп":"Слушать эфир";
+ st.textContent={play:"В эфире",load:"Подключаемся…",stop:"Остановлено",err:"Поток не отвечает. Попробуйте ещё раз или откройте wwoz.org."}[state]||"";
+ st.dataset.s=state;document.getElementById("moreLive").hidden=!(state==="play"||state==="load")}
+function radioPlay(){pauseYT();radio.src=RADIO_URL+"?t="+Date.now();radioUI("load");radio.play().catch(()=>radioUI("err"))}
+function radioStop(){radio.pause();radio.removeAttribute("src");radio.load();radioUI("stop")}
+radio.addEventListener("playing",()=>radioUI("play"));radio.addEventListener("error",()=>{if(radio.getAttribute("src"))radioUI("err")});
+document.getElementById("ozPlay").addEventListener("click",()=>{if(!radio.paused||document.getElementById("ozState").dataset.s==="load")radioStop();else radioPlay()});
+document.getElementById("ozVol").addEventListener("input",e=>{radio.volume=+e.target.value});
+document.getElementById("moreLive").addEventListener("click",e=>{e.stopPropagation();radioStop()});
+function tickClock(){try{document.getElementById("ozTime").textContent=new Intl.DateTimeFormat("ru-RU",{timeZone:"America/Chicago",hour:"2-digit",minute:"2-digit",weekday:"long"}).format(new Date())}catch(e){}}
+setInterval(tickClock,30000);tickClock();
+
+/* ---------- кнопка «Больше Джаза» и блёстки ---------- */
+(function(){
+ const more=document.getElementById("more"),btn=document.getElementById("moreBtn");
+ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;let timer=null;
+ const cols=["#e7ae45","#ffd77a","#ec5f86","#46bfa3","#9d8cff","#ffffff"];
+ function burst(n){if(reduce)return;const r=btn.getBoundingClientRect();
+  for(let i=0;i<n;i++){const s=document.createElement("i");s.className="spark";
+   const x=Math.random()*r.width,y=Math.random()*r.height,a=Math.random()*Math.PI*2,d=24+Math.random()*46;
+   s.style.cssText=`left:${x}px;top:${y}px;--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d-10}px;--s:${.5+Math.random()*.9};--r:${Math.random()*180}deg;background:${cols[i%cols.length]};animation-duration:${700+Math.random()*600}ms`;
+   btn.appendChild(s);s.addEventListener("animationend",()=>s.remove())}}
+ more.addEventListener("mouseenter",()=>{burst(16);clearInterval(timer);timer=setInterval(()=>burst(3),220)});
+ more.addEventListener("mouseleave",()=>{clearInterval(timer);more.classList.remove("open")});
+ btn.addEventListener("click",()=>{more.classList.toggle("open");btn.setAttribute("aria-expanded",more.classList.contains("open"));burst(12)});
+ document.addEventListener("click",e=>{if(!more.contains(e.target))more.classList.remove("open")});
+})();
+
+/* ---------- музыка эпох ---------- */
+let eraMusic=true,userActed=false,ytState=-1;
+try{const v=localStorage.getItem("nola-era-music");if(v!==null)eraMusic=v==="1"}catch(e){}
+["pointerdown","keydown"].forEach(ev=>document.addEventListener(ev,()=>{userActed=true},{once:true,capture:true}));
+function eraUI(){const b=document.getElementById("eraMusic");b.classList.toggle("on",eraMusic);b.setAttribute("aria-pressed",eraMusic);
+ b.querySelector(".lbl").textContent=eraMusic?"Музыка эпох":"Музыка эпох выкл.";b.classList.toggle("playing",eraMusic&&ytState===1)}
+function playEra(i){const keys=(ERAS[i]&&ERAS[i].tracks)||[];if(!keys.length)return;const L=listId(keys);
+ if(Q&&Q.L===L&&!document.getElementById("dock").hidden)return;playList(L,0)}
+function maybeEra(i){if(eraMusic&&userActed&&!openSheet)playEra(i)}
+document.getElementById("eraMusic").addEventListener("click",()=>{eraMusic=!eraMusic;try{localStorage.setItem("nola-era-music",eraMusic?"1":"0")}catch(e){}
+ if(eraMusic)playEra(idx);else closeDock();eraUI()});
+function pauseYT(){try{ytPlayer&&ytPlayer.pauseVideo&&ytPlayer.pauseVideo()}catch(e){}}
+document.getElementById("dPlay").addEventListener("click",()=>{if(!ytPlayer||!ytPlayer.getPlayerState)return;
+ if(ytPlayer.getPlayerState()===1)ytPlayer.pauseVideo();else{if(!radio.paused)radioStop();ytPlayer.playVideo()}});
+eraUI();
+function dockState(){const b=document.getElementById("dPlay");if(b){b.textContent=ytState===1?"⏸":"▶";b.setAttribute("aria-label",ytState===1?"Пауза":"Играть")}eraUI()}
+routeHash();
+
 setIdx(0);chipEls[0].setAttribute("aria-current","true");
 </script>
 </body>
