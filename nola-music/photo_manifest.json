@@ -1,0 +1,303 @@
+{
+  "ory": {
+    "filename": "Kidory.png",
+    "extension": "png",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kidory.png?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:Kidory.png",
+    "credit": "Okeh Records · public domain"
+  },
+  "oliver": {
+    "filename": "King Oliver (1915 portrait).jpg",
+    "extension": "jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/King%20Oliver%20%281915%20portrait%29.jpg?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:King_Oliver_(1915_portrait).jpg",
+    "credit": "неизвестный автор · public domain"
+  },
+  "morton": {
+    "filename": "Jelly Roll Morton (publicity photo, Bloom photographic studio, c. 1927).jpg",
+    "extension": "jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Jelly%20Roll%20Morton%20%28publicity%20photo%2C%20Bloom%20photographic%20studio%2C%20c.%201927%29.jpg?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:Jelly_Roll_Morton_(publicity_photo,_Bloom_photographic_studio,_c._1927).jpg",
+    "credit": "Bloom Photographic Studio · public domain"
+  },
+  "armstrong": {
+    "filename": "Louis Armstrong.jpg",
+    "extension": "jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Louis%20Armstrong.jpg?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:Louis_Armstrong.jpg",
+    "credit": "Herman Hiller / Library of Congress · public domain"
+  },
+  "bechet": {
+    "filename": "(Portrait of Sidney Bechet, New York, N.Y.(?), ca. July 1946) (LOC) (4888659740).jpg",
+    "extension": "jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/%28Portrait%20of%20Sidney%20Bechet%2C%20New%20York%2C%20N.Y.%28%3F%29%2C%20ca.%20July%201946%29%20%28LOC%29%20%284888659740%29.jpg?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:(Portrait_of_Sidney_Bechet,_New_York,_N.Y.(%3F),_ca._July_1946)_(LOC)_(4888659740).jpg",
+    "credit": "William P. Gottlieb / Library of Congress · public domain"
+  },
+  "bartholomew": {
+    "filename": "DaveBarth Cropped 2.jpg",
+    "extension": "jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/DaveBarth%20Cropped%202.jpg?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:DaveBarth_Cropped_2.jpg",
+    "credit": "Klaus Hiltscher · crop: Catfish Jim and the soapdish · CC BY-SA 2.0"
+  },
+  "fats": {
+    "filename": "Fats Domino in Amsterdam 1962 (crop).jpg",
+    "extension": "jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Fats%20Domino%20in%20Amsterdam%201962%20%28crop%29.jpg?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:Fats_Domino_in_Amsterdam_1962_(crop).jpg",
+    "credit": "Hugo van Gelderen / Anefo · CC0"
+  },
+  "lloydprice": {
+    "filename": "LloydPrice1996.jpg",
+    "extension": "jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/LloydPrice1996.jpg?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:LloydPrice1996.jpg",
+    "credit": "Masahiro Sumori · CC BY-SA 4.0"
+  },
+  "palmer": {
+    "filename": "Earl Palmer.jpg",
+    "extension": "jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Earl%20Palmer.jpg?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:Earl_Palmer.jpg",
+    "credit": "John Mathew Smith · CC BY-SA 2.0"
+  },
+  "richard": {
+    "filename": "Little Richard.jpg",
+    "extension": "jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Little%20Richard.jpg?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:Little_Richard.jpg",
+    "credit": "Robbie Drexhage · CC BY-SA 4.0"
+  },
+  "longhair": {
+    "filename": "New Orleans Jazz Fest 1975 - Jambalaya - Fess.jpg",
+    "extension": "jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/New%20Orleans%20Jazz%20Fest%201975%20-%20Jambalaya%20-%20Fess.jpg?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:New_Orleans_Jazz_Fest_1975_-_Jambalaya_-_Fess.jpg",
+    "credit": "неизвестный автор · public domain"
+  },
+  "earlking": {
+    "filename": "EarlKingatJazzFest1997.jpg",
+    "extension": "jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/EarlKingatJazzFest1997.jpg?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:EarlKingatJazzFest1997.jpg",
+    "credit": "Masahiro Sumori · см. лицензию на странице файла"
+  },
+  "toussaint": {
+    "filename": "Allentoussaint.jpg",
+    "extension": "jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Allentoussaint.jpg?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:Allentoussaint.jpg",
+    "credit": "Masahiro Sumori · CC BY-SA 3.0"
+  },
+  "irma": {
+    "filename": "Irma thomas 2008.jpg",
+    "extension": "jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Irma%20thomas%202008.jpg?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:Irma_thomas_2008.jpg",
+    "credit": "Definitiv · CC BY-SA 2.0 DE"
+  },
+  "jessiehill": {
+    "filename": "JessieHillatJazzFest1996.jpg",
+    "extension": "jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/JessieHillatJazzFest1996.jpg?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:JessieHillatJazzFest1996.jpg",
+    "credit": "Masahiro Sumori · CC BY-SA 3.0"
+  },
+  "drjohn": {
+    "filename": "20060714 Dr. John in Vienne, France (cropped).jpg",
+    "extension": "jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/20060714%20Dr.%20John%20in%20Vienne%2C%20France%20%28cropped%29.jpg?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:20060714_Dr._John_in_Vienne,_France_(cropped).jpg",
+    "credit": "автор и лицензия указаны на странице файла"
+  },
+  "meters": {
+    "filename": "Meters Wikepedia.jpg",
+    "extension": "jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Meters%20Wikepedia.jpg?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:Meters_Wikepedia.jpg",
+    "credit": "Annettejones07 · лицензия указана на странице файла"
+  },
+  "willietee": {
+    "filename": "WillieTeeMay51996.jpg",
+    "extension": "jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/WillieTeeMay51996.jpg?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:WillieTeeMay51996.jpg",
+    "credit": "автор и лицензия указаны на странице файла"
+  },
+  "bodollis": {
+    "filename": "JF100502 DSB Jazz&Heritage Bo Dollis & the Wild Magnolias.jpg",
+    "extension": "jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/JF100502%20DSB%20Jazz%26Heritage%20Bo%20Dollis%20%26%20the%20Wild%20Magnolias.jpg?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:JF100502_DSB_Jazz%26Heritage_Bo_Dollis_%26_the_Wild_Magnolias.jpg",
+    "credit": "Masahiro Sumori · лицензия указана на странице файла"
+  },
+  "monk": {
+    "filename": "MonkBoudreaux2006.jpg",
+    "extension": "jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/MonkBoudreaux2006.jpg?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:MonkBoudreaux2006.jpg",
+    "credit": "Masahiro Sumori · CC BY-SA 3.0"
+  },
+  "booker": {
+    "filename": "James Booker.jpg",
+    "extension": "jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/James%20Booker.jpg?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:James_Booker.jpg",
+    "credit": "Lionel Decoster · CC BY-SA 3.0"
+  },
+  "barker": {
+    "filename": "DannyBarkerJazzHounds93A.jpg",
+    "extension": "jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/DannyBarkerJazzHounds93A.jpg?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:DannyBarkerJazzHounds93A.jpg",
+    "credit": "Infrogmation · CC BY 2.5"
+  },
+  "dirtydozen": {
+    "filename": "DirtyDozenBrassBand.jpg",
+    "extension": "jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/DirtyDozenBrassBand.jpg?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:DirtyDozenBrassBand.jpg",
+    "credit": "Shinobu Kitano · CC BY-SA 4.0"
+  },
+  "wynton": {
+    "filename": "Wynton-Marsalis DSC07326.jpg",
+    "extension": "jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Wynton-Marsalis%20DSC07326.jpg?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:Wynton-Marsalis_DSC07326.jpg",
+    "credit": "Hreinn Gudlaugsson · CC BY-SA 4.0"
+  },
+  "ellis": {
+    "filename": "Jazz musician Ellis Marsalis, 2009.JPG",
+    "extension": "jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Jazz%20musician%20Ellis%20Marsalis%2C%202009.JPG?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:Jazz_musician_Ellis_Marsalis,_2009.JPG",
+    "credit": "Charles M. Groff / U.S. Marine Corps · public domain"
+  },
+  "branford": {
+    "filename": "Branford Marsalis.jpg",
+    "extension": "jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Branford%20Marsalis.jpg?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:Branford_Marsalis.jpg",
+    "credit": "Tom Beetz · CC BY-SA 3.0"
+  },
+  "harrison": {
+    "filename": "Donald Harrison Jr., New Orleans Jazz Festival.jpg",
+    "extension": "jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Donald%20Harrison%20Jr.%2C%20New%20Orleans%20Jazz%20Festival.jpg?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:Donald_Harrison_Jr.,_New_Orleans_Jazz_Festival.jpg",
+    "credit": "автор и лицензия указаны на странице файла"
+  },
+  "connick": {
+    "filename": "Harry Connick Jr 2024.jpg",
+    "extension": "jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Harry%20Connick%20Jr%202024.jpg?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:Harry_Connick_Jr_2024.jpg",
+    "credit": "Adamzinke · CC BY-SA 4.0"
+  },
+  "shorty": {
+    "filename": "Trombone Shorty (7314702440).jpg",
+    "extension": "jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Trombone%20Shorty%20%287314702440%29.jpg?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:Trombone_Shorty_(7314702440).jpg",
+    "credit": "Takahiro Kyono · CC BY 2.0"
+  },
+  "rebirth": {
+    "filename": "Rebirth at The Maple Leaf, New Orleans, 12 January 2011 - 1.jpg",
+    "extension": "jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Rebirth%20at%20The%20Maple%20Leaf%2C%20New%20Orleans%2C%2012%20January%202011%20-%201.jpg?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:Rebirth_at_The_Maple_Leaf,_New_Orleans,_12_January_2011_-_1.jpg",
+    "credit": "автор и лицензия указаны на странице файла"
+  },
+  "kermit": {
+    "filename": "Kermit Ruffins.jpg",
+    "extension": "jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kermit%20Ruffins.jpg?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:Kermit_Ruffins.jpg",
+    "credit": "Derek Bridges · CC BY 2.0"
+  },
+  "christian": {
+    "filename": "Christian Scott in 2009.jpg",
+    "extension": "jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Christian%20Scott%20in%202009.jpg?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:Christian_Scott_in_2009.jpg",
+    "credit": "автор и лицензия указаны на странице файла"
+  },
+  "batiste": {
+    "filename": "JonBatiste.png",
+    "extension": "png",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/JonBatiste.png?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:JonBatiste.png",
+    "credit": "Totokik · CC BY-SA 4.0"
+  },
+  "mannie": {
+    "filename": "Mannie Fresh interview on The Come Up Show (34768779026) (cropped).jpg",
+    "extension": "jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mannie%20Fresh%20interview%20on%20The%20Come%20Up%20Show%20%2834768779026%29%20%28cropped%29.jpg?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:Mannie_Fresh_interview_on_The_Come_Up_Show_(34768779026)_(cropped).jpg",
+    "credit": "The Come Up Show · CC BY 2.0"
+  },
+  "birdman": {
+    "filename": "Birdman 2024.jpg",
+    "extension": "jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Birdman%202024.jpg?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:Birdman_2024.jpg",
+    "credit": "Adamzinke · CC BY-SA 4.0"
+  },
+  "juvenile": {
+    "filename": "Juvenile(rapper).jpg",
+    "extension": "jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Juvenile%28rapper%29.jpg?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:Juvenile(rapper).jpg",
+    "credit": "автор и лицензия указаны на странице файла"
+  },
+  "wayne": {
+    "filename": "Lil Wayne.jpg",
+    "extension": "jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Lil%20Wayne.jpg?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:Lil_Wayne.jpg",
+    "credit": "RJ Shaughnessy · public domain"
+  },
+  "masterp": {
+    "filename": "Master p-02.jpg",
+    "extension": "jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Master%20p-02.jpg?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:Master_p-02.jpg",
+    "credit": "Mikael Mika Väisänen · разрешение VRT Wikimedia"
+  },
+  "mystikal": {
+    "filename": "Mystikal 1.jpg",
+    "extension": "jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mystikal%201.jpg?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:Mystikal_1.jpg",
+    "credit": "Daniel Benavides · CC BY 2.0"
+  },
+  "freedia": {
+    "filename": "Big Freedia and Her Dancers.jpg",
+    "extension": "jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Big%20Freedia%20and%20Her%20Dancers.jpg?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:Big_Freedia_and_Her_Dancers.jpg",
+    "credit": "kowarski · CC BY 2.0"
+  },
+  "sugarboy": {
+    "filename": "SugarBoyCrawfordApr281996.jpg",
+    "extension": "jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/SugarBoyCrawfordApr281996.jpg?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:SugarBoyCrawfordApr281996.jpg",
+    "credit": "Masahiro Sumori · CC BY-SA 3.0"
+  },
+  "dixiecups": {
+    "filename": "Dixiecups2006.jpg",
+    "extension": "jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Dixiecups2006.jpg?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:Dixiecups2006.jpg",
+    "credit": "Masahiro Sumori · CC BY-SA 3.0"
+  },
+  "blanchard": {
+    "filename": "Terence Blanchard performing.jpg",
+    "extension": "jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Terence%20Blanchard%20performing.jpg?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:Terence_Blanchard_performing.jpg",
+    "credit": "jhderojas · CC BY 2.0"
+  }
+}
