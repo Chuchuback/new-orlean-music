@@ -11,6 +11,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: populate-musician-photos-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   populate-and-download:
     runs-on: ubuntu-latest
