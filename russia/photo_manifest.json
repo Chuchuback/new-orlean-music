@@ -1,11 +1,4 @@
 {
-  "parnakh": {
-    "filename": "Theo van Doesburg 233 (cropped).jpg",
-    "extension": "jpg",
-    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Theo%20van%20Doesburg%20233%20(cropped).jpg?width=900",
-    "page": "https://commons.wikimedia.org/wiki/File:Theo_van_Doesburg_233_(cropped).jpg",
-    "credit": "RKDimages / historical portrait · Public Domain Mark 1.0; PD-Art, territorial reuse may vary"
-  },
   "tsfasman": {
     "filename": "AlexanderTsafsman1946.png",
     "extension": "png",
@@ -131,5 +124,19 @@
     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Dolina1988.jpg?width=900",
     "page": "https://commons.wikimedia.org/wiki/File:Dolina1988.jpg",
     "credit": "Leo Medvedev · CC BY-SA 4.0"
+  },
+  "shulzhenko": {
+    "filename": "Klavdiya Shulzhenko in 1934.jpg",
+    "extension": "jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Klavdiya%20Shulzhenko%20in%201934.jpg?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:Klavdiya_Shulzhenko_in_1934.jpg",
+    "credit": "Главархив Москвы · CC BY 4.0 · фотография Клавдии Шульженко, 1934"
+  },
+  "mustafazade": {
+    "filename": "Vaqif Mustafazadə.jpg",
+    "extension": "jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Vaqif_Mustafazad%C9%99.jpg?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:Vaqif_Mustafazad%C9%99.jpg",
+    "credit": "Eldar Mansurov · CC BY-SA 4.0 · портрет Вагифа Мустафазаде"
   }
 }
