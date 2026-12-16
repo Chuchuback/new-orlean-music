@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "tools/populate_photo_manifests.py"
+      - "russia/photo_manifest.json"
+      - "japan/photo_manifest.json"
       - ".github/workflows/populate-photos.yml"
   workflow_dispatch:
 
