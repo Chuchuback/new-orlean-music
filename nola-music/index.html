@@ -298,6 +298,9 @@ body.docked footer{padding-bottom:340px}
 .node:hover .nm{fill:var(--brass)}
 .node.sel .ring{stroke:var(--cream);stroke-width:3}
 .node.sel .nm{fill:var(--brass);font-weight:700}
+.node .hit{fill:transparent;pointer-events:all;transition:fill .2s}
+.node:hover .hit{fill:rgba(255,255,255,.05)}
+.node.sel .hit{fill:rgba(231,174,69,.1)}
 .edge{stroke-width:1.5;opacity:.22}
 .edge.on{stroke-width:2.5}
 
@@ -492,9 +495,6 @@ body.oz-on .oz-disc{animation:spin 4s linear infinite}
 @media (max-width:420px){.roster{grid-template-columns:1fr}.facts{grid-template-columns:1fr}.more-btn{font-size:.68rem;letter-spacing:0;padding:8px 10px}.mgi-btn,.eramusic{padding:7px 8px;font-size:.72rem}}
 
 /* ===== v6: кнопки в правом верхнем углу ===== */
-.topline{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
-.topnav{display:flex;align-items:center;gap:10px;margin-left:auto;position:relative;z-index:30}
-.topnav .mgi-btn .l-long{display:inline}.topnav .mgi-btn .l-short{display:none}
 .hero{overflow:visible}
 .years{z-index:40}
 .years-in{max-width:none;padding:10px 24px;scrollbar-width:none}
@@ -504,23 +504,50 @@ body.oz-on .oz-disc{animation:spin 4s linear infinite}
 .years-in.fl:not(.fr){-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px);mask-image:linear-gradient(90deg,transparent,#000 40px)}
 .years-in.fr:not(.fl){-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
 .chip{flex:1 1 0;min-width:108px;max-width:190px}
+.years-row{padding-right:20px}
+.years-row .more{flex:0 0 auto}
 .chip:first-child{margin-left:auto}.chip:last-child{margin-right:auto}
 .chip span,.chip small{overflow:hidden;text-overflow:ellipsis}
-.livepill{position:fixed;left:16px;bottom:16px;z-index:81;display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(224,51,79,.6);background:#1b1736;color:var(--cream);border-radius:999px;padding:9px 14px;font-size:.82rem;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.5)}
-.livepill[hidden]{display:none}
-.livepill .dot{width:9px;height:9px;border-radius:50%;background:#e0334f;animation:livepulse 1.4s ease-in-out infinite}
-.livepill .stop{width:10px;height:10px;border-radius:2px;background:var(--cream);opacity:.8}
-.livepill:hover{border-color:#e0334f}
 @media (max-width:1500px) and (min-width:761px){.chip{padding:7px 7px 8px 9px}.chip b{font-size:.95rem}.chip span{font-size:.68rem}.chip small{font-size:.58rem;margin-top:2px}.chip .cnt{right:6px;top:7px;font-size:.58rem}}
-@media (max-width:1000px){.topnav .mgi-btn .l-long{display:none}.topnav .mgi-btn .l-short{display:inline}}
 @media (max-width:760px){
- .topline{flex-direction:column-reverse;align-items:stretch;gap:12px}
- .topnav{margin-left:0;justify-content:flex-end;gap:6px}
- .topnav .more{flex:0 0 auto}
  .years-in{padding:8px 10px!important}
- .livepill{left:10px}
 }
 @media (max-width:1365px){.chip{flex:0 0 auto;max-width:none}.chip:first-child{margin-left:0}.chip:last-child{margin-right:0}}
+
+/* ===== v7: кнопки разделов в ряду кнопок шапки + перья и ноты ===== */
+.hero-actions{align-items:stretch;gap:10px}
+.hero-actions>.btn,.hero-actions .mgi-btn,.hero-actions .eramusic{min-height:50px;white-space:nowrap}
+.hero-actions .mgi-btn,.hero-actions .eramusic{position:relative;padding:0 18px;font-size:.95rem;font-weight:700;gap:9px}
+.hero-actions .mgi-btn .l-long,.hero-actions .eramusic .lbl{display:inline}
+.hero-actions .mgi-btn .l-short,.hero-actions .eramusic .lbl-m{display:none}
+.hero-actions .mgi-btn .fico{width:18px;height:18px}
+.hero-actions .eramusic .eq{height:14px}
+.more-menu{z-index:60}
+.feath,.note{position:absolute;left:0;top:0;pointer-events:none;z-index:3;will-change:transform,opacity}
+.feath{width:16px;height:26px;margin:-13px 0 0 -8px;animation:feath 1.8s cubic-bezier(.25,.6,.35,1) forwards}
+.feath svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+@keyframes feath{
+ 0%{transform:translate(0,0) rotate(0) scale(.2);opacity:0}
+ 12%{opacity:1}
+ 35%{transform:translate(calc(var(--dx)*.65),var(--dy)) rotate(calc(var(--r)*.5)) scale(var(--s))}
+ 60%{transform:translate(calc(var(--dx)*.85 + 12px),calc(var(--dy) + 18px)) rotate(calc(var(--r)*-.3)) scale(var(--s))}
+ 80%{transform:translate(calc(var(--dx)*.95 - 10px),calc(var(--dy) + 36px)) rotate(calc(var(--r)*.4)) scale(var(--s));opacity:.85}
+ 100%{transform:translate(var(--dx),calc(var(--dy) + 56px)) rotate(var(--r)) scale(var(--s));opacity:0}}
+.note{font-family:"Segoe UI Symbol","Noto Music","DejaVu Sans",sans-serif;font-size:18px;font-weight:700;line-height:1;margin:-9px 0 0 -6px;text-shadow:0 0 8px currentColor;animation:note 1.5s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes note{
+ 0%{transform:translate(0,0) rotate(0) scale(.3);opacity:0}
+ 15%{opacity:1}
+ 40%{transform:translate(calc(var(--dx)*.4 + 6px),calc(var(--dy)*.45)) rotate(calc(var(--r)*.5)) scale(var(--s))}
+ 70%{transform:translate(calc(var(--dx)*.75 - 6px),calc(var(--dy)*.8)) rotate(calc(var(--r)*-.4)) scale(var(--s));opacity:.9}
+ 100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(calc(var(--s)*.8));opacity:0}}
+@media (max-width:1000px){.hero-actions .mgi-btn .l-long{display:none}.hero-actions .mgi-btn .l-short{display:inline}}
+@media (max-width:760px){
+ .hero-actions{gap:8px}
+ .hero-actions>.btn,.hero-actions .mgi-btn,.hero-actions .eramusic{min-height:42px;font-size:.86rem}
+ .hero-actions>.btn{padding:0 14px}
+ .hero-actions .mgi-btn,.hero-actions .eramusic{padding:0 12px}
+ .hero-actions .eramusic .lbl{display:none}.hero-actions .eramusic .lbl-m{display:inline}
+}
 </style>
 <script src="tracks.js"></script>
 <script src="photos.js"></script>
@@ -529,38 +556,34 @@ body.oz-on .oz-disc{animation:spin 4s linear infinite}
 
 <header class="hero">
   <div class="hero-in">
-    <div class="topline">
-      <div class="kicker">Музыкальный гид · 1718 — сегодня</div>
-      <div class="topnav" id="topnav" role="toolbar" aria-label="Разделы">
-      <button class="mgi-btn" type="button" data-open="indeitsy" title="Индейцы Марди Гра"><svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20c3-1 6-4 8-8 2-4 3-7 6-9-4 0-8 2-10 6-2 3-3 7-4 11z" fill="currentColor" opacity=".9"/><path d="M5 20l8-9" stroke="#14112a" stroke-width="1.4" fill="none"/></svg><span class="l-long">Индейцы Марди Гра</span><span class="l-short">Индейцы</span></button>
-      <button class="eramusic on" id="eraMusic" type="button" aria-pressed="true" title="Включать музыку эпохи при переключении глав"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="lbl">Музыка эпох</span><span class="lbl-m">Музыка</span></button>
-      <div class="more" id="more">
-      <button class="more-btn" id="moreBtn" type="button" aria-haspopup="true" aria-expanded="false"><span class="txt">Больше Джаза</span></button>
-      <span class="more-live" id="moreLive" hidden title="Остановить радио">● LIVE</span>
-      <div class="more-menu" role="menu">
-      <button role="menuitem" type="button" data-open="slovar"><b>Словарь</b><small>Second line, Spy Boy, баунс и другие слова</small></button>
-      <button role="menuitem" type="button" data-open="rodoslovnye"><b>Родословные песен</b><small>Как «Jock-A-Mo» стала «Iko Iko»</small></button>
-      <button role="menuitem" type="button" data-open="viktorina"><b>Викторина</b><small>10 вопросов с музыкальными подсказками</small></button>
-      <button role="menuitem" type="button" data-open="radio"><b>Радио Нового Орлеана</b><small>WWOZ, Jazz WWNO и WTUL в прямом эфире</small></button>
-      </div>
-      </div>
-      </div>
-    </div>
+    <div class="kicker">Музыкальный гид · 1718 — сегодня</div>
     <h1>Звук <em>Нового</em><br>Орлеана</h1>
-    <p class="lede">Триста лет музыки одного города в одиннадцати главах: от барабанов Конго-сквер до Джона Батиста. Музыка играет прямо на странице: нажмите на любую песню или включите главу целиком. Вверху справа — индейцы Марди Гра, музыка эпох и «Больше Джаза», а ниже — карта музыкантов: кто у кого учился и с кем играл.</p>
-    <div class="hero-actions">
+    <p class="lede">Триста лет музыки одного города в одиннадцати главах: от барабанов Конго-сквер до Джона Батиста. Музыка играет прямо на странице: нажмите на любую песню или включите главу целиком. Отдельно — раздел об индейцах Марди Гра, а под главами ждёт карта музыкантов: кто у кого учился и с кем играл.</p>
+    <div class="hero-actions" id="heroActions">
       <button class="btn primary" id="film" type="button"><span class="ico"></span><span class="lbl">Смотреть как слайд-шоу</span></button>
       <button class="btn" id="startBtn" type="button">Листать главы</button>
       <a class="btn" href="#people">Карта музыкантов ↓</a>
+      <button class="mgi-btn" type="button" data-open="indeitsy" title="Индейцы Марди Гра"><svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20c3-1 6-4 8-8 2-4 3-7 6-9-4 0-8 2-10 6-2 3-3 7-4 11z" fill="currentColor" opacity=".9"/><path d="M5 20l8-9" stroke="#14112a" stroke-width="1.4" fill="none"/></svg><span class="l-long">Индейцы Марди Гра</span><span class="l-short">Индейцы</span></button>
+      <button class="eramusic on" id="eraMusic" type="button" aria-pressed="true" title="Включать музыку эпохи при переключении глав"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="lbl">Музыка эпох</span><span class="lbl-m">Музыка</span></button>
     </div>
   </div>
 </header>
 
 <nav class="years" aria-label="Годы">
+  <div class="years-row">
   <div class="years-in" id="chips"></div>
+  <div class="more" id="more">
+  <button class="more-btn" id="moreBtn" type="button" aria-haspopup="true" aria-expanded="false"><span class="txt">Больше Джаза</span></button>
+  <span class="more-live" id="moreLive" hidden title="Остановить радио">● LIVE</span>
+  <div class="more-menu" role="menu">
+  <button role="menuitem" type="button" data-open="slovar"><b>Словарь</b><small>Second line, Spy Boy, баунс и другие слова</small></button>
+  <button role="menuitem" type="button" data-open="rodoslovnye"><b>Родословные песен</b><small>Как «Jock-A-Mo» стала «Iko Iko»</small></button>
+  <button role="menuitem" type="button" data-open="viktorina"><b>Викторина</b><small>10 вопросов с музыкальными подсказками</small></button>
+  <button role="menuitem" type="button" data-open="radio"><b>Радио Нового Орлеана</b><small>WWOZ, Jazz WWNO и WTUL в прямом эфире</small></button>
+  </div>
+  </div>
+  </div>
 </nav>
-
-<button class="livepill" id="livePill" type="button" hidden><span class="dot"></span><span id="livePillTxt">В эфире</span><span class="stop" aria-hidden="true"></span></button>
 
 <main class="stage" id="stage">
   <div class="track" id="track" tabindex="0" aria-label="Главы по годам"></div>
@@ -1372,7 +1395,7 @@ const BC=b=>BANDS[b].c;
     else{const mx=(B.x-A.x)/2;d=`M${A.x} ${A.y}C${A.x+mx} ${A.y} ${B.x-mx} ${B.y} ${B.x} ${B.y}`}
     s+=`<path class="edge" data-k="${k}" d="${d}"><title>${esc(M[a].name)} — ${esc(M[b].name)}: ${esc(l)}</title></path>`});
   for(const id in M){const m=M[id];
-    s+=`<g class="node" data-m="${id}" tabindex="0" role="button" aria-label="${esc(m.name)}"><circle cx="${m.x}" cy="${m.y}" r="14" fill="${BC(m.b)}"/><text class="ini" x="${m.x}" y="${m.y+3.5}">${m.ini.slice(0,2)}</text><image class="real" data-id="${id}" ${PH[id]?`href="${photoSrc(id)}"`:""} x="${m.x-14}" y="${m.y-14}" width="28" height="28" clip-path="url(#nc)" preserveAspectRatio="xMidYMid slice"/><circle class="ring" cx="${m.x}" cy="${m.y}" r="14"/><text class="nm" x="${m.x+22}" y="${m.y+5}">${esc(m.name)}</text></g>`}
+    s+=`<g class="node" data-m="${id}" tabindex="0" role="button" aria-label="${esc(m.name)}"><rect class="hit" x="${m.x-18}" y="${m.y-17}" width="${CW-26}" height="34" rx="10"/><circle cx="${m.x}" cy="${m.y}" r="14" fill="${BC(m.b)}"/><text class="ini" x="${m.x}" y="${m.y+3.5}">${m.ini.slice(0,2)}</text><image class="real" data-id="${id}" ${PH[id]?`href="${photoSrc(id)}"`:""} x="${m.x-14}" y="${m.y-14}" width="28" height="28" clip-path="url(#nc)" preserveAspectRatio="xMidYMid slice"/><circle class="ring" cx="${m.x}" cy="${m.y}" r="14"/><text class="nm" x="${m.x+22}" y="${m.y+5}">${esc(m.name)}</text></g>`}
   net.innerHTML=s;
   net.querySelectorAll(".node").forEach(n=>{n.addEventListener("click",()=>{selectM(n.dataset.m);revealPanel()});n.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();selectM(n.dataset.m)}})});
   roster.innerHTML=BANDS.map((B,bi)=>{const ids=Object.keys(M).filter(id=>M[id].b===bi);const [t,yrs]=B.t.split(" · ");
@@ -1622,7 +1645,7 @@ function radioUI(state){document.body.classList.toggle("oz-on",state==="play");c
  document.querySelectorAll(".st").forEach((el,i)=>{const on=i===stIdx&&live;el.classList.toggle("on",on);el.querySelector(".st-play").setAttribute("aria-label",(on?"Остановить ":"Слушать ")+STATIONS[i].name)});
  document.getElementById("ozFreq").textContent=STATIONS[stIdx].freq;
  st.textContent={play:"В эфире: "+STATIONS[stIdx].name,load:"Подключаемся к "+STATIONS[stIdx].name+"…",stop:"Радио выключено",idle:"Выберите станцию",err:"Поток "+STATIONS[stIdx].name+" не отвечает. Попробуйте ещё раз или откройте сайт станции."}[state]||"";
- st.dataset.s=state;document.getElementById("moreLive").hidden=!live;livePill(live)}
+ st.dataset.s=state;document.getElementById("moreLive").hidden=!live}
 function radioPlay(i){if(typeof i==="number")stIdx=i;pauseYT();radio.src=STATIONS[stIdx].url;radioUI("load");radio.play().catch(()=>radioUI("err"))}
 function radioStop(){radio.pause();radio.removeAttribute("src");radio.load();radioUI("stop")}
 radio.addEventListener("playing",()=>radioUI("play"));radio.addEventListener("error",()=>{if(radio.getAttribute("src"))radioUI("err")});
@@ -1682,16 +1705,29 @@ routeHash();
 })();
 resolvePhotos();
 
-/* ---------- Плашка «В эфире», когда шапка ушла за экран ---------- */
-var navVisible=true,radioLive=false;
-function livePill(live){if(typeof live==="boolean")radioLive=live;const p=document.getElementById("livePill");if(!p||typeof STATIONS==="undefined")return;
- document.getElementById("livePillTxt").textContent="В эфире: "+STATIONS[stIdx].name;
- p.hidden=!(radioLive&&!navVisible);const d=document.getElementById("dock");
- p.style.bottom=(!d.hidden&&innerWidth<=620?d.offsetHeight+12:16)+"px"}
-document.getElementById("livePill").addEventListener("click",()=>radioStop());
-if("IntersectionObserver" in window)new IntersectionObserver(es=>{navVisible=es[0].isIntersecting;livePill()}).observe(document.getElementById("topnav"));
-new MutationObserver(()=>livePill()).observe(document.getElementById("dock"),{attributes:true,attributeFilter:["hidden"]});
-addEventListener("resize",()=>livePill());
+/* ---------- Перья у «Индейцев» и ноты у «Музыки эпох» ---------- */
+(function(){
+ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;if(reduce)return;
+ const FC=["#ec5f86","#46bfa3","#e7ae45","#9d8cff","#ff8a5c","#f4ead6"];
+ const feather=c=>`<svg viewBox="0 0 16 26" aria-hidden="true"><path d="M8 1C3 6 2 13 4 19c1 2 2 3 4 4 2-1 3-2 4-4 2-6 1-13-4-18z" fill="${c}"/><path d="M8 3v22" stroke="rgba(20,17,42,.55)" stroke-width="1"/><path d="M8 9l-3-2M8 13l-3.5-2M8 17l-3-2M8 9l3-2M8 13l3.5-2M8 17l3-2" stroke="rgba(20,17,42,.35)" stroke-width=".7"/></svg>`;
+ const NOTES=["♪","♫","♬","♩"],NC=["#46bfa3","#e7ae45","#f4ead6","#9d8cff","#ec5f86"];
+ function burst(btn,kind,n){const r=btn.getBoundingClientRect();
+  for(let i=0;i<n;i++){const el=document.createElement("i");
+   const x=r.width*(.15+Math.random()*.7),y=r.height*(.2+Math.random()*.5);
+   if(kind==="f"){el.className="feath";el.innerHTML=feather(FC[(Math.random()*FC.length)|0]);
+    const dx=(Math.random()-.5)*150,dy=-(28+Math.random()*48);
+    el.style.cssText=`left:${x}px;top:${y}px;--dx:${dx}px;--dy:${dy}px;--s:${.7+Math.random()*.6};--r:${(Math.random()-.5)*260}deg;animation-duration:${1500+Math.random()*900}ms`}
+   else{el.className="note";el.textContent=NOTES[(Math.random()*NOTES.length)|0];
+    const dx=(Math.random()-.5)*110,dy=-(45+Math.random()*55);
+    el.style.cssText=`left:${x}px;top:${y}px;color:${NC[(Math.random()*NC.length)|0]};--dx:${dx}px;--dy:${dy}px;--s:${.8+Math.random()*.7};--r:${(Math.random()-.5)*50}deg;animation-duration:${1100+Math.random()*700}ms`}
+   btn.appendChild(el);el.addEventListener("animationend",()=>el.remove())}}
+ function hook(btn,kind,first,more,every){let t=null;
+  btn.addEventListener("mouseenter",()=>{burst(btn,kind,first);clearInterval(t);t=setInterval(()=>burst(btn,kind,more),every)});
+  btn.addEventListener("mouseleave",()=>clearInterval(t));
+  btn.addEventListener("click",()=>burst(btn,kind,Math.ceil(first/2)))}
+ document.querySelectorAll(".mgi-btn").forEach(b=>hook(b,"f",8,2,320));
+ const em=document.getElementById("eraMusic");if(em)hook(em,"n",7,2,280);
+})();
 
 /* ---------- Лента эпох: колесо мыши листает вбок, края гаснут ---------- */
 (function(){const fade=()=>{const m=chips.scrollWidth-chips.clientWidth;chips.classList.toggle("fl",chips.scrollLeft>4);chips.classList.toggle("fr",chips.scrollLeft<m-4)};
