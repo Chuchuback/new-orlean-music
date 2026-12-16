@@ -71,3 +71,34 @@ JP_TRACKS = {
  "hiromi-spiral": ("_x8dqsX0Ve0", ("Хироми","Hiromi"), "Spiral", ""),
  "sps-summer": ("AQMgXPFzdg8", ("Soil & “Pimp” Sessions","Soil & “Pimp” Sessions"), "Summer Goddess", ""),
 }
+
+RU_TRACKS.update({
+ "leshchenko-glaza": ("awD_yScg-7g", ("Пётр Лещенко","Pyotr Leshchenko"), ("Чёрные глаза","Black Eyes"), ""),
+ "leshchenko-chubchik": ("QlQ4Mw57z1Q", ("Пётр Лещенко","Pyotr Leshchenko"), ("Чубчик","Chubchik (The Forelock)"), ""),
+ "varlamov-rannii": ("5BGb9Rhi3VI", ("Джаз-оркестр Александра Варламова","Alexander Varlamov’s jazz orchestra"), ("Ранний час","Early Hour"), ""),
+ "goloshchekin-funk": ("51BEFZS3N9o", ("Давид Голощёкин","David Goloshchekin"), ("Городская фантазия","City Fantasy"), "1978"),
+ "goloshchekin-sirenevy": ("SttHPyOzkyY", ("Давид Голощёкин","David Goloshchekin"), ("Сиреневый час","Lilac Hour"), ""),
+ "lendixie-tiger": ("xWI2afx48zs", ("Ленинградский диксиленд","Leningrad Dixieland"), "Tiger Rag", ""),
+ "allegro-sfinks": ("eviuGTgE6Vc", ("Николай Левиновский и «Аллегро»","Nikolai Levinovsky and Allegro"), ("Сфинкс","Sphinx"), ""),
+ "trio-o-penta": ("g9aaM0zLoR8", ("«Три О»: Сергей Летов, Аркадий Кириченко, Юрий Парфёнов","Tri O: Sergey Letov, Arkady Kirichenko, Yuri Parfyonov"), ("Пентаграмма","Pentagram"), ""),
+ "aziza-inspiration": ("WGEHrRckwjg", ("Азиза Мустафа-заде","Aziza Mustafa Zadeh"), "Inspiration", "1994"),
+ "aziza-daughter": ("yaBevopAOZE", ("Азиза Мустафа-заде","Aziza Mustafa Zadeh"), ("Я дочь Вагифа","I Am Vagif’s Daughter"), "1994"),
+ "dolina-manilove": ("-7AIepu9NVU", ("Лариса Долина","Larisa Dolina"), "The Man I Love", "2003"),
+})
+JP_TRACKS.update({
+ "hara-atrain": ("nqW1aYXKCtE", ("Нобуо Хара и Sharps & Flats","Nobuo Hara and the Sharps & Flats"), "Take the “A” Train", ""),
+ "cubanboys-brass": ("7eGvm1VKDH0", ("Тадааки Мисаго и Tokyo Cuban Boys","Tadaaki Misago and the Tokyo Cuban Boys"), "Latin Brass", ""),
+ "eri-tennessee": ("rCmPxHB3soE", ("Тиэми Эри","Chiemi Eri"), "Tennessee Waltz", "1952"),
+ "coltrane-japan": ("mHgPZfNlI6I", ("Джон Колтрейн","John Coltrane"), ("My Favorite Things (Токио, 1966)","My Favorite Things (Tokyo, 1966)"), "1966"),
+ "togashi-spiritual": ("Faq6ZJBy4uc", ("Масахико Тогаси","Masahiko Togashi"), "Spiritual Nature", "1975"),
+ "satoh-palladium": ("sry-5PVyJko", ("Масахико Сато","Masahiko Satoh"), "Palladium", "1969"),
+ "sakata-kaigara": ("wabPOBNqMeg", ("Акира Саката","Akira Sakata"), ("Кайгара-буси","Kaigara-bushi"), ""),
+ "moriyama-coltrane": ("IlDhEQZKNIw", ("Квинтет Такэо Морияма","Takeo Moriyama Quintet"), "Impressions · Sunrise", ""),
+ "honda-this": ("nPhDj6CYqP8", ("Трио Такэхиро Хонды","Takehiro Honda Trio"), "This Is Honda", "1972"),
+ "nativeson-safari": ("RFnI_D3d1Dg", ("Native Son","Native Son"), "Super Safari", "1979"),
+ "nujabes-aruarian": ("HkZ8BitJhvc", ("Nujabes","Nujabes"), "Aruarian Dance", "2004"),
+ "nujabes-feather": ("hQ5x8pHoIPA", ("Nujabes","Nujabes"), "Feather", "2005"),
+ "ufo-loud": ("bsHK5G3bhHE", ("United Future Organization","United Future Organization"), "Loud Minority", "1992"),
+ "kjm-eclipse": ("HG8GnqutzcI", ("Kyoto Jazz Massive","Kyoto Jazz Massive"), "Eclipse", ""),
+ "kuwabara-betup": ("tgyCpJ9FxCU", ("Ай Кувабара","Ai Kuwabara"), "Bet Up", ""),
+})

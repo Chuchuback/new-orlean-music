@@ -282,3 +282,203 @@ ${[0,1,2,3,4].map(i=>`<rect x="${122+(i%2)*26}" y="${118+i*28}" width="14" heigh
  {'q': ('В какой знаменитый состав попал трубач Валерий Пономарёв?', 'Which famous band did trumpeter Valery Ponomarev join?'), 'a': [('Jazz Messengers Арта Блейки', 'Art Blakey’s Jazz Messengers'), ('Оркестр Дюка Эллингтона', 'Duke Ellington’s orchestra'), ('Weather Report', 'Weather Report'), ('Квинтет Майлза Дэвиса', 'Miles Davis’s quintet')], 'k': 'ponomarev-korner'},
 ],
 }
+
+# =====================================================================
+# Версия 2 (16.12.2026): 11 глав вместо 6 и новые музыканты.
+# Рисунки старых глав берутся из первой версии по id.
+# =====================================================================
+_ART = {e['id']: e['art'] for e in SPEC['eras']}
+_ART['free'] = _ART['arsenal']
+_ART.update({
+ 'emigre': '''<rect x="60" y="150" width="150" height="110" rx="12" fill="var(--brass)" opacity=".85"/><rect x="110" y="128" width="50" height="26" rx="8" fill="none" stroke="var(--brass)" stroke-width="8"/>
+<circle cx="96" cy="190" r="18" fill="var(--rose)" opacity=".9"/><rect x="132" y="210" width="56" height="26" rx="4" fill="var(--cream)" opacity=".8"/>
+<path d="M330 60a46 46 0 1 0 30 80a38 38 0 1 1-30-80z" fill="var(--cream)" opacity=".85"/>
+<g class="float">${note(262,150,"var(--rose)")}${note(310,190,"var(--jade)",.8)}</g>${ground}''',
+ 'bones': '''<g class="spin" style="animation-duration:6s"><circle cx="200" cy="140" r="100" fill="#0d0b1c" stroke="var(--line)" stroke-width="3"/>
+<path d="M200 60V220" stroke="var(--cream)" stroke-width="6" opacity=".7"/>${[0,1,2,3,4].map(i=>`<path d="M200 ${84+i*26}Q${150-i*4} ${76+i*26} ${126+i*3} ${100+i*26}M200 ${84+i*26}Q${250+i*4} ${76+i*26} ${274-i*3} ${100+i*26}" stroke="var(--cream)" stroke-width="5" fill="none" opacity=".6"/>`).join("")}
+<circle cx="200" cy="140" r="10" fill="var(--rose)"/></g>${ground}''',
+ 'sixties': '''<path d="M80 0L170 260H-10Z" fill="var(--brass)" opacity=".1"/><path d="M320 0L410 260H230Z" fill="var(--jade)" opacity=".1"/>
+<path d="M120 250L270 70" stroke="#0d0b1c" stroke-width="18" stroke-linecap="round"/><path d="M120 250L270 70" stroke="var(--cream)" stroke-width="10" stroke-linecap="round"/>
+<path d="M104 268L136 236L128 276Z" fill="var(--brass)"/>${[0,1,2,3].map(i=>`<circle cx="${170+i*24}" cy="${190-i*29}" r="5" fill="var(--brass)"/>`).join("")}
+<g class="float">${note(320,170,"var(--rose)")}${note(70,110,"var(--jade)")}</g>${ground}''',
+ 'jazzrock': '''<circle cx="150" cy="190" r="62" fill="var(--rose)" opacity=".9"/><circle cx="200" cy="148" r="44" fill="var(--rose)" opacity=".9"/>
+<rect x="206" y="40" width="22" height="130" rx="6" fill="var(--brass)" transform="rotate(35 217 105)"/><circle cx="150" cy="190" r="16" fill="#0d0b1c"/>
+<rect x="290" y="150" width="80" height="128" rx="8" fill="#0d0b1c" stroke="var(--line)" stroke-width="3"/><circle cx="330" cy="214" r="28" fill="none" stroke="var(--jade)" stroke-width="6" class="pulse"/>${ground}''',
+ 'nineties': '''<circle cx="200" cy="140" r="90" fill="none" stroke="var(--jade)" stroke-width="5"/><ellipse cx="200" cy="140" rx="40" ry="90" fill="none" stroke="var(--jade)" stroke-width="3" opacity=".7"/>
+<path d="M110 140H290M124 96H276M124 184H276" stroke="var(--jade)" stroke-width="3" opacity=".6"/>
+<path d="M40 250Q200 120 360 60" stroke="var(--cream)" stroke-width="3" stroke-dasharray="8 10" fill="none"/><path d="M352 52l22 4l-12 18z" fill="var(--brass)"/>
+<g class="float">${note(80,90,"var(--brass)")}</g>${ground}''',
+})
+_C = {'nep': 'var(--rose)', 'tea': 'var(--brass)', 'emigre': 'var(--jade)', 'war': 'var(--mute)', 'bones': 'var(--violet)', 'thaw': 'var(--jade)',
+      'sixties': 'var(--brass)', 'jazzrock': 'var(--rose)', 'free': 'var(--violet)', 'nineties': 'var(--jade)', 'today': 'var(--brass)'}
+_OLD = {e['id']: e for e in SPEC['eras']}
+
+SPEC['lede'] = ('Сто лет джаза в нашей стране в одиннадцати главах: от джаз-банда Валентина Парнаха до московских клубов сегодня. Музыка играет прямо на странице: нажмите на любую песню или включите главу целиком. Под главами — карта музыкантов: кто с кем играл и кто кого записывал.',
+                'A hundred years of jazz in Russia and the USSR in eleven chapters: from Valentin Parnakh’s jazz band to today’s Moscow clubs. The music plays right on the page: click any song or play a whole chapter. Below the chapters is a map of musicians: who played with whom and who recorded whom.')
+
+def _era(id, year, rng, label, title, chip, text, facts, people, tracks):
+    return {'id': id, 'year': year, 'range': rng, 'label': label, 'c': _C[id], 'title': title, 'chip': chip,
+            'text': text, 'facts': facts, 'people': people, 'tracks': tracks, 'art': _ART[id]}
+
+SPEC['eras'] = [
+ dict(_OLD['nep'], people=['parnakh', 'tsfasman'], tracks=['tsfasman-svidanie', 'utesov-samovar']),
+ dict(_OLD['tea'], range='1929 – 1938', people=['utesov', 'dunaevsky', 'tsfasman', 'varlamov'], tracks=['utesov-march', 'utesov-serdtse', 'tsfasman-sun', 'varlamov-rannii'],
+      text=[_OLD['tea']['text'][0],
+            ('Рядом растёт «песенный» джаз: оркестры аккомпанируют певцам, танго и фокстроты звучат с пластинок. Александр Варламов играет со своим оркестром американский свинг, а в 1937 году оркестр Цфасмана записывает танго «Утомлённое солнце» на музыку польского композитора Ежи Петерсбурского.',
+             'Alongside it grows “song jazz”: bands accompany singers, and tangos and foxtrots play from records. Alexander Varlamov plays American swing with his orchestra, and in 1937 Tsfasman’s orchestra records the tango “Weary Sun” to music by the Polish composer Jerzy Petersburski.')],
+      facts=[('1929', ('теа-джаз Утёсова', 'Utyosov’s tea-jazz')), ('1934', ('«Весёлые ребята»', '“Jolly Fellows”')), ('1937', ('«Утомлённое солнце»', '“Weary Sun”'))]),
+ _era('emigre', '1934', '1920 – 1940', ('Зарубежье', 'Émigrés'), ('Джаз русского зарубежья', 'Jazz of the Russian Émigrés'), ('Лещенко · Лундстрем', 'Leshchenko · Lundstrem'),
+  [('Пока в СССР спорят о «музыке толстых», джаз играют русские эмигранты. В Харбине Олег Лундстрем в 1934 году собирает оркестр из молодых русских музыкантов, а потом играет в Шанхае. В Бухаресте поёт Пётр Лещенко: его танго и фокстроты с оркестром расходятся на пластинках, которые в СССР слушают тайком.',
+    'While the USSR argues about “the music of the fat”, Russian émigrés play jazz. In Harbin in 1934 Oleg Lundstrem forms a band of young Russian musicians, and later plays in Shanghai. In Bucharest, Pyotr Leshchenko sings: his tangos and foxtrots with orchestra spread on records that people in the USSR listen to in secret.'),
+   ('В Риге композитор Оскар Строк пишет танго, которые называют «русскими», — «Чёрные глаза» и другие. В Варшаве танго Ежи Петерсбурского поёт вся Польша. В 1939–1940 годах СССР присоединяет новые земли — от Западной Белоруссии до Прибалтики и Бессарабии, и вместе с ними в советский джаз приходят музыканты из Польши и Прибалтики, среди них Эдди Рознер и Петерсбурский.',
+    'In Riga the composer Oscar Strok writes tangos that people call “Russian” — “Black Eyes” and others. In Warsaw all of Poland sings Jerzy Petersburski’s tangos. In 1939–1940 the USSR annexes new lands, from western Belarus to the Baltic states and Bessarabia, and with them musicians from Poland and the Baltics enter Soviet jazz, Eddie Rosner and Petersburski among them.')],
+  [('1934', ('оркестр Лундстрема в Харбине', 'Lundstrem’s band in Harbin')), ('1935', ('танго «To ostatnia niedziela»', 'the tango “To ostatnia niedziela”')), (('1939–1940', '1939–1940'), ('новые земли и новые музыканты', 'new lands, new musicians'))],
+  ['lundstrem', 'leshchenko', 'strok', 'petersburski'], ['leshchenko-glaza', 'leshchenko-chubchik', 'fogg-niedziela']),
+ _era('war', '1942', '1939 – 1945', ('Война', 'War'), ('Фронтовой джаз', 'Frontline Jazz'), ('Шульженко · Рознер', 'Shulzhenko · Rosner'),
+  [('В 1939 году Эдди Рознер возглавляет Государственный джаз-оркестр БССР. В войну оркестры выступают перед солдатами: Леонид Утёсов со своим оркестром ездит по фронтам, а Клавдия Шульженко поёт с фронтовым джаз-ансамблем, и её «Синий платочек» (1942) становится одной из главных песен войны.',
+    'In 1939 Eddie Rosner takes charge of the State Jazz Orchestra of the Byelorussian SSR. During the war, bands play for the troops: Leonid Utyosov tours the fronts with his orchestra, and Klavdiya Shulzhenko sings with a frontline jazz ensemble — her “Blue Kerchief” (1942) becomes one of the defining songs of the war.'),
+   ('Пока СССР, США и Великобритания — союзники, джаз звучит как музыка общей победы. Но и в эти годы джазменов арестовывают: в 1943 году в лагерь попадает руководитель оркестра Александр Варламов.',
+    'While the USSR, the US and Britain are allies, jazz sounds like the music of a shared victory. Yet even in these years jazz musicians are arrested: in 1943 bandleader Alexander Varlamov is sent to the camps.')],
+  [('1939', ('джаз-оркестр БССР Рознера', 'Rosner’s Byelorussian jazz orchestra')), ('1942', ('«Синий платочек»', '“The Blue Kerchief”')), ('1943', ('арест Варламова', 'Varlamov arrested'))],
+  ['rosner', 'shulzhenko', 'utesov', 'petersburski', 'varlamov'], ['shulzhenko-platok', 'rosner-stlouis', 'rosner-caravan']),
+ _era('bones', '1949', '1946 – 1955', ('Стиляги', 'Stilyagi'), ('Стиляги и «музыка на рёбрах»', 'Stilyagi and “Music on the Bones”'), ('Рознер · Лундстрем', 'Rosner · Lundstrem'),
+  [('После войны начинается борьба с «низкопоклонством перед Западом». Слово «джаз» почти исчезает с афиш: оркестры переименовывают в эстрадные, а саксофон становится подозрительным инструментом. В 1946 году Эдди Рознера арестовывают, и до 1954 года он в лагерях. В 1947 году из Шанхая возвращается оркестр Олега Лундстрема и начинает работать в Казани.',
+    'After the war comes the campaign against “kowtowing to the West”. The word “jazz” nearly vanishes from posters: orchestras are renamed “variety orchestras”, and the saxophone becomes a suspicious instrument. In 1946 Eddie Rosner is arrested and spends the years until 1954 in the camps. In 1947 Oleg Lundstrem’s orchestra returns from Shanghai and starts working in Kazan.'),
+   ('Джаз уходит в подполье. Стиляги в узких брюках и ярких галстуках танцуют под пластинки, а музыку переписывают на старые рентгеновские снимки — «рёбра». С 1955 года по радио «Голос Америки» выходит «Час джаза» Уиллиса Коновера, и по нему джаз учат слушатели по всему СССР.',
+    'Jazz goes underground. Stilyagi in narrow trousers and loud ties dance to records, and music is copied onto old X-ray film — “bones”. From 1955 the Voice of America broadcasts Willis Conover’s “Jazz Hour”, and listeners all over the USSR learn jazz from it.')],
+  [('1946', ('арест Рознера', 'Rosner arrested')), ('1947', ('Лундстрем в Казани', 'Lundstrem in Kazan')), ('1954', ('Рознер на свободе', 'Rosner released')), ('1955', ('«Час джаза» Коновера', 'Conover’s “Jazz Hour”'))],
+  ['rosner', 'lundstrem'], ['rosner-caravan', 'lundstrem-1966']),
+ dict(_OLD['thaw'], range='1955 – 1961', title=('Оттепель: фестиваль и джаз-кафе', 'The Thaw: the Festival and Jazz Cafés'),
+      text=[_OLD['thaw']['text'][0],
+            ('В 1958 году в Ленинграде появляется «Ленинградский диксиленд», который играет традиционный джаз до сих пор. В джаз-кафе по вечерам собираются молодые музыканты и слушатели, а стиляги наконец могут танцевать открыто.',
+             'In 1958 the Leningrad Dixieland band appears, and it still plays traditional jazz today. In the evenings young musicians and listeners gather in the jazz cafés, and the stilyagi can finally dance in the open.')],
+      facts=[('1957', ('Фестиваль молодёжи и студентов', 'World Festival of Youth and Students')), ('1958', ('«Ленинградский диксиленд»', 'Leningrad Dixieland'))],
+      people=['kozlov', 'garanyan', 'lukyanov', 'lendixie'], tracks=['lendixie-tiger', 'garanyan-melodiya', 'lukyanov-kadans', 'lundstrem-garanyan']),
+ _era('sixties', '1962', '1962 – 1969', ('Шестидесятые', 'The Sixties'), ('Гудмен, Таллин и «Квадрат»', 'Goodman, Tallinn and the Kvadrat Club'), ('Гудмен · Мустафазаде', 'Goodman · Mustafazadeh'),
+  [('30 мая 1962 года в СССР приезжает Бенни Гудмен — первый американский джазмен на гастролях в Советском Союзе. Следом проходят первые джазовые фестивали, а в 1967 году на фестивале в Таллине выступает квартет саксофониста Чарльза Ллойда с пианистом Китом Джарреттом.',
+    'On May 30, 1962, Benny Goodman arrives — the first American jazz musician to tour the Soviet Union. The first jazz festivals follow, and in 1967 saxophonist Charles Lloyd’s quartet with pianist Keith Jarrett plays the Tallinn festival.'),
+   ('В 1965 году в Ленинграде открывается джаз-клуб «Квадрат». В Баку Вагиф Мустафазаде соединяет джаз с мугамом, мультиинструменталист Давид Голощёкин становится одним из лидеров ленинградской сцены, а фирма «Мелодия» выпускает советский джаз на пластинках.',
+    'In 1965 the Kvadrat jazz club opens in Leningrad. In Baku Vagif Mustafazadeh fuses jazz with mugham, multi-instrumentalist David Goloshchekin becomes one of the leaders of the Leningrad scene, and the Melodiya label releases Soviet jazz on record.')],
+  [('1962', ('Бенни Гудмен в СССР', 'Benny Goodman in the USSR')), ('1965', ('клуб «Квадрат»', 'the Kvadrat club')), ('1967', ('Чарльз Ллойд в Таллине', 'Charles Lloyd in Tallinn'))],
+  ['mustafazade', 'goloshchekin', 'ponomarev', 'chizhik', 'kozlov'], ['goodman-moscow', 'mustafazade-aziza', 'mustafazade-mugam', 'goloshchekin-sirenevy']),
+ _era('jazzrock', '1973', '1970 – 1985', ('Джаз-рок', 'Jazz-rock'), ('Джаз-рок и большие оркестры', 'Jazz-Rock and Big Bands'), ('Козлов · Левиновский', 'Kozlov · Levinovsky'),
+  [('В 1971 году по СССР гастролирует оркестр Дюка Эллингтона. В 1973 году Алексей Козлов собирает «Арсенал» — первую в стране джаз-рок-группу, и её концерты собирают полные залы. Николай Левиновский ведёт джаз-рок-ансамбль «Аллегро», а Георгий Гаранян — ансамбль «Мелодия».',
+    'In 1971 Duke Ellington’s orchestra tours the USSR. In 1973 Alexei Kozlov forms Arsenal, the country’s first jazz-rock band, and its concerts sell out. Nikolai Levinovsky leads the jazz-rock ensemble Allegro, and Georgy Garanyan the Melodiya ensemble.'),
+   ('Пианист Леонид Чижик становится звездой телевидения, Давид Голощёкин записывает джаз-фанк «Городская фантазия» (1978), а трубач Валерий Пономарёв, эмигрировавший в 1971 году, в 1977-м попадает в Jazz Messengers Арта Блейки.',
+    'Pianist Leonid Chizhik becomes a television star, David Goloshchekin records the jazz-funk “City Fantasy” (1978), and trumpeter Valery Ponomarev, who emigrated in 1971, joins Art Blakey’s Jazz Messengers in 1977.')],
+  [('1971', ('Эллингтон в СССР', 'Ellington in the USSR')), ('1973', ('«Арсенал» Козлова', 'Kozlov’s Arsenal')), ('1977', ('Пономарёв в Jazz Messengers', 'Ponomarev in the Jazz Messengers'))],
+  ['kozlov', 'levinovsky', 'garanyan', 'chizhik', 'goloshchekin', 'ponomarev'],
+  ['arsenal-lp', 'kozlov-nostalgie', 'arsenal-garanyan', 'allegro-sfinks', 'goloshchekin-funk', 'chizhik-love', 'ponomarev-korner']),
+ _era('free', '1981', '1971 – 1991', ('Авангард', 'Avant-garde'), ('Советский авангард: Вильнюс, Ленинград, Москва', 'The Soviet Avant-Garde: Vilnius, Leningrad, Moscow'), ('Ганелин · Курёхин', 'Ganelin · Kuryokhin'),
+  [('В Вильнюсе в начале 1970-х складывается трио Вячеслава Ганелина, Владимира Тарасова и Владимира Чекасина: свободная импровизация, театр и юмор. Их записи тайно переправляют на Запад, и лондонский лейбл Leo Records Лео Фейгина выпускает их.',
+    'In Vilnius in the early 1970s the trio of Vyacheslav Ganelin, Vladimir Tarasov and Vladimir Chekasin takes shape: free improvisation, theatre and humour. Their tapes are smuggled to the West, and Leo Feigin’s London label Leo Records releases them.'),
+   ('Следом Leo Records выпускает альбом Сергея Курёхина «The Ways of Freedom» (1981), и мир узнаёт, что в СССР есть свой фри-джаз. В Ленинграде Курёхин превращает концерты «Поп-механики» в смесь джаза, рока и перформанса, а в Москве саксофонист Сергей Летов играет в трио «Три О» и тоже выходит на сцену «Поп-механики».',
+    'Next Leo Records releases Sergey Kuryokhin’s album “The Ways of Freedom” (1981), and the world learns that the USSR has its own free jazz. In Leningrad Kuryokhin turns the shows of his Pop Mechanics into a mix of jazz, rock and performance art, and in Moscow saxophonist Sergey Letov plays in the trio Tri O and joins Pop Mechanics on stage too.')],
+  [('1979', ('лейбл Leo Records', 'the Leo Records label')), ('1981', ('«The Ways of Freedom»', '“The Ways of Freedom”')), ('1984', ('«Поп-механика»', 'Pop Mechanics'))],
+  ['ganelin', 'tarasov', 'chekasin', 'kurekhin', 'feigin', 'letov'],
+  ['ganelin-1976', 'ganelin-poco', 'ganelin-ancora', 'kurekhin-ways', 'chekasin-nostalgia', 'tarasov-chekasin', 'trio-o-penta']),
+ _era('nineties', '1989', '1987 – 1999', ('Девяностые', 'The Nineties'), ('Свобода и отъезды', 'Freedom and Departures'), ('Альперин · Голощёкин', 'Alperin · Goloshchekin'),
+  [('Перестройка открывает границы. В 1987 году Вячеслав Ганелин уезжает в Израиль, Игорь Бутман — в США, позже Леонид Чижик переезжает в Германию, а Азиза Мустафа-заде, дочь Вагифа, начинает карьеру на Западе.',
+    'Perestroika opens the borders. In 1987 Vyacheslav Ganelin leaves for Israel and Igor Butman for the US; later Leonid Chizhik moves to Germany, and Aziza Mustafa Zadeh, Vagif’s daughter, begins her career in the West.'),
+   ('В 1989 году Давид Голощёкин открывает в Ленинграде Филармонию джазовой музыки. Михаил Альперин, Аркадий Шилклопер и Сергей Старостин собирают Moscow Art Trio — джаз с русской народной песней, а в конце 1990-х Бутман возвращается в Москву.',
+    'In 1989 David Goloshchekin opens the Philharmonic Jazz Hall in Leningrad. Mikhail Alperin, Arkady Shilkloper and Sergei Starostin form the Moscow Art Trio — jazz with Russian folk song — and in the late 1990s Butman returns to Moscow.')],
+  [('1987', ('Ганелин и Бутман уезжают', 'Ganelin and Butman leave')), ('1989', ('Филармония джазовой музыки', 'Philharmonic Jazz Hall')), (('1990-е', '1990s'), ('Moscow Art Trio', 'Moscow Art Trio'))],
+  ['alperin', 'shilkloper', 'goloshchekin', 'aziza', 'butman', 'ganelin'],
+  ['mat-children', 'alperin-wave', 'shilkloper-funk', 'aziza-inspiration', 'aziza-daughter']),
+ dict(_OLD['today'], year='2003', range=('2000 – сегодня', '2000 – today'), title=('Джаз сегодня', 'Jazz Today'),
+      text=[('Игорь Бутман собирает Московский джазовый оркестр и открывает свой клуб, появляются большие фестивали под открытым небом, джаз преподают в музыкальных вузах.',
+             'Igor Butman forms the Moscow Jazz Orchestra and opens his own club, big open-air festivals appear, and jazz is taught at music academies.'),
+            ('Пианист Даниил Крамер играет и джаз, и классику, Лариса Долина записывает джазовые программы, а незрячий пианист и певец Олег Аккуратов выступает с оркестром Бутмана. Через сто лет после джаз-банда Парнаха у джаза в России свои клубы, школы и слушатели.',
+             'Pianist Daniil Kramer plays both jazz and classical music, Larisa Dolina records jazz programmes, and blind pianist and singer Oleg Akkuratov performs with Butman’s orchestra. A hundred years after Parnakh’s jazz band, jazz in Russia has its own clubs, schools and audiences.')],
+      facts=[(('2000-е', '2000s'), ('фестивали под открытым небом', 'open-air festivals')), (('2010-е', '2010s'), ('новое поколение', 'a new generation'))],
+      people=['butman', 'kramer', 'akkuratov', 'dolina'], tracks=['butman-kennedy', 'butman-sunny', 'akkuratov-cestsibon', 'akkuratov-everything', 'kramer-games', 'dolina-manilove']),
+]
+SPEC['musicians']['lundstrem']['ch'] = 'emigre'
+SPEC['musicians']['petersburski']['ch'] = 'emigre'
+SPEC['musicians']['rosner']['ch'] = 'war'
+SPEC['musicians']['kozlov']['ch'] = 'jazzrock'
+SPEC['musicians']['garanyan']['ch'] = 'jazzrock'
+SPEC['musicians']['chizhik']['ch'] = 'jazzrock'
+SPEC['musicians']['ponomarev']['ch'] = 'jazzrock'
+SPEC['musicians']['mustafazade']['ch'] = 'sixties'
+for _m in ['ganelin', 'tarasov', 'chekasin', 'kurekhin', 'feigin']:
+    SPEC['musicians'][_m]['ch'] = 'free'
+for _m in ['alperin', 'shilkloper']:
+    SPEC['musicians'][_m]['ch'] = 'nineties'
+SPEC['musicians'].update({
+ 'varlamov': {'name': ('Александр Варламов', 'Alexander Varlamov'), 'b': 0, 'ch': 'tea', 'ins': 'piano', 'life': '1904–1990',
+   'role': ('композитор, руководитель оркестра', 'composer, bandleader'),
+   'bio': ('Композитор и руководитель джаз-оркестра, игравшего в 1930-е американский свинг. В 1943 году его арестовали, и много лет он провёл в лагерях и ссылке, а после освобождения вернулся к музыке.',
+           'A composer and leader of a jazz orchestra that played American swing in the 1930s. He was arrested in 1943 and spent many years in camps and exile; after his release he returned to music.'),
+   'tracks': ['varlamov-rannii']},
+ 'leshchenko': {'name': ('Пётр Лещенко', 'Pyotr Leshchenko'), 'b': 0, 'ch': 'emigre', 'ins': 'mic', 'life': '1898–1954',
+   'role': ('вокал', 'vocals'),
+   'bio': ('Певец-эмигрант, живший в Бухаресте. Его танго и фокстроты с оркестром разошлись по миру на пластинках, а в СССР их слушали тайком. В 1951 году его арестовали в Румынии, и он умер в заключении.',
+           'An émigré singer who lived in Bucharest. His tangos and foxtrots with orchestra spread around the world on records, and in the USSR people listened to them in secret. He was arrested in Romania in 1951 and died in prison.'),
+   'tracks': ['leshchenko-glaza', 'leshchenko-chubchik']},
+ 'strok': {'name': ('Оскар Строк', 'Oscar Strok'), 'b': 0, 'ch': 'emigre', 'ins': 'piano', 'life': '1893–1975',
+   'role': ('композитор', 'composer'),
+   'bio': ('Композитор из Риги, «король танго». Его «Чёрные глаза» и другие танго пели Пётр Лещенко и многие эстрадные певцы.',
+           'A composer from Riga, the “king of tango”. His “Black Eyes” and other tangos were sung by Pyotr Leshchenko and many popular singers.'),
+   'tracks': ['leshchenko-glaza']},
+ 'lendixie': {'name': ('Ленинградский диксиленд', 'Leningrad Dixieland'), 'b': 2, 'ch': 'thaw', 'ins': 'trumpet', 'life': ('с 1958', 'since 1958'),
+   'role': ('диксиленд', 'Dixieland band'),
+   'bio': ('Один из старейших джазовых составов страны: с 1958 года играет традиционный новоорлеанский джаз и диксиленд.',
+           'One of the oldest jazz groups in the country: since 1958 it has played traditional New Orleans jazz and Dixieland.'),
+   'tracks': ['lendixie-tiger']},
+ 'goloshchekin': {'name': ('Давид Голощёкин', 'David Goloshchekin'), 'b': 2, 'ch': 'sixties', 'ins': 'trumpet', 'life': ('р. 1944', 'b. 1944'),
+   'role': ('мультиинструменталист', 'multi-instrumentalist'),
+   'bio': ('Ленинградский музыкант, играющий на трубе, скрипке, фортепиано и других инструментах. В 1978 году записал джаз-фанк «Городская фантазия», а в 1989 году открыл в Ленинграде Филармонию джазовой музыки.',
+           'A Leningrad musician who plays trumpet, violin, piano and other instruments. In 1978 he recorded the jazz-funk “City Fantasy”, and in 1989 he opened the Philharmonic Jazz Hall in Leningrad.'),
+   'tracks': ['goloshchekin-funk', 'goloshchekin-sirenevy']},
+ 'levinovsky': {'name': ('Николай Левиновский', 'Nikolai Levinovsky'), 'b': 3, 'ch': 'jazzrock', 'ins': 'piano', 'life': ('«Аллегро»: 1970–80-е', 'Allegro: 1970s–80s'),
+   'role': ('фортепиано, композитор', 'piano, composer'),
+   'bio': ('Пианист и композитор, руководитель джаз-рок-ансамбля «Аллегро», одного из самых ярких составов советского фьюжна. В конце 1980-х уехал в США.',
+           'A pianist and composer, leader of the jazz-rock ensemble Allegro, one of the brightest Soviet fusion groups. He moved to the US in the late 1980s.'),
+   'tracks': ['allegro-sfinks']},
+ 'letov': {'name': ('Сергей Летов', 'Sergey Letov'), 'b': 3, 'ch': 'free', 'ins': 'sax', 'life': ('р. 1956', 'b. 1956'),
+   'role': ('саксофон', 'saxophone'),
+   'bio': ('Саксофонист московского авангарда, старший брат музыканта Егора Летова. Играл в трио «Три О» с Аркадием Кириченко и Юрием Парфёновым и в «Поп-механике» Сергея Курёхина.',
+           'A saxophonist of the Moscow avant-garde and the elder brother of musician Yegor Letov. He played in the trio Tri O with Arkady Kirichenko and Yuri Parfyonov and in Sergey Kuryokhin’s Pop Mechanics.'),
+   'tracks': ['trio-o-penta']},
+ 'aziza': {'name': ('Азиза Мустафа-заде', 'Aziza Mustafa Zadeh'), 'b': 4, 'ch': 'nineties', 'ins': 'piano', 'life': ('р. 1969', 'b. 1969'),
+   'role': ('фортепиано, вокал', 'piano, vocals'),
+   'bio': ('Пианистка и певица из Баку, дочь Вагифа Мустафазаде. Продолжила его соединение джаза и мугама; с 1990-х живёт и записывается в Германии.',
+           'A pianist and singer from Baku, Vagif Mustafazadeh’s daughter. She carried on his fusion of jazz and mugham; since the 1990s she has lived and recorded in Germany.'),
+   'tracks': ['aziza-inspiration', 'aziza-daughter']},
+ 'dolina': {'name': ('Лариса Долина', 'Larisa Dolina'), 'b': 4, 'ch': 'today', 'ins': 'mic', 'life': ('р. 1955', 'b. 1955'),
+   'role': ('вокал', 'vocals'),
+   'bio': ('Певица, начинавшая в джазовых ансамблях в 1970-е. Стала звездой эстрады, а в 2000-е вернулась к джазу и записала несколько джазовых программ.',
+           'A singer who started out in jazz ensembles in the 1970s. She became a pop star, and in the 2000s returned to jazz and recorded several jazz programmes.'),
+   'tracks': ['dolina-manilove']},
+})
+SPEC['bands'] = [
+ (('До войны · 1922–1940', 'Before the war · 1922–1940'), 'var(--brass)'),
+ (('Война и после · 1939–1955', 'War and after · 1939–1955'), 'var(--rose)'),
+ (('Оттепель и 60-е · 1955–1969', 'The Thaw and the ’60s · 1955–1969'), 'var(--jade)'),
+ (('Джаз-рок и авангард · 1970–1991', 'Jazz-rock and avant-garde · 1970–1991'), 'var(--violet)'),
+ (('Новая Россия · с 1987', 'New Russia · since 1987'), 'var(--cream)'),
+]
+SPEC['map_order'] = [
+ ['parnakh', 'tsfasman', 'utesov', 'dunaevsky', 'varlamov', 'petersburski', 'strok', 'leshchenko'],
+ ['rosner', 'shulzhenko', 'lundstrem'],
+ ['kozlov', 'garanyan', 'lukyanov', 'lendixie', 'goloshchekin', 'mustafazade', 'chizhik', 'ponomarev'],
+ ['levinovsky', 'ganelin', 'tarasov', 'chekasin', 'kurekhin', 'letov', 'feigin'],
+ ['alperin', 'shilkloper', 'aziza', 'butman', 'akkuratov', 'kramer', 'dolina'],
+]
+SPEC['edges'] += [
+ ('leshchenko', 'strok', ('Лещенко пел танго Строка «Чёрные глаза»', 'Leshchenko sang Strok’s tango “Black Eyes”')),
+ ('aziza', 'mustafazade', ('Отец и дочь', 'Father and daughter')),
+ ('letov', 'kurekhin', ('Летов играл в «Поп-механике» Курёхина', 'Letov played in Kuryokhin’s Pop Mechanics')),
+]
+SPEC['gloss'] += [
+ (('«Час джаза»', '“Jazz Hour”'), ('Уиллис Коновер, с 1955', 'Willis Conover, from 1955'), ('Передача «Голоса Америки», по которой джаз слушали и учили во всём СССР.', 'The Voice of America programme from which people all over the USSR listened to and learned jazz.')),
+ (('«Квадрат»', 'Kvadrat'), ('Ленинград, 1965', 'Leningrad, 1965'), ('Ленинградский джаз-клуб, один из центров джазовой жизни 1960-х.', 'A Leningrad jazz club, one of the centres of jazz life in the 1960s.')),
+ (('Филармония джазовой музыки', 'Philharmonic Jazz Hall'), ('Ленинград, 1989', 'Leningrad, 1989'), ('Концертный зал Давида Голощёкина, где джаз играют каждый вечер.', 'David Goloshchekin’s concert hall, where jazz is played every night.')),
+ (('«Три О»', 'Tri O'), ('Летов, Кириченко, Парфёнов', 'Letov, Kirichenko, Parfyonov'), ('Московское авангардное трио духовых, игравшее свободную импровизацию.', 'A Moscow avant-garde wind trio playing free improvisation.')),
+]
+SPEC['quiz'] += [
+ {'q': ('Кто вёл «Час джаза» на «Голосе Америки»?', 'Who hosted the “Jazz Hour” on the Voice of America?'), 'a': [('Уиллис Коновер', 'Willis Conover'), ('Бенни Гудмен', 'Benny Goodman'), ('Лео Фейгин', 'Leo Feigin'), ('Дюк Эллингтон', 'Duke Ellington')]},
+ {'q': ('В каком городе жил Пётр Лещенко?', 'Which city did Pyotr Leshchenko live in?'), 'a': [('В Бухаресте', 'In Bucharest'), ('В Риге', 'In Riga'), ('В Харбине', 'In Harbin'), ('В Варшаве', 'In Warsaw')], 'k': 'leshchenko-chubchik'},
+ {'q': ('Что открыл Давид Голощёкин в 1989 году?', 'What did David Goloshchekin open in 1989?'), 'a': [('Филармонию джазовой музыки', 'The Philharmonic Jazz Hall'), ('Джаз-клуб «Квадрат»', 'The Kvadrat jazz club'), ('Лейбл Leo Records', 'The Leo Records label'), ('Кафе «Молодёжное»', 'The Molodyozhnoye café')]},
+]

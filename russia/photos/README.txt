@@ -28,3 +28,12 @@ shilkloper — Аркадий Шилклопер / Arkady Shilkloper
 butman — Игорь Бутман / Igor Butman
 akkuratov — Олег Аккуратов / Oleg Akkuratov
 kramer — Даниил Крамер / Daniil Kramer
+varlamov — Александр Варламов / Alexander Varlamov
+leshchenko — Пётр Лещенко / Pyotr Leshchenko
+strok — Оскар Строк / Oscar Strok
+lendixie — Ленинградский диксиленд / Leningrad Dixieland
+goloshchekin — Давид Голощёкин / David Goloshchekin
+levinovsky — Николай Левиновский / Nikolai Levinovsky
+letov — Сергей Летов / Sergey Letov
+aziza — Азиза Мустафа-заде / Aziza Mustafa Zadeh
+dolina — Лариса Долина / Larisa Dolina
