@@ -31,6 +31,7 @@ ACCEPTED_LICENSES = (
     "cc0", "cc by", "public domain", "public domain mark",
     "pd-old", "pd-art", "pd-japan", "free art license",
 )
+BLOCKED_LICENSES = ("cc by-nc", "cc by-nd", "non-commercial", "noncommercial", "no derivatives")
 BLOCKED_LICENSES = ("nc", "nd", "non-commercial", "no derivatives")
 BAD_TITLE = re.compile(
     r"(album.?cover|record.?cover|cd.?cover|logo|poster|flyer|advert|"
