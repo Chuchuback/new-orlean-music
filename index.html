@@ -2,14 +2,166 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Звук Нового Орлеана</title>
-<meta http-equiv="refresh" content="0; url=nola-music/">
-<link rel="canonical" href="nola-music/">
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#14112a;color:#f4ead6;font:18px/1.5 system-ui,sans-serif}a{color:#e7ae45}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Древо джаза · музыкальный гид</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Golos+Text:wght@400;500;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/jazz.css">
+<style>
+.tree-hero{max-width:1180px;margin:0 auto;padding:64px 24px 8px;display:grid;gap:14px}
+.tree-hero p{max-width:62ch;color:var(--mute);margin:0;font-size:1.08rem}
+.treewrap{max-width:1180px;margin:0 auto;padding:0 12px}
+#tree{width:100%;height:auto;display:block}
+#tree .lbl{font-family:var(--display);font-size:15px;font-weight:600;fill:var(--cream)}
+#tree .sub{font-family:var(--body);font-size:12px;fill:var(--mute)}
+#tree .style,#tree .yr,#tree .soon .lbl{paint-order:stroke;stroke:#14112a;stroke-width:6px;stroke-linejoin:round}
+#tree .style{font-family:var(--display);font-size:12px;letter-spacing:.06em;fill:var(--cream);opacity:.85}
+#tree .yr{font-family:var(--body);font-size:11px;fill:var(--brass)}
+#tree .root{font-family:var(--body);font-size:12px;fill:var(--mute)}
+#tree a.live circle.core{transition:r .25s}
+#tree a.live:hover circle.core,#tree a.live:focus circle.core{r:54}
+#tree a.live:hover .lbl{fill:var(--brass)}
+#tree .soon{opacity:.42}
+#tree .ring{animation:ringpulse 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes ringpulse{0%,100%{opacity:.15;transform:scale(1)}50%{opacity:.5;transform:scale(1.12)}}
+#tree .leaf{animation:leafsway 5s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom center}
+@keyframes leafsway{50%{transform:rotate(6deg)}}
+.cards{max-width:1180px;margin:0 auto;padding:12px 24px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{display:grid;gap:8px;align-content:start;border:1.5px solid transparent;border-radius:22px;padding:22px;text-decoration:none;color:var(--cream);
+ background:linear-gradient(var(--ink2),var(--ink2)) padding-box,linear-gradient(115deg,var(--c),#9d8cff,var(--c)) border-box;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.card .k{font-family:var(--display);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.card h3{margin:0;font-family:var(--display);font-weight:800;font-size:1.5rem;line-height:1.1}
+.card p{margin:0;color:var(--mute);font-size:.95rem}
+.card .go{font-weight:700;color:var(--c)}
+.sect{max-width:1180px;margin:0 auto;padding:44px 24px 0}
+.sect h2{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,3.4vw,2.2rem);margin:6px 0 8px}
+.sect>p{color:var(--mute);max-width:64ch;margin:0 0 16px}
+.line{display:flex;flex-wrap:wrap;gap:8px}
+.line span{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:.9rem;background:rgba(0,0,0,.15)}
+.line span b{font-family:var(--display);font-weight:600;margin-right:6px}
+.line span small{color:var(--brass)}
+.soonlist{display:flex;flex-wrap:wrap;gap:8px}
+.soonlist span{border:1px dashed var(--line);border-radius:999px;padding:7px 13px;color:var(--mute);font-size:.88rem}
+.tree-foot{max-width:1180px;margin:0 auto;padding:44px 24px 60px;color:var(--mute);font-size:.88rem}
+.tree-band{position:relative;height:48px;overflow:hidden}
+.tree-band::before{content:"";position:absolute;inset:0;opacity:.55;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='64'%3E%3Cg fill='none' stroke='%23e7ae45' stroke-width='2' stroke-opacity='.5'%3E%3Cpath d='M0 3H48M0 61H48M24 3V61M0 3V61'/%3E%3Cpath d='M24 32c-9 0-9-12 0-12M24 32c9 0 9 12 0 12M24 32c-9 0-9 12 0 12M24 32c9 0 9-12 0-12'/%3E%3C/g%3E%3C/svg%3E");background-size:36px 48px}
+@media (max-width:860px){.cards{grid-template-columns:1fr}.tree-hero{padding-top:56px}}
+</style>
 </head>
 <body>
-<p>Переходим к гиду… <a href="nola-music/">Звук Нового Орлеана</a></p>
-<script>location.replace("nola-music/"+location.hash)</script>
+<div class="tree-band"></div>
+<nav class="langsw" id="langsw" aria-label="Language"><a href="?lang=ru" data-lang="ru" lang="ru">RU</a><a href="?lang=en" data-lang="en" lang="en">EN</a></nav>
+
+<header class="tree-hero">
+  <div class="kicker" data-en="A music guide · 1718 — today">Музыкальный гид · 1718 — сегодня</div>
+  <h1 data-en="The Jazz <em>Tree</em>">Древо <em>джаза</em></h1>
+  <p data-en="How the music of New Orleans grew into a worldwide tree. Its roots, its trunk of styles and its branches — the scenes of different countries. Open any branch: it has chapters, music that plays right on the page, a map of musicians, a glossary and a quiz.">Как музыка Нового Орлеана разрослась в мировое дерево. Корни, ствол стилей и ветки — сцены разных стран. Откройте любую ветку: в ней главы, музыка прямо на странице, карта музыкантов, словарь и викторина.</p>
+</header>
+
+<div class="treewrap">
+<svg id="tree" viewBox="0 0 1000 660" role="img" aria-label="Древо джаза" data-en-aria="The Jazz Tree">
+  <defs>
+    <linearGradient id="bark" x1="0" x2="0" y1="1" y2="0"><stop offset="0" stop-color="#e7ae45"/><stop offset=".55" stop-color="#ec5f86"/><stop offset="1" stop-color="#9d8cff"/></linearGradient>
+  </defs>
+  <!-- roots -->
+  <g fill="none" stroke="#3a335f" stroke-width="6" stroke-linecap="round">
+    <path d="M500 590Q430 610 330 640"/><path d="M500 590Q470 620 430 655"/><path d="M500 590Q540 620 580 655"/><path d="M500 590Q580 612 680 640"/><path d="M500 590Q410 600 250 615"/><path d="M500 590Q600 602 760 615"/>
+  </g>
+  <text class="root" x="232" y="609" text-anchor="end" data-en="Africa">Африка</text>
+  <text class="root" x="318" y="652" text-anchor="end" data-en="spirituals">спиричуэлс</text>
+  <text class="root" x="420" y="652" text-anchor="end" data-en="blues">блюз</text>
+  <text class="root" x="590" y="652" data-en="ragtime">регтайм</text>
+  <text class="root" x="690" y="652" data-en="brass bands">брасс-бэнды</text>
+  <text class="root" x="770" y="609" data-en="the Caribbean">Карибы</text>
+  <!-- trunk -->
+  <path d="M478 595Q486 380 492 140L508 140Q514 380 522 595Z" fill="url(#bark)" opacity=".9"/>
+  <!-- branches -->
+  <g fill="none" stroke-linecap="round" stroke-width="7">
+    <path d="M492 520Q380 500 250 470" stroke="#e7ae45"/>
+    <path d="M509 380Q640 360 790 330" stroke="#ec5f86"/>
+    <path d="M492 322Q360 270 220 230" stroke="#46bfa3"/>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-width="4" stroke="#3a335f">
+    <path d="M509 470Q660 470 800 470"/><path d="M492 420Q340 400 180 380"/><path d="M508 272Q650 210 820 180"/>
+    <path d="M494 218Q420 140 320 100"/><path d="M505 190Q600 120 690 90"/><path d="M500 150Q500 90 500 50"/>
+  </g>
+  <g id="styles"></g>
+  <!-- live branches -->
+  <a class="live" href="nola-music/"><circle class="ring" cx="250" cy="470" r="62" fill="#e7ae45"/><circle class="core" cx="250" cy="470" r="46" fill="#e7ae45"/>
+    <text x="250" y="478" text-anchor="middle" font-family="Unbounded" font-weight="800" font-size="20" fill="#14112a">NOLA</text>
+    <text class="lbl" x="250" y="548" text-anchor="middle" data-en="New Orleans">Новый Орлеан</text><text class="sub" x="250" y="566" text-anchor="middle" data-en="1718 — today · 11 chapters">1718 — сегодня · 11 глав</text></a>
+  <a class="live" href="russia/"><circle class="ring" cx="790" cy="330" r="62" fill="#ec5f86" style="animation-delay:.6s"/><circle class="core" cx="790" cy="330" r="46" fill="#ec5f86"/>
+    <text x="790" y="338" text-anchor="middle" font-family="Unbounded" font-weight="800" font-size="20" fill="#14112a" data-en="RUS">СССР</text>
+    <text class="lbl" x="790" y="408" text-anchor="middle" data-en="USSR and Russia">СССР и Россия</text><text class="sub" x="790" y="426" text-anchor="middle" data-en="1922 — today · 6 chapters">1922 — сегодня · 6 глав</text></a>
+  <a class="live" href="japan/"><circle class="ring" cx="220" cy="230" r="62" fill="#46bfa3" style="animation-delay:1.2s"/><circle class="core" cx="220" cy="230" r="46" fill="#46bfa3"/>
+    <text x="220" y="238" text-anchor="middle" font-family="Unbounded" font-weight="800" font-size="20" fill="#14112a">JPN</text>
+    <text class="lbl" x="220" y="308" text-anchor="middle" data-en="Japan">Япония</text><text class="sub" x="220" y="326" text-anchor="middle" data-en="1920s — today · 8 chapters">1920-е — сегодня · 8 глав</text></a>
+  <!-- coming soon -->
+  <g class="soon">
+    <circle cx="800" cy="470" r="22" fill="#9d8cff"/><text class="lbl" x="800" y="510" text-anchor="middle" data-en="France">Франция</text>
+    <circle cx="180" cy="380" r="22" fill="#9d8cff"/><text class="lbl" x="180" y="420" text-anchor="middle" data-en="Britain">Британия</text>
+    <circle cx="820" cy="180" r="22" fill="#9d8cff"/><text class="lbl" x="820" y="220" text-anchor="middle" data-en="Germany">Германия</text>
+    <circle cx="320" cy="100" r="22" fill="#9d8cff"/><text class="lbl" x="320" y="140" text-anchor="middle" data-en="Brazil · Cuba">Бразилия · Куба</text>
+    <circle cx="690" cy="90" r="22" fill="#9d8cff"/><text class="lbl" x="690" y="130" text-anchor="middle" data-en="Scandinavia">Скандинавия</text>
+    <circle cx="500" cy="40" r="22" fill="#9d8cff"/><text class="lbl" x="560" y="46" data-en="Africa today">Африка сегодня</text>
+  </g>
+  <g class="leaf"><path d="M556 560q22-26 48-14q-20 26-48 14z" fill="#46bfa3" opacity=".7"/></g>
+  <g class="leaf" style="animation-delay:1.4s"><path d="M444 470q-22-26-48-14q20 26 48 14z" fill="#46bfa3" opacity=".6"/></g>
+</svg>
+</div>
+
+<section class="cards" aria-label="Ветки" data-en-aria="Branches">
+  <a class="card" href="nola-music/" style="--c:var(--brass)"><span class="k" data-en="Branch · 1718 — today">Ветка · 1718 — сегодня</span><h3 data-en="Sound of New Orleans">Звук Нового Орлеана</h3>
+    <p data-en="Congo Square, brass bands, Armstrong, R&amp;B, funk, the Mardi Gras Indians and bounce. 11 chapters, 54 musicians, song lineages and New Orleans radio.">Конго-сквер, брасс-бэнды, Армстронг, R&amp;B, фанк, индейцы Марди Гра и баунс. 11 глав, 54 музыканта, родословные песен и радио Нового Орлеана.</p><span class="go" data-en="Open the branch →">Открыть ветку →</span></a>
+  <a class="card" href="russia/" style="--c:var(--rose)"><span class="k" data-en="Branch · 1922 — today">Ветка · 1922 — сегодня</span><h3 data-en="Jazz in the USSR and Russia">Джаз в СССР и России</h3>
+    <p data-en="Parnakh’s jazz band, Utyosov’s tea-jazz, “music on the bones”, Arsenal, the Ganelin Trio and today’s Moscow. 6 chapters, 24 musicians.">Джаз-банд Парнаха, теа-джаз Утёсова, «музыка на рёбрах», «Арсенал», трио Ганелина и сегодняшняя Москва. 6 глав, 24 музыканта.</p><span class="go" data-en="Open the branch →">Открыть ветку →</span></a>
+  <a class="card" href="japan/" style="--c:var(--jade)"><span class="k" data-en="Branch · 1920s — today">Ветка · 1920-е — сегодня</span><h3 data-en="Jazz in Japan">Джаз в Японии</h3>
+    <p data-en="Osaka dance halls, jazz kissa, boogie-woogie, the Big Four, Akiyoshi, Watanabe, Ryo Fukui and Hiromi. 8 chapters, 23 musicians.">Танцзалы Осаки, джаз-кисса, буги-вуги, Big Four, Акиёси, Ватанабэ, Рё Фукуи и Хироми. 8 глав, 23 музыканта.</p><span class="go" data-en="Open the branch →">Открыть ветку →</span></a>
+</section>
+
+<section class="sect">
+  <div class="kicker" data-en="The trunk">Ствол</div>
+  <h2 data-en="The main line of styles">Главная линия стилей</h2>
+  <p data-en="From the 1960s jazz no longer moves in a single line and fans out. Branches for the styles will appear on the tree later.">С 1960-х джаз перестаёт идти одной линией и расходится веером. Ветки-стили появятся на дереве позже.</p>
+  <div class="line" id="line"></div>
+</section>
+
+<section class="sect">
+  <div class="kicker" data-en="Coming soon">Скоро</div>
+  <h2 data-en="Future branches">Будущие ветки</h2>
+  <div class="soonlist">
+    <span data-en="France: Django Reinhardt and manouche">Франция: Джанго Рейнхардт и мануш</span>
+    <span data-en="Germany: swing under the Nazis, free jazz, ECM">Германия: свинг при нацистах, фри-джаз, ECM</span>
+    <span data-en="Britain: from trad to the new London scene">Британия: от трад-джаза до новой лондонской сцены</span>
+    <span data-en="Scandinavia: the Nordic sound">Скандинавия: северный звук</span>
+    <span data-en="Poland: Komeda">Польша: Комеда</span>
+    <span data-en="Brazil and Cuba">Бразилия и Куба</span>
+    <span data-en="South Africa and Ethiopia">Южная Африка и Эфиопия</span>
+  </div>
+</section>
+
+<footer class="tree-foot" data-en="Recordings are embedded from YouTube and belong to their owners. Each branch works in Russian and English.">Записи встроены с YouTube и принадлежат их владельцам. Каждая ветка работает на русском и английском.</footer>
+
+<script>
+(function(){
+ let l=null;try{const q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="ru"){localStorage.setItem("nola-lang",q);l=q}else l=localStorage.getItem("nola-lang")}catch(e){}
+ if(l!=="en"&&l!=="ru")l=/^(ru|uk|be|kk)/i.test(navigator.language||"ru")?"ru":"en";
+ const EN=l==="en";
+ const STYLES=[["Новый Орлеан","New Orleans","1900"],["Свинг","Swing","1935"],["Бибоп","Bebop","1945"],["Кул","Cool","1949"],["Хард-боп","Hard bop","1955"],["Модальный","Modal","1959"],["Фри-джаз","Free jazz","1960"],["Фьюжн","Fusion","1970"],["Сегодня","Today","2000-е|2000s"]];
+ const g=document.getElementById("styles");let s="";
+ STYLES.forEach((x,i)=>{const y=575-i*50,left=i%2===0,yr=x[2].split("|");const t=EN?x[1]:x[0],ys=EN?(yr[1]||yr[0]):yr[0];
+  s+=`<text class="style" x="${left?470:530}" y="${y}" text-anchor="${left?"end":"start"}">${t}</text><text class="yr" x="${left?470:530}" y="${y+14}" text-anchor="${left?"end":"start"}">${ys}</text>`});
+ g.innerHTML=s;
+ document.getElementById("line").innerHTML=[["Новый Орлеан","New Orleans","1900–1920-е","1900s–1920s"],["Свинг","Swing","1930-е","1930s"],["Бибоп","Bebop","середина 1940-х","mid-1940s"],["Кул","Cool","1949","1949"],["Хард-боп","Hard bop","1950-е","1950s"],["Соул-джаз","Soul jazz","конец 1950-х","late 1950s"],["Модальный","Modal","1959","1959"],["Фри-джаз","Free jazz","1960-е","1960s"],["Спиричуал-джаз","Spiritual jazz","1960-е","1960s"],["Фьюжн","Fusion","1970-е","1970s"],["Джаз-фанк","Jazz-funk","1970-е","1970s"],["«Молодые львы»","Young Lions","1980-е","1980s"],["Acid jazz","Acid jazz","1990-е","1990s"],["Джаз и хип-хоп","Jazz and hip-hop","1990-е →","1990s →"]]
+  .map(x=>`<span><b>${EN?x[1]:x[0]}</b><small>${EN?x[3]:x[2]}</small></span>`).join("");
+ if(EN){document.documentElement.lang="en";document.title="The Jazz Tree · a music guide";
+  document.querySelectorAll("[data-en]").forEach(el=>{el.innerHTML=el.dataset.en});
+  document.querySelectorAll("[data-en-aria]").forEach(el=>el.setAttribute("aria-label",el.dataset.enAria))}
+ document.querySelectorAll("#langsw a").forEach(a=>{const on=a.dataset.lang===l;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","true");
+  a.addEventListener("click",e=>{e.preventDefault();try{localStorage.setItem("nola-lang",a.dataset.lang)}catch(_){}const u=new URL(location.href);u.searchParams.set("lang",a.dataset.lang);location.href=u.pathname+u.search})});
+})();
+</script>
 </body>
 </html>
