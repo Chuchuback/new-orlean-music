@@ -1254,7 +1254,7 @@ ERAS.forEach(e=>{e.tracks=CH[e.id]||[]});
 /* ---------- Фото музыкантов ---------- */
 const PH={};
 function photoSrc(id){return PH[id]?`photos/${id}.${PH[id]}`:""}
-function applyPhoto(id){const u=photoSrc(id);document.querySelectorAll(`.real[data-id="${id}"]`).forEach(el=>{if(el.tagName.toLowerCase()==="image")el.setAttribute("href",u);else el.src=u})}
+function applyPhoto(id){const u=photoSrc(id);document.querySelectorAll(`.real[data-id="${id}"]`).forEach(el=>{el.classList.add("ok");if(el.tagName.toLowerCase()==="image")el.setAttribute("href",u);else el.src=u})}
 function applyCredits(){const C=window.PHOTO_CREDITS||{};document.querySelectorAll(".credit[data-cid]").forEach(el=>{el.textContent=PH[el.dataset.cid]?(C[el.dataset.cid]||""):""})}
 function revealPanel(){const p=document.getElementById("panel"),r=p.getBoundingClientRect();if(r.top<70||r.top>innerHeight*.45)p.scrollIntoView({behavior:"smooth",block:"start"})}
 function resolvePhotos(){let man={};
@@ -1398,7 +1398,7 @@ const ICON={
  turntable:`<rect x="14" y="40" width="172" height="124" rx="12" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="86" cy="102" r="46" fill="currentColor"/><circle cx="86" cy="102" r="10" fill="var(--paper)" opacity=".6"/><path d="M160 54V124L118 136" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>`
 };
 const rot=id=>{let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))%97;return (h%9)-4};
-function photo(id){const m=M[id];return `<div class="ph" style="--pc:${BC(m.b)==="var(--cream)"?"#d8c9a8":BC(m.b)}"><img class="real" data-id="${id}" ${PH[id]?`src="${photoSrc(id)}"`:""} alt="" loading="lazy">${false?``:`<svg viewBox="0 0 200 200" aria-hidden="true">${ICON[INS[id]]}</svg><span class="ini2" aria-hidden="true">${m.ini}</span>`}</div>`}
+function photo(id){const m=M[id];return `<div class="ph" style="--pc:${BC(m.b)==="var(--cream)"?"#d8c9a8":BC(m.b)}"><img class="real${PH[id]?" ok":""}" data-id="${id}" ${PH[id]?`src="${photoSrc(id)}"`:""} alt="" loading="lazy">${false?``:`<svg viewBox="0 0 200 200" aria-hidden="true">${ICON[INS[id]]}</svg><span class="ini2" aria-hidden="true">${m.ini}</span>`}</div>`}
 function bigPolaroid(id){const m=M[id];return `<figure class="pol drop" style="--r:${rot(id)}deg">${photo(id)}<figcaption>${esc(m.name)}<small>${m.life}</small><span class="credit" data-cid="${id}">${PH[id]?esc((window.PHOTO_CREDITS||{})[id]||""):""}</span></figcaption></figure>`}
 
 /* ---------- Карта музыкантов ---------- */
@@ -1422,7 +1422,7 @@ const BC=b=>BANDS[b].c;
     else{const mx=(B.x-A.x)/2;d=`M${A.x} ${A.y}C${A.x+mx} ${A.y} ${B.x-mx} ${B.y} ${B.x} ${B.y}`}
     s+=`<path class="edge" data-k="${k}" d="${d}"><title>${esc(M[a].name)} — ${esc(M[b].name)}: ${esc(l)}</title></path>`});
   for(const id in M){const m=M[id];
-    s+=`<g class="node" data-m="${id}" tabindex="0" role="button" aria-label="${esc(m.name)}"><rect class="hit" x="${m.x-18}" y="${m.y-17}" width="${CW-26}" height="34" rx="10"/><circle cx="${m.x}" cy="${m.y}" r="14" fill="${BC(m.b)}"/><text class="ini" x="${m.x}" y="${m.y+3.5}">${m.ini.slice(0,2)}</text><image class="real" data-id="${id}" ${PH[id]?`href="${photoSrc(id)}"`:""} x="${m.x-14}" y="${m.y-14}" width="28" height="28" clip-path="url(#nc)" preserveAspectRatio="xMidYMid slice"/><circle class="ring" cx="${m.x}" cy="${m.y}" r="14"/><text class="nm" x="${m.x+22}" y="${m.y+5}">${esc(m.name)}</text></g>`}
+    s+=`<g class="node" data-m="${id}" tabindex="0" role="button" aria-label="${esc(m.name)}"><rect class="hit" x="${m.x-18}" y="${m.y-17}" width="${CW-26}" height="34" rx="10"/><circle cx="${m.x}" cy="${m.y}" r="14" fill="${BC(m.b)}"/><text class="ini" x="${m.x}" y="${m.y+3.5}">${m.ini.slice(0,2)}</text><image class="real${PH[id]?" ok":""}" data-id="${id}" ${PH[id]?`href="${photoSrc(id)}"`:""} x="${m.x-14}" y="${m.y-14}" width="28" height="28" clip-path="url(#nc)" preserveAspectRatio="xMidYMid slice"/><circle class="ring" cx="${m.x}" cy="${m.y}" r="14"/><text class="nm" x="${m.x+22}" y="${m.y+5}">${esc(m.name)}</text></g>`}
   net.innerHTML=s;
   net.querySelectorAll(".node").forEach(n=>{n.addEventListener("click",()=>{selectM(n.dataset.m);revealPanel()});n.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();selectM(n.dataset.m)}})});
   roster.innerHTML=BANDS.map((B,bi)=>{const ids=Object.keys(M).filter(id=>M[id].b===bi);const [t,yrs]=B.t.split(" · ");
