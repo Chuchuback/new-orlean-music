@@ -575,13 +575,22 @@ body.oz-on .oz-disc{animation:spin 4s linear infinite}
 #net.peeking .node.pkm .nm{fill:var(--rose);font-weight:700}
 #net.peeking .node.pkm circle{stroke:var(--rose);stroke-width:3}
 .node.pkm .hit{fill:rgba(255,255,255,.07)}
+
+/* ===== язык / language ===== */
+.langsw{position:absolute;top:8px;right:20px;z-index:6;display:flex;padding:3px;gap:2px;border-radius:999px;background:rgba(20,17,42,.92);border:1px solid rgba(231,174,69,.55);box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.langsw a{font-family:var(--display);font-weight:700;font-size:.74rem;letter-spacing:.08em;color:var(--mute);text-decoration:none;padding:6px 11px;border-radius:999px;transition:color .2s,background .2s}
+.langsw a:hover{color:var(--cream)}
+.langsw a.on{background:var(--brass);color:var(--night)}
+@media (max-width:760px){.langsw{top:7px;right:10px}.langsw a{padding:5px 9px;font-size:.7rem}}
 </style>
 <script src="tracks.js"></script>
 <script src="photos.js"></script>
+<script src="en.js"></script>
 </head>
 <body>
 
 <header class="hero">
+  <nav class="langsw" id="langsw" aria-label="Language"><a href="?lang=ru" data-lang="ru" lang="ru">RU</a><a href="?lang=en" data-lang="en" lang="en">EN</a></nav>
   <div class="hero-in">
     <div class="kicker">Музыкальный гид · 1718 — сегодня</div>
     <h1>Звук <em>Нового</em><br>Орлеана</h1>
@@ -725,6 +734,30 @@ body.oz-on .oz-disc{animation:spin 4s linear infinite}
 </footer>
 
 <script>
+/* ---------- Язык / Language ---------- */
+const LANG=(()=>{let l=null;try{const q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="ru"){localStorage.setItem("nola-lang",q);l=q}else l=localStorage.getItem("nola-lang")}catch(e){}
+ if(l!=="en"&&l!=="ru")l=/^(ru|uk|be|kk)/i.test(navigator.language||"ru")?"ru":"en";
+ return l==="en"&&window.EN?"en":"ru"})();
+const EN_=LANG==="en"?window.EN:null;
+function tt(s){return EN_&&EN_[s]!=null?EN_[s]:s}
+function tf(s,...a){return tt(s).replace(/\{(\d)\}/g,(_,i)=>a[i])}
+function plr(n,ru,en){if(LANG==="en"){const f=en.split("|");return f[n===1?0:1]}const f=ru.split("|"),a=n%10,b=n%100;return f[a===1&&b!==11?0:a>=2&&a<=4&&(b<12||b>14)?1:2]}
+function TX(o){if(!EN_||!o||typeof o!=="object")return o;for(const k in o){const v=o[k];if(typeof v==="string"){if(EN_[v]!=null)o[k]=EN_[v]}else if(v&&typeof v==="object")TX(v)}return o}
+(function(){
+ const sw=document.getElementById("langsw");
+ if(sw){sw.querySelectorAll("a").forEach(a=>{const on=a.dataset.lang===LANG;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","true");
+  a.addEventListener("click",e=>{e.preventDefault();try{localStorage.setItem("nola-lang",a.dataset.lang)}catch(_){}
+   const u=new URL(location.href);u.searchParams.set("lang",a.dataset.lang);location.href=u.pathname+u.search+location.hash})})}
+ if(!EN_)return;
+ document.documentElement.lang="en";document.title=tt(document.title);
+ const INL=new Set(["B","I","EM","STRONG","A","SPAN","SMALL","BR","CODE","ABBR","SUP","SUB","U","MARK","CITE","Q","S","KBD","TIME"]);
+ const CYR=/[А-Яа-яЁё]/,norm=x=>x.replace(/\s+/g," ").trim();
+ const inl=el=>{for(const n of el.childNodes)if(n.nodeType===1&&(!INL.has(n.tagName)||!inl(n)))return false;return true};
+ document.querySelectorAll("[aria-label],[title],[placeholder],[alt],meta[content]").forEach(el=>{for(const a of ["aria-label","title","placeholder","alt","content"]){const v=el.getAttribute(a);if(v&&CYR.test(v)&&EN_[v]!=null)el.setAttribute(a,EN_[v])}});
+ (function visit(el){if(/^(SCRIPT|STYLE|TEMPLATE)$/.test(el.tagName)||el instanceof SVGElement)return;
+  if(el!==document.body&&inl(el)&&CYR.test(el.textContent)){const k=norm(el.innerHTML);if(EN_[k]!=null){el.innerHTML=EN_[k];return}}
+  for(const n of [...el.childNodes]){if(n.nodeType===3&&CYR.test(n.data)){const k=norm(n.data);if(EN_[k]!=null)n.data=n.data.replace(n.data.trim(),EN_[k])}else if(n.nodeType===1)visit(n)}})(document.body);
+})();
 /* ---------- Иллюстрации ---------- */
 const note=(x,y,c,o=1)=>`<g opacity="${o}"><ellipse cx="${x}" cy="${y}" rx="9" ry="6.5" transform="rotate(-22 ${x} ${y})" fill="${c}"/><rect x="${x+6.5}" y="${y-34}" width="3" height="34" fill="${c}"/><path d="M${x+9.5} ${y-34}q12 6 8 18" stroke="${c}" stroke-width="3" fill="none"/></g>`;
 const ground=`<path d="M0 278H400" stroke="var(--line)" stroke-width="2"/>`;
@@ -1264,7 +1297,9 @@ function resolvePhotos(){let man={};
   for(const id in man){if(man[id]&&man[id].credit&&!window.PHOTO_CREDITS[id])window.PHOTO_CREDITS[id]=man[id].credit}applyCredits()}).catch(()=>{}).finally(run)}
 
 /* ---------- Кнопки эпох ---------- */
-const CHIPNAMES={congo:"Готшалк · калинда",brass:"вторая линия",jazz:"Болден · ODJB",armstrong:"Оливер · Армстронг",rnb:"Домино · Лонгхэр",soul:"Туссен · Ирма Томас",funk:"Meters · Dr. John",newbrass:"Rebirth · Марсалисы",bounce:"Juvenile · Freedia",katrina:"Бланшар · Уэйн",today:"Шорти · Батист"};
+TX(window.TRACKS);TX(ERAS);TX(BANDS);TX(M);TX(EDGES);
+if(EN_)for(const id in M){const m=M[id];if(/[А-Яа-яЁё]/.test(m.ini)){const w=m.name.replace(/[“”"«»().]/g," ").split(/\s+/).filter(x=>/^[A-Za-z]/.test(x)&&!/^(Jr|Sr)$/.test(x));m.ini=((w[0]||"?")[0]+(w.length>1?w[w.length-1][0]:"")).toUpperCase()}}
+const CHIPNAMES=TX({congo:"Готшалк · калинда",brass:"вторая линия",jazz:"Болден · ODJB",armstrong:"Оливер · Армстронг",rnb:"Домино · Лонгхэр",soul:"Туссен · Ирма Томас",funk:"Meters · Dr. John",newbrass:"Rebirth · Марсалисы",bounce:"Juvenile · Freedia",katrina:"Бланшар · Уэйн",today:"Шорти · Батист"});
 
 /* ---------- Плеер ---------- */
 document.addEventListener("error",e=>{const t=e.target;if(t&&t.classList&&t.classList.contains("real"))t.remove()},true);
@@ -1274,8 +1309,8 @@ const LISTS={};
 function listId(keys){const id="l"+keys.join("|").split("").reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7).toString(36);LISTS[id]=keys.filter(k=>TR[k]);return id}
 const watchUrl=k=>TR[k]&&TR[k].id?"https://www.youtube.com/watch?v="+TR[k].id:"#";
 function trackRows(keys){const L=listId(keys);const ks=LISTS[L];
- return `<ul class="tracks">${ks.map((k,i)=>{const t=TR[k];return `<li><button class="trk" type="button" data-l="${L}" data-i="${i}" data-k="${k}"><span class="pl" aria-hidden="true"></span><span class="t"><b>${esc(t.t)}</b><br><small>${esc(t.a)}</small></span><span class="y">${esc(t.y||"")}</span></button><a class="ext" href="${watchUrl(k)}" target="_blank" rel="noopener" title="Открыть на YouTube" aria-label="Открыть «${esc(t.t)}» на YouTube">↗</a></li>`}).join("")}</ul>`}
-function playAllBtn(keys,label){const L=listId(keys);return `<button class="playall" type="button" data-l="${L}"><span class="ico"></span>${label||"Слушать всё"} · ${LISTS[L].length}</button>`}
+ return `<ul class="tracks">${ks.map((k,i)=>{const t=TR[k];return `<li><button class="trk" type="button" data-l="${L}" data-i="${i}" data-k="${k}"><span class="pl" aria-hidden="true"></span><span class="t"><b>${esc(t.t)}</b><br><small>${esc(t.a)}</small></span><span class="y">${esc(t.y||"")}</span></button><a class="ext" href="${watchUrl(k)}" target="_blank" rel="noopener" title="${tt("Открыть на YouTube")}" aria-label="${esc(tf("Открыть «{0}» на YouTube",t.t))}">↗</a></li>`}).join("")}</ul>`}
+function playAllBtn(keys,label){const L=listId(keys);return `<button class="playall" type="button" data-l="${L}"><span class="ico"></span>${tt(label||"Слушать всё")} · ${LISTS[L].length}</button>`}
 let ytReady=false,ytPlayer=null,Q=null,ytFallbackTimer=null;
 window.onYouTubeIframeAPIReady=function(){ytReady=true};
 (function(){try{const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";s.async=true;document.head.appendChild(s)}catch(e){}})();
@@ -1315,21 +1350,21 @@ ERAS.forEach((e,i)=>{
   const sl=document.createElement("section");
   sl.className="slide";sl.id="era-"+e.id;sl.style.setProperty("--c",e.c);
   sl.setAttribute("aria-label",e.range+": "+e.title);
-  sl.innerHTML=`<div class="art"><div class="big">${e.year}</div><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Иллюстрация: ${esc(e.title)}">${ART[e.id]()}</svg></div>
+  sl.innerHTML=`<div class="art"><div class="big">${e.year}</div><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(tf("Иллюстрация: {0}",e.title))}">${ART[e.id]()}</svg></div>
   <div class="copy">
-    <div class="range">${e.range} · глава ${i+1}</div>
+    <div class="range">${tf("{0} · глава {1}",e.range,i+1)}</div>
     <h2>${esc(e.title)}</h2>
     ${e.text.map(t=>`<p>${esc(t)}</p>`).join("")}
     <ul class="facts">${e.facts.map(f=>`<li><b>${f[0]}</b>${esc(f[1])}</li>`).join("")}</ul>
-    ${PEOPLE[e.id]?`<div class="who"><span>Ключевые люди</span>${PEOPLE[e.id].map(id=>`<button class="who-btn" type="button" data-m="${id}">${esc(M[id].name)}</button>`).join("")}</div>`:""}
+    ${PEOPLE[e.id]?`<div class="who"><span>${tt("Ключевые люди")}</span>${PEOPLE[e.id].map(id=>`<button class="who-btn" type="button" data-m="${id}">${esc(M[id].name)}</button>`).join("")}</div>`:""}
     <div class="listen">
-      <div class="listen-head"><h3>Послушать</h3>${playAllBtn(e.tracks,"Вся глава")}</div>
+      <div class="listen-head"><h3>${tt("Послушать")}</h3>${playAllBtn(e.tracks,"Вся глава")}</div>
       ${trackRows(e.tracks)}
     </div>
   </div>`;
   track.appendChild(sl);
   const ch=document.createElement("button");
-  ch.className="chip";ch.type="button";ch.style.setProperty("--i",i);ch.innerHTML=`<i class="cnt" aria-hidden="true">♫ ${e.tracks.length}</i><b>${e.year}</b><span>${e.label}</span><small>${CHIPNAMES[e.id]||""}</small>`;ch.setAttribute("aria-label",`${e.range}: ${e.title}. Треков: ${e.tracks.length}`);
+  ch.className="chip";ch.type="button";ch.style.setProperty("--i",i);ch.innerHTML=`<i class="cnt" aria-hidden="true">♫ ${e.tracks.length}</i><b>${e.year}</b><span>${e.label}</span><small>${CHIPNAMES[e.id]||""}</small>`;ch.setAttribute("aria-label",tf("{0}: {1}. Треков: {2}",e.range,e.title,e.tracks.length));
   ch.addEventListener("click",()=>{stopFilm();go(i);try{maybeEra(i)}catch(e){}});
   chips.appendChild(ch);
 });
@@ -1363,7 +1398,7 @@ function startFilm(){
   film={i:idx===ERAS.length-1?0:idx,t0:performance.now()};
   go(film.i);
   document.getElementById("stage").scrollIntoView({behavior:"smooth",block:"start"});
-  filmBtn.classList.add("on");filmBtn.querySelector(".lbl").textContent="Остановить фильм";
+  filmBtn.classList.add("on");filmBtn.querySelector(".lbl").textContent=tt("Остановить фильм");
   requestAnimationFrame(tick);
 }
 function tick(now){
@@ -1377,7 +1412,7 @@ function tick(now){
   }
   requestAnimationFrame(tick);
 }
-function stopFilm(){if(!film)return;film=null;filmBtn.classList.remove("on");filmBtn.querySelector(".lbl").textContent="Смотреть как слайд-шоу";chipEls.forEach(c=>c.style.setProperty("--p","0%"))}
+function stopFilm(){if(!film)return;film=null;filmBtn.classList.remove("on");filmBtn.querySelector(".lbl").textContent=tt("Смотреть как слайд-шоу");chipEls.forEach(c=>c.style.setProperty("--p","0%"))}
 filmBtn.addEventListener("click",()=>{if(film)stopFilm();else startFilm()});
 
 
@@ -1415,7 +1450,7 @@ const BC=b=>BANDS[b].c;
   ORDER.forEach((ids,c)=>ids.forEach((id,r)=>{if(M[id]){M[id].x=c*CW+32;M[id].y=TOP+r*RH+16}}));
   net.setAttribute("viewBox",`0 0 ${W} ${H}`);
   let s=`<defs><clipPath id="nc" clipPathUnits="objectBoundingBox"><circle cx=".5" cy=".5" r=".5"/></clipPath></defs>`;
-  s+=BANDS.map((b,c)=>{const [t,y]=b.t.split(" · ");return `<g class="band"><rect x="${c*CW+4}" y="4" width="${CW-8}" height="${H-8}" rx="14" fill="${b.c}" opacity=".06"/><rect x="${c*CW+18}" y="4" width="${CW-36}" height="3" rx="1.5" fill="${b.c}"/><text class="bt" x="${c*CW+18}" y="34" style="fill:${b.c}">${esc(t)}</text><text class="by" x="${c*CW+18}" y="54">${esc(y||(c===0?"1900–30-е":""))}</text></g>`}).join("");
+  s+=BANDS.map((b,c)=>{const [t,y]=b.t.split(" · ");return `<g class="band"><rect x="${c*CW+4}" y="4" width="${CW-8}" height="${H-8}" rx="14" fill="${b.c}" opacity=".06"/><rect x="${c*CW+18}" y="4" width="${CW-36}" height="3" rx="1.5" fill="${b.c}"/><text class="bt" x="${c*CW+18}" y="34" style="fill:${b.c}">${esc(t)}</text><text class="by" x="${c*CW+18}" y="54">${esc(y||(c===0?tt("1900–30-е"):""))}</text></g>`}).join("");
   EDGES.forEach(([a,b,l],k)=>{let A=M[a],B=M[b];if(!A||!B)return;if(A.x>B.x){const t=A;A=B;B=t}
     let d;
     if(Math.abs(A.x-B.x)<1){const bend=Math.min(26,8+Math.abs(B.y-A.y)*.05);d=`M${A.x} ${A.y}C${A.x-bend} ${A.y} ${B.x-bend} ${B.y} ${B.x} ${B.y}`}
@@ -1426,7 +1461,7 @@ const BC=b=>BANDS[b].c;
   net.innerHTML=s;
   net.querySelectorAll(".node").forEach(n=>{n.addEventListener("click",()=>{selectM(n.dataset.m);revealPanel()});n.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();selectM(n.dataset.m)}})});
   roster.innerHTML=BANDS.map((B,bi)=>{const ids=Object.keys(M).filter(id=>M[id].b===bi);const [t,yrs]=B.t.split(" · ");
-    return `<div class="rgroup" style="--c:${B.c}"><div class="rhead">${esc(t)}${(yrs||(bi===0?"1900–30-е":""))?`<small>${esc(yrs||"1900–30-е")}</small>`:""}</div><div class="rlist">${ids.map(id=>`<button class="ros" type="button" data-m="${id}" aria-pressed="false"><span class="rph">${photo(id)}</span><span class="rn">${esc(M[id].name)}</span></button>`).join("")}</div></div>`}).join("");
+    return `<div class="rgroup" style="--c:${B.c}"><div class="rhead">${esc(t)}${(yrs||(bi===0?tt("1900–30-е"):""))?`<small>${esc(yrs||tt("1900–30-е"))}</small>`:""}</div><div class="rlist">${ids.map(id=>`<button class="ros" type="button" data-m="${id}" aria-pressed="false"><span class="rph">${photo(id)}</span><span class="rn">${esc(M[id].name)}</span></button>`).join("")}</div></div>`}).join("");
   roster.querySelectorAll(".ros").forEach(b=>b.addEventListener("click",()=>{selectM(b.dataset.m);revealPanel()}));
 })();
 function selectM(id){
@@ -1440,8 +1475,8 @@ function selectM(id){
   const ci=ERAS.findIndex(e=>e.id===m.ch);
   panel.style.setProperty("--c",BC(m.b)==="var(--cream)"?"var(--brass)":BC(m.b));
   panel.innerHTML=`${bigPolaroid(id)}<div><div class="meta">${m.life} · ${esc(m.role)}</div><h3>${esc(m.name)}</h3><p>${esc(m.bio)}</p>
-   ${ci>=0?`<button class="chap" type="button" data-i="${ci}">Глава «${esc(ERAS[ci].title)}» ↑</button>`:""}</div><div><h4>С кем работал</h4><ul class="conn">${mine.map(([e])=>{const o=e[0]===id?e[1]:e[0];return `<li><button type="button" data-m="${o}"><b>${esc(M[o].name)}</b> · ${esc(e[2])}</button></li>`}).join("")}</ul>
-   <h4>Послушать</h4>${playAllBtn(AT[id]||[],"Слушать всё")}${trackRows(AT[id]||[])}</div>`;
+   ${ci>=0?`<button class="chap" type="button" data-i="${ci}">${esc(tf("Глава «{0}» ↑",ERAS[ci].title))}</button>`:""}</div><div><h4>${tt("С кем работал")}</h4><ul class="conn">${mine.map(([e])=>{const o=e[0]===id?e[1]:e[0];return `<li><button type="button" data-m="${o}"><b>${esc(M[o].name)}</b> · ${esc(e[2])}</button></li>`}).join("")}</ul>
+   <h4>${tt("Послушать")}</h4>${playAllBtn(AT[id]||[],"Слушать всё")}${trackRows(AT[id]||[])}</div>`;
   panel.querySelectorAll(".conn button").forEach(b=>b.addEventListener("click",()=>selectM(b.dataset.m)));
   const cb=panel.querySelector(".chap");if(cb)cb.addEventListener("click",()=>{stopFilm();go(+cb.dataset.i);document.getElementById("stage").scrollIntoView({behavior:"smooth"})});
 }
@@ -1459,13 +1494,13 @@ selectM("drjohn");
   ["Big Queen","Королева","Идёт рядом с вождём в собственном костюме."],
   ["Trail Chief","Замыкающий вождь","Прикрывает вождя сзади. Бывают ещё Second Chief и принцессы."]
  ];
- document.getElementById("mgiRoles").innerHTML=roles.map(r=>`<div class="role"><b>${r[0]}</b><span>${r[1]}</span><p>${r[2]}</p></div>`).join("");
+ TX(roles);document.getElementById("mgiRoles").innerHTML=roles.map(r=>`<div class="role"><b>${r[0]}</b><span>${r[1]}</span><p>${r[2]}</p></div>`).join("");
  const days=[
   ["Марди Гра","Жирный вторник","Главный день: племена выходят в новых костюмах, и вожди встречаются на улицах."],
   ["Ночь Святого Иосифа","19 марта","Выход после заката. Бисер и стразы горят под уличными фонарями."],
   ["Super Sunday","воскресенье около 19 марта","Дневное шествие племён. Традиция появилась в 1970-х."]
  ];
- document.getElementById("mgiDays").innerHTML=days.map(d=>`<div class="day"><span>${d[1]}</span><b>${d[0]}</b><p>${d[2]}</p></div>`).join("");
+ TX(days);document.getElementById("mgiDays").innerHTML=days.map(d=>`<div class="day"><span>${d[1]}</span><b>${d[0]}</b><p>${d[2]}</p></div>`).join("");
  const line=[
   ["1953","Дэнни Баркер выпускает четыре песни по мотивам песен индейцев, среди них «Chocko Mo Feendo Hey».","barker-chockomo"],
   ["1953","Sugar Boy Crawford соединяет два клича в песню «Jock-A-Mo».","sugarboy-jockamo"],
@@ -1477,15 +1512,15 @@ selectM("drjohn");
   ["1992","Биг Чиф Дональд Харрисон-младший и Dr. John: альбом «Indian Blues».","harrison-indianblues"],
   ["2018","Cha Wa — альбом «Spyboy», номинация на «Грэмми».","chawa-mypeople"]
  ];
- const L=listId(line.map(x=>x[2]));
- document.getElementById("mgiLine").innerHTML=line.map((x,i)=>`<li><span class="yr">${x[0]}</span><p>${esc(x[1])}</p><button class="trk mini-play" type="button" data-l="${L}" data-i="${LISTS[L].indexOf(x[2])}" data-k="${x[2]}" aria-label="Слушать"><span class="pl" aria-hidden="true"></span></button></li>`).join("");
+ TX(line);const L=listId(line.map(x=>x[2]));
+ document.getElementById("mgiLine").innerHTML=line.map((x,i)=>`<li><span class="yr">${x[0]}</span><p>${esc(x[1])}</p><button class="trk mini-play" type="button" data-l="${L}" data-i="${LISTS[L].indexOf(x[2])}" data-k="${x[2]}" aria-label="${tt("Слушать")}"><span class="pl" aria-hidden="true"></span></button></li>`).join("");
  const tribes=[["Creole Wild West","старейшее известное племя, 1880-е"],["Yellow Pocahontas","племя Тути Монтаны"],["Wild Magnolias","Биг Чиф Бо Доллис"],["Golden Eagles","Биг Чиф Монк Будро"],["Wild Tchoupitoulas","Биг Чиф Джолли"],["Guardians of the Flame","Биг Чиф Дональд Харрисон-старший"],["Congo Square Nation","Биг Чиф Дональд Харрисон-младший, с 1999 года"],["Golden Blades","одно из племён Аптауна"],["Comanche Hunters","племя Девятого округа"]];
- document.getElementById("mgiTribes").innerHTML=tribes.map(t=>`<li><b>${t[0]}</b><span>${t[1]}</span></li>`).join("");
+ TX(tribes);document.getElementById("mgiTribes").innerHTML=tribes.map(t=>`<li><b>${t[0]}</b><span>${t[1]}</span></li>`).join("");
  const ppl=["bodollis","monk","jolly","harrison","willietee","sugarboy","dixiecups","chawa","barker"];
  document.getElementById("mgiCards").innerHTML=ppl.map(id=>{const m=M[id];return `<article class="mcard" style="--c:${BC(m.b)==="var(--cream)"?"var(--brass)":BC(m.b)}">
    ${bigPolaroid(id).replace('class="pol drop"','class="pol"')}
    <div class="mbody"><div class="meta">${m.life} · ${esc(m.role)}</div><h3>${esc(m.name)}</h3><p>${esc(m.bio)}</p></div>
-   <div class="mtracks">${playAllBtn(AT[id]||[],"Слушать")}${trackRows(AT[id]||[])}<button class="tomap" type="button" data-m="${id}">Связи на карте ↓</button></div></article>`}).join("");
+   <div class="mtracks">${playAllBtn(AT[id]||[],"Слушать")}${trackRows(AT[id]||[])}<button class="tomap" type="button" data-m="${id}">${tt("Связи на карте ↓")}</button></div></article>`}).join("");
  document.getElementById("mgiPlay").outerHTML=playAllBtn(MGI_LIST,"Слушать подборку индейцев");
  document.querySelectorAll("#mgiCards .tomap").forEach(b=>b.addEventListener("click",()=>{hideSheet();selectM(b.dataset.m);setTimeout(()=>document.getElementById("panel").scrollIntoView({behavior:"smooth",block:"start"}),60)}));
 })();
@@ -1595,6 +1630,7 @@ const QUIZ=[
 ];
 
 /* ---------- окна ---------- */
+TX(GLOSS);TX(ROOTS);TX(QUIZ);
 const SHEETS={slovar:"sh-dict",rodoslovnye:"sh-roots",viktorina:"sh-quiz",wwoz:"sh-wwoz",radio:"sh-wwoz",indeitsy:"sh-mgi",mgi:"sh-mgi"};
 let openSheet=null;
 function showSheet(name){const id=SHEETS[name];if(!id)return;if(openSheet&&openSheet!==id)document.getElementById(openSheet).hidden=true;
@@ -1616,7 +1652,7 @@ window.addEventListener("hashchange",routeHash);
  const items=[...GLOSS].sort((a,b)=>a[0].localeCompare(b[0],"en"));
  function render(f){f=(f||"").trim().toLowerCase();
   const r=items.filter(g=>!f||g.join(" ").toLowerCase().includes(f));
-  list.innerHTML=r.length?r.map(g=>`<div class="term"><b>${esc(g[0])}</b><span>${esc(g[1])}</span><p>${esc(g[2])}</p></div>`).join(""):`<p class="empty">Ничего не нашлось. Попробуйте другое слово.</p>`}
+  list.innerHTML=r.length?r.map(g=>`<div class="term"><b>${esc(g[0])}</b><span>${esc(g[1])}</span><p>${esc(g[2])}</p></div>`).join(""):`<p class="empty">${tt("Ничего не нашлось. Попробуйте другое слово.")}</p>`}
  q.addEventListener("input",()=>render(q.value));render("");
  document.getElementById("dictCount").textContent=GLOSS.length;
 })();
@@ -1626,62 +1662,62 @@ window.addEventListener("hashchange",routeHash);
  document.getElementById("rootsList").innerHTML=ROOTS.map(r=>{const keys=r.items.map(x=>x[0]).filter(k=>TR[k]);const L=listId(keys);
   return `<article class="root"><div class="root-head"><h3>${esc(r.t)}</h3><p>${esc(r.d)}</p>${playAllBtn(keys,"Вся цепочка")}</div>
    <ol class="chain">${r.items.filter(x=>TR[x[0]]).map(([k,n])=>{const t=TR[k],i=LISTS[L].indexOf(k);return `<li><span class="cy">${esc(t.y||"·")}</span><div class="cbody">
-    <div class="crow"><button class="trk" type="button" data-l="${L}" data-i="${i}" data-k="${k}"><span class="pl" aria-hidden="true"></span><span class="t"><b>${esc(t.t)}</b><br><small>${esc(t.a)}</small></span><span class="y"></span></button><a class="ext" href="${watchUrl(k)}" target="_blank" rel="noopener" aria-label="Открыть на YouTube">↗</a></div>
+    <div class="crow"><button class="trk" type="button" data-l="${L}" data-i="${i}" data-k="${k}"><span class="pl" aria-hidden="true"></span><span class="t"><b>${esc(t.t)}</b><br><small>${esc(t.a)}</small></span><span class="y"></span></button><a class="ext" href="${watchUrl(k)}" target="_blank" rel="noopener" aria-label="${tt("Открыть на YouTube")}">↗</a></div>
     <p>${esc(n)}</p></div></li>`}).join("")}</ol></article>`}).join("");
 })();
 
 /* ---------- викторина ---------- */
 let quizState=null;
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function autoQs(n){const pool=Object.keys(TR).filter(k=>{const a=TR[k].a;return !/Традиц|\s(и|&)\s|feat|,|—/.test(a)});
+function autoQs(n){const pool=Object.keys(TR).filter(k=>{const a=TR[k].a;return !/Традиц|Tradition|\s(и|&|and)\s|feat|,|—/.test(a)});
  const artists=[...new Set(pool.map(k=>TR[k].a))];const out=[];
  for(const k of shuf(pool)){if(out.length>=n)break;const t=TR[k];if(out.some(o=>o.a[0]===t.a))continue;
-  const wrong=shuf(artists.filter(a=>a!==t.a)).slice(0,3);out.push({q:`Кто исполнил «${t.t}»${t.y?` (${t.y})`:""}?`,a:[t.a,...wrong],k})}
+  const wrong=shuf(artists.filter(a=>a!==t.a)).slice(0,3);out.push({q:t.y?tf("Кто исполнил «{0}» ({1})?",t.t,t.y):tf("Кто исполнил «{0}»?",t.t),a:[t.a,...wrong],k})}
  return out}
 function newQuiz(){const qs=shuf([...shuf(QUIZ).slice(0,6),...autoQs(4)]);quizState={qs,i:0,score:0,done:false};renderQuiz()}
 function renderQuiz(){const box=document.getElementById("quizBox"),s=quizState;
  if(s.i>=s.qs.length){const n=s.score,tot=s.qs.length;
-  const title=n===tot?"Биг Чиф!":n>=7?"Spy Boy — зоркий глаз":n>=4?"Вторая линия — танцуете с нами":"Новичок на Френчмен-стрит";
-  const sub=n===tot?"Все ответы верные. Племя гордится вами.":n>=7?"Почти всё знаете. Осталось пару глав перечитать.":n>=4?"Неплохо! Послушайте родословные песен — там много подсказок.":"Загляните в главы и словарь и попробуйте ещё раз.";
-  box.innerHTML=`<div class="qres"><div class="qscore">${n}<small> из ${tot}</small></div><h3>${title}</h3><p>${sub}</p><button class="btn primary" id="qAgain" type="button">Ещё раунд</button></div>`;
+  const title=tt(n===tot?"Биг Чиф!":n>=7?"Spy Boy — зоркий глаз":n>=4?"Вторая линия — танцуете с нами":"Новичок на Френчмен-стрит");
+  const sub=tt(n===tot?"Все ответы верные. Племя гордится вами.":n>=7?"Почти всё знаете. Осталось пару глав перечитать.":n>=4?"Неплохо! Послушайте родословные песен — там много подсказок.":"Загляните в главы и словарь и попробуйте ещё раз.");
+  box.innerHTML=`<div class="qres"><div class="qscore">${n}<small> ${tt("из")} ${tot}</small></div><h3>${title}</h3><p>${sub}</p><button class="btn primary" id="qAgain" type="button">${tt("Ещё раунд")}</button></div>`;
   document.getElementById("qAgain").onclick=newQuiz;return}
  const q=s.qs[s.i];if(!q.order)q.order=shuf(q.a.map((_,j)=>j));
- box.innerHTML=`<div class="qtop"><span>Вопрос ${s.i+1} из ${s.qs.length}</span><span class="qdots">${s.qs.map((_,j)=>`<i class="${j<s.i?"was":j===s.i?"now":""}"></i>`).join("")}</span><span>Счёт: <b>${s.score}</b></span></div>
-  <h3 class="qq">${esc(q.q)}</h3>${q.k&&TR[q.k]?`<button class="playall qlisten" type="button" data-l="${listId([q.k])}"><span class="ico"></span>Послушать подсказку</button>`:""}
+ box.innerHTML=`<div class="qtop"><span>${tf("Вопрос {0} из {1}",s.i+1,s.qs.length)}</span><span class="qdots">${s.qs.map((_,j)=>`<i class="${j<s.i?"was":j===s.i?"now":""}"></i>`).join("")}</span><span>${tt("Счёт:")} <b>${s.score}</b></span></div>
+  <h3 class="qq">${esc(q.q)}</h3>${q.k&&TR[q.k]?`<button class="playall qlisten" type="button" data-l="${listId([q.k])}"><span class="ico"></span>${tt("Послушать подсказку")}</button>`:""}
   <div class="qopts">${q.order.map(j=>`<button class="qopt" type="button" data-j="${j}">${esc(q.a[j])}</button>`).join("")}</div>
   <div class="qfeed" id="qFeed" hidden></div>`;
  box.querySelectorAll(".qopt").forEach(b=>b.addEventListener("click",()=>{if(q.answered)return;q.answered=true;const j=+b.dataset.j,ok=j===0;if(ok)s.score++;
   box.querySelectorAll(".qopt").forEach(o=>{const jj=+o.dataset.j;o.disabled=true;if(jj===0)o.classList.add("right");else if(jj===j)o.classList.add("wrong")});
   const f=document.getElementById("qFeed");f.hidden=false;
-  f.innerHTML=`<b class="${ok?"ok":"no"}">${ok?"Верно!":"Не совсем."}</b> ${esc(q.e||(ok?"":"Правильный ответ: "+q.a[0]+"."))} <button class="btn primary" id="qNext" type="button">${s.i+1<s.qs.length?"Дальше →":"Итог"}</button>`;
+  f.innerHTML=`<b class="${ok?"ok":"no"}">${tt(ok?"Верно!":"Не совсем.")}</b> ${esc(q.e||(ok?"":tf("Правильный ответ: {0}.",q.a[0])))} <button class="btn primary" id="qNext" type="button">${tt(s.i+1<s.qs.length?"Дальше →":"Итог")}</button>`;
   document.getElementById("qNext").onclick=()=>{s.i++;renderQuiz()}}));
 }
 
 /* ---------- WWOZ ---------- */
 const radio=new Audio();radio.preload="none";
-const STATIONS=[
+const STATIONS=TX([
  {name:"WWOZ 90.7 FM",freq:"90.7",tag:"джаз · блюз · брасс · фанк · индейцы",url:"https://wwoz-sc.streamguys1.com/wwoz-hi.mp3",site:"https://www.wwoz.org/",
   d:"Главная станция новоорлеанской музыки: некоммерческая, живёт на пожертвования слушателей. В эфире с 4 декабря 1980 года, первые студии были над клубом Tipitina's. Позывной расшифровывают как «Wonderful Wizard of OZ». Ведёт трансляции с Jazz Fest."},
  {name:"Jazz WWNO",freq:"89.9",tag:"джаз круглые сутки",url:"https://tektite.streamguys1.com:5145/wwnojazz",site:"https://www.wwno.org/listen",
   d:"Джазовый канал общественного радио Нового Орлеана WWNO, которое принадлежит Университету Нового Орлеана и вещает с 1972 года. На приёмнике с HD Radio — 89.9 HD3."},
  {name:"WTUL 91.5 FM",freq:"91.5",tag:"студенческое радио · от джаза до электроники",url:"https://stream.wtulneworleans.com",site:"https://wtulneworleans.com/",
   d:"Независимая станция Тулейнского университета, в эфире с 1959 года. Прогрессивная и альтернативная музыка самых разных жанров. Во время Катрины ушла из эфира 28 августа 2005 года."}
-];
+]);
 let stIdx=0;
 function radioUI(state){document.body.classList.toggle("oz-on",state==="play");const st=document.getElementById("ozState"),live=state==="play"||state==="load";
- document.querySelectorAll(".st").forEach((el,i)=>{const on=i===stIdx&&live;el.classList.toggle("on",on);el.querySelector(".st-play").setAttribute("aria-label",(on?"Остановить ":"Слушать ")+STATIONS[i].name)});
+ document.querySelectorAll(".st").forEach((el,i)=>{const on=i===stIdx&&live;el.classList.toggle("on",on);el.querySelector(".st-play").setAttribute("aria-label",tf(on?"Остановить {0}":"Слушать {0}",STATIONS[i].name))});
  document.getElementById("ozFreq").textContent=STATIONS[stIdx].freq;
- st.textContent={play:"В эфире: "+STATIONS[stIdx].name,load:"Подключаемся к "+STATIONS[stIdx].name+"…",stop:"Радио выключено",idle:"Выберите станцию",err:"Поток "+STATIONS[stIdx].name+" не отвечает. Попробуйте ещё раз или откройте сайт станции."}[state]||"";
+ st.textContent={play:tf("В эфире: {0}",STATIONS[stIdx].name),load:tf("Подключаемся к {0}…",STATIONS[stIdx].name),stop:tt("Радио выключено"),idle:tt("Выберите станцию"),err:tf("Поток {0} не отвечает. Попробуйте ещё раз или откройте сайт станции.",STATIONS[stIdx].name)}[state]||"";
  st.dataset.s=state;document.getElementById("moreLive").hidden=!live}
 function radioPlay(i){if(typeof i==="number")stIdx=i;pauseYT();radio.src=STATIONS[stIdx].url;radioUI("load");radio.play().catch(()=>radioUI("err"))}
 function radioStop(){radio.pause();radio.removeAttribute("src");radio.load();radioUI("stop")}
 radio.addEventListener("playing",()=>radioUI("play"));radio.addEventListener("error",()=>{if(radio.getAttribute("src"))radioUI("err")});
-document.getElementById("stations").innerHTML=STATIONS.map((x,i)=>`<div class="st" data-i="${i}"><button class="st-play" type="button" data-i="${i}" aria-label="Слушать ${esc(x.name)}"><span class="ico"></span></button><div class="st-body"><div class="st-top"><b>${esc(x.name)}</b><span class="st-tag">${esc(x.tag)}</span></div><p>${esc(x.d)}</p><a href="${x.site}" target="_blank" rel="noopener">Сайт станции ↗</a></div></div>`).join("");
+document.getElementById("stations").innerHTML=STATIONS.map((x,i)=>`<div class="st" data-i="${i}"><button class="st-play" type="button" data-i="${i}" aria-label="${esc(tf("Слушать {0}",x.name))}"><span class="ico"></span></button><div class="st-body"><div class="st-top"><b>${esc(x.name)}</b><span class="st-tag">${esc(x.tag)}</span></div><p>${esc(x.d)}</p><a href="${x.site}" target="_blank" rel="noopener">${tt("Сайт станции ↗")}</a></div></div>`).join("");
 document.querySelectorAll(".st-play").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.i,s=document.getElementById("ozState").dataset.s;if(i===stIdx&&(s==="play"||s==="load"))radioStop();else radioPlay(i)}));
 radioUI("idle");
 document.getElementById("ozVol").addEventListener("input",e=>{radio.volume=+e.target.value});
 document.getElementById("moreLive").addEventListener("click",e=>{e.stopPropagation();radioStop()});
-function tickClock(){try{document.getElementById("ozTime").textContent=new Intl.DateTimeFormat("ru-RU",{timeZone:"America/Chicago",hour:"2-digit",minute:"2-digit",weekday:"long"}).format(new Date())}catch(e){}}
+function tickClock(){try{document.getElementById("ozTime").textContent=new Intl.DateTimeFormat(LANG==="en"?"en-US":"ru-RU",{timeZone:"America/Chicago",hour:"2-digit",minute:"2-digit",weekday:"long"}).format(new Date())}catch(e){}}
 setInterval(tickClock,30000);tickClock();
 
 /* ---------- кнопка «Больше Джаза» и блёстки ---------- */
@@ -1705,7 +1741,7 @@ let eraMusic=true,userActed=false,ytState=-1;
 try{const v=localStorage.getItem("nola-era-music");if(v!==null)eraMusic=v==="1"}catch(e){}
 ["pointerdown","keydown"].forEach(ev=>document.addEventListener(ev,()=>{userActed=true},{once:true,capture:true}));
 function eraUI(){const b=document.getElementById("eraMusic");b.classList.toggle("on",eraMusic);b.setAttribute("aria-pressed",eraMusic);
- b.querySelector(".lbl").textContent=eraMusic?"Музыка эпох":"Музыка эпох выкл.";b.classList.toggle("playing",eraMusic&&ytState===1)}
+ b.querySelector(".lbl").textContent=tt(eraMusic?"Музыка эпох":"Музыка эпох выкл.");b.classList.toggle("playing",eraMusic&&ytState===1)}
 function playEra(i){const keys=(ERAS[i]&&ERAS[i].tracks)||[];if(!keys.length)return;const L=listId(keys);
  if(Q&&Q.L===L&&!document.getElementById("dock").hidden)return;playList(L,0)}
 function maybeEra(i){if(eraMusic&&userActed&&!openSheet)playEra(i)}
@@ -1715,7 +1751,7 @@ function pauseYT(){try{ytPlayer&&ytPlayer.pauseVideo&&ytPlayer.pauseVideo()}catc
 document.getElementById("dPlay").addEventListener("click",()=>{if(!ytPlayer||!ytPlayer.getPlayerState)return;
  if(ytPlayer.getPlayerState()===1)ytPlayer.pauseVideo();else{if(!radio.paused)radioStop();ytPlayer.playVideo()}});
 eraUI();
-function dockState(){const b=document.getElementById("dPlay");if(b){b.textContent=ytState===1?"⏸":"▶";b.setAttribute("aria-label",ytState===1?"Пауза":"Играть")}eraUI()}
+function dockState(){const b=document.getElementById("dPlay");if(b){b.textContent=ytState===1?"⏸":"▶";b.setAttribute("aria-label",tt(ytState===1?"Пауза":"Играть"))}eraUI()}
 routeHash();
 
 /* ---------- Подсказка у кнопок эпох ---------- */
@@ -1724,7 +1760,7 @@ routeHash();
  chipEls.forEach((c,i)=>{const e=ERAS[i];
   c.addEventListener("mouseenter",()=>{const first=((e.text[0]||"").match(/^.*?[.!?](\s|$)/)||[e.text[0]||""])[0];
    const ppl=(PEOPLE[e.id]||[]).slice(0,4).map(id=>M[id]?esc(M[id].name):"").filter(Boolean).join(" · ");
-   tip.innerHTML=`<div class="tr">${esc(e.range)} · ${e.tracks.length} треков</div><b>${esc(e.title)}</b><p>${esc(first)}</p><div class="tp">${ppl}</div><div class="th">${eraMusic?"Нажмите — откроется глава и заиграет её музыка":"Нажмите, чтобы открыть главу"}</div>`;
+   tip.innerHTML=`<div class="tr">${esc(e.range)} · ${e.tracks.length} ${plr(e.tracks.length,"трек|трека|треков","track|tracks")}</div><b>${esc(e.title)}</b><p>${esc(first)}</p><div class="tp">${ppl}</div><div class="th">${tt(eraMusic?"Нажмите — откроется глава и заиграет её музыка":"Нажмите, чтобы открыть главу")}</div>`;
    tip.hidden=false;const r=c.getBoundingClientRect(),w=tip.offsetWidth;tip.style.left=Math.min(Math.max(8,r.left+r.width/2-w/2),innerWidth-w-8)+"px";tip.style.top=(r.bottom+10)+"px";
    requestAnimationFrame(()=>tip.classList.add("show"))});
   c.addEventListener("mouseleave",()=>{tip.classList.remove("show");tip.hidden=true})});
@@ -1749,9 +1785,9 @@ resolvePhotos();
  function show(n){const id=n.dataset.m,m=M[id];if(!m)return;clearTimeout(hideT);
   if(cur!==id){cur=id;
    const links=EDGES.filter(e=>e[0]===id||e[1]===id).length,tr=(AT[id]||[]).length;
-   const first=((m.bio||"").match(/^.*?[.!?»](\s|$)/)||[m.bio||""])[0];
+   const first=((m.bio||"").match(/^.*?[.!?»”](\s|$)/)||[m.bio||""])[0];
    tip.style.setProperty("--c",BC(m.b)==="var(--cream)"?"var(--brass)":BC(m.b));
-   tip.innerHTML=`<figure class="pol" style="--r:${rot(id)}deg">${photo(id)}<figcaption>${esc(m.name)}<small>${m.life}</small></figcaption></figure><div class="mt-body"><div class="mt-role">${esc(m.role)}</div><h5>${esc(m.name)}</h5><p>${esc(first)}</p><div class="mt-meta">${links} ${ru(links,["связь","связи","связей"])}${tr?` · ${tr} ${ru(tr,["трек","трека","треков"])}`:""}</div><div class="mt-hint">Нажмите — откроется полная карточка</div></div>`;
+   tip.innerHTML=`<figure class="pol" style="--r:${rot(id)}deg">${photo(id)}<figcaption>${esc(m.name)}<small>${m.life}</small></figcaption></figure><div class="mt-body"><div class="mt-role">${esc(m.role)}</div><h5>${esc(m.name)}</h5><p>${esc(first)}</p><div class="mt-meta">${links} ${plr(links,"связь|связи|связей","connection|connections")}${tr?` · ${tr} ${plr(tr,"трек|трека|треков","track|tracks")}`:""}</div><div class="mt-hint">${tt("Нажмите — откроется полная карточка")}</div></div>`;
    tip.hidden=false;tip.classList.remove("in");void tip.offsetWidth;tip.classList.add("in");peek(id)}
   else tip.hidden=false;
   place(n)}
