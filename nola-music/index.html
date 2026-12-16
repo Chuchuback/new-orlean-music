@@ -548,6 +548,33 @@ body.oz-on .oz-disc{animation:spin 4s linear infinite}
  .hero-actions .mgi-btn,.hero-actions .eramusic{padding:0 12px}
  .hero-actions .eramusic .lbl{display:none}.hero-actions .eramusic .lbl-m{display:inline}
 }
+
+/* ===== v8: предпоказ музыканта при наведении на карте ===== */
+.mtip{position:fixed;z-index:85;display:flex;gap:16px;align-items:flex-start;width:350px;padding:16px 18px 16px 16px;border-radius:18px;background:#1b1736;border:1px solid var(--line);box-shadow:0 22px 50px rgba(0,0,0,.6);pointer-events:none}
+.mtip[hidden]{display:none}
+.mtip .pol{flex:0 0 128px;width:128px;max-width:none;padding:8px 8px 0;transform-origin:50% -8px;box-shadow:0 12px 22px rgba(0,0,0,.5)}
+.mtip .pol::before{width:58px;height:16px;margin-left:-29px;top:-8px}
+.mtip .pol figcaption{font-size:1.12rem;padding:6px 2px 9px}
+.mtip .pol figcaption small{font-size:.82rem}
+.mtip .ph .ini2{font-size:1.1em}
+.mtip .mt-body{display:grid;gap:6px;min-width:0;padding-top:2px}
+.mtip .mt-role{font-family:var(--display);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--c,var(--brass));line-height:1.35}
+.mtip h5{margin:0;font-family:var(--display);font-weight:600;font-size:1.02rem;line-height:1.15}
+.mtip p{margin:0;font-size:.84rem;line-height:1.4;color:var(--cream);opacity:.88}
+.mtip .mt-meta{font-size:.76rem;color:var(--jade)}
+.mtip .mt-hint{font-size:.72rem;color:var(--mute)}
+.mtip.in .pol{animation:mswing .75s cubic-bezier(.2,.9,.3,1.15) both}
+.mtip.in .mt-body{animation:mfade .35s .12s ease both}
+@keyframes mswing{0%{transform:translateY(-22px) rotate(-16deg);opacity:0}45%{transform:translateY(0) rotate(calc(var(--r) + 6deg));opacity:1}72%{transform:rotate(calc(var(--r) - 2.5deg))}100%{transform:rotate(var(--r))}}
+@keyframes mfade{from{opacity:0;transform:translateX(-6px)}}
+#net.peeking .edge{opacity:.06}
+#net.peeking .edge.pk{stroke:var(--rose);opacity:1;stroke-width:2.8}
+#net.peeking .node{opacity:.3}
+#net.peeking .node.pk{opacity:1}
+#net.peeking .node.pk .nm{fill:var(--cream)}
+#net.peeking .node.pkm .nm{fill:var(--rose);font-weight:700}
+#net.peeking .node.pkm circle{stroke:var(--rose);stroke-width:3}
+.node.pkm .hit{fill:rgba(255,255,255,.07)}
 </style>
 <script src="tracks.js"></script>
 <script src="photos.js"></script>
@@ -1704,6 +1731,35 @@ routeHash();
  chips.addEventListener("scroll",()=>{tip.classList.remove("show");tip.hidden=true},{passive:true});
 })();
 resolvePhotos();
+
+/* ---------- Предпоказ музыканта при наведении на карте ---------- */
+(function(){
+ if(!matchMedia("(hover: hover)").matches)return;
+ const tip=document.createElement("div");tip.className="mtip";tip.hidden=true;tip.setAttribute("aria-hidden","true");document.body.appendChild(tip);
+ const ru=(n,f)=>{const a=n%10,b=n%100;return f[a===1&&b!==11?0:a>=2&&a<=4&&(b<12||b>14)?1:2]};
+ let cur=null,hideT=null;
+ function clearPeek(){net.classList.remove("peeking");net.querySelectorAll(".pk,.pkm").forEach(e=>e.classList.remove("pk","pkm"))}
+ function peek(id){clearPeek();
+  EDGES.forEach(([a,b],k)=>{if(a===id||b===id){const e=net.querySelector(`.edge[data-k="${k}"]`);if(e)e.classList.add("pk");
+   const o=a===id?b:a,n=net.querySelector(`.node[data-m="${o}"]`);if(n)n.classList.add("pk")}});
+  const me=net.querySelector(`.node[data-m="${id}"]`);if(me)me.classList.add("pk","pkm");net.classList.add("peeking")}
+ function place(n){const c=n.querySelector("circle").getBoundingClientRect(),t=n.querySelector(".nm").getBoundingClientRect();
+  const w=tip.offsetWidth,h=tip.offsetHeight;let x=t.right+16;if(x+w>innerWidth-10)x=c.left-w-14;if(x<10)x=Math.max(10,Math.min(innerWidth-w-10,c.left));
+  let y=c.top+c.height/2-h/2;y=Math.max(10,Math.min(innerHeight-h-10,y));tip.style.left=x+"px";tip.style.top=y+"px"}
+ function show(n){const id=n.dataset.m,m=M[id];if(!m)return;clearTimeout(hideT);
+  if(cur!==id){cur=id;
+   const links=EDGES.filter(e=>e[0]===id||e[1]===id).length,tr=(AT[id]||[]).length;
+   const first=((m.bio||"").match(/^.*?[.!?»](\s|$)/)||[m.bio||""])[0];
+   tip.style.setProperty("--c",BC(m.b)==="var(--cream)"?"var(--brass)":BC(m.b));
+   tip.innerHTML=`<figure class="pol" style="--r:${rot(id)}deg">${photo(id)}<figcaption>${esc(m.name)}<small>${m.life}</small></figcaption></figure><div class="mt-body"><div class="mt-role">${esc(m.role)}</div><h5>${esc(m.name)}</h5><p>${esc(first)}</p><div class="mt-meta">${links} ${ru(links,["связь","связи","связей"])}${tr?` · ${tr} ${ru(tr,["трек","трека","треков"])}`:""}</div><div class="mt-hint">Нажмите — откроется полная карточка</div></div>`;
+   tip.hidden=false;tip.classList.remove("in");void tip.offsetWidth;tip.classList.add("in");peek(id)}
+  else tip.hidden=false;
+  place(n)}
+ function hide(){hideT=setTimeout(()=>{tip.hidden=true;tip.classList.remove("in");cur=null;clearPeek()},90)}
+ net.querySelectorAll(".node").forEach(n=>{n.addEventListener("mouseenter",()=>show(n));n.addEventListener("mouseleave",hide);
+  n.addEventListener("click",()=>{clearTimeout(hideT);tip.hidden=true;cur=null;clearPeek()})});
+ addEventListener("scroll",()=>{if(!tip.hidden){tip.hidden=true;cur=null;clearPeek()}},{passive:true});
+})();
 
 /* ---------- Перья у «Индейцев» и ноты у «Музыки эпох» ---------- */
 (function(){
