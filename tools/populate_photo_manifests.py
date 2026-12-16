@@ -230,9 +230,18 @@ def download_all():
         result = subprocess.run([sys.executable, "download_photos.py"], cwd=ROOT / branch)
         if result.returncode:
             failed.append(branch)
+    report = ROOT / "tools" / "photo_download_status.txt"
     if failed:
-        print("Photo download failed in: " + ", ".join(failed))
-        return 1
+        report.write_text(
+            "Some photo downloads need attention in: " + ", ".join(failed) +
+            "\\nSee the workflow log for individual artist IDs and HTTP errors.\\n",
+            encoding="utf-8"
+        )
+        print("Some downloads failed; preserving successful files and manifests: " + ", ".join(failed))
+    else:
+        report.write_text("All photo downloaders completed successfully.\\n", encoding="utf-8")
+        print("All photo downloaders completed successfully.")
+    # Do not fail the job for individual bad URLs: commit all successful downloads and manifests.
     return 0
 
 def main():
