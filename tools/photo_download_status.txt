@@ -1,0 +1,1 @@
+Some photo downloads need attention in: nola-music\nSee the workflow log for individual artist IDs and HTTP errors.\n
