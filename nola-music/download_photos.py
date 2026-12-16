@@ -12,6 +12,7 @@ Wikimedia Commons ограничивает частоту запросов, по
 from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
+from urllib.parse import urlsplit
 import json
 import sys
 import time
@@ -20,8 +21,9 @@ ROOT = Path(__file__).resolve().parent
 PHOTO_DIR = ROOT / "photos"
 MANIFEST = ROOT / "photo_manifest.json"
 
-USER_AGENT = ("NOLAMusicGuide/1.1 (https://chuchuback.github.io/new-orlean-music/; "
-              "personal educational project) python-urllib")
+USER_AGENT = ("NOLAMusicGuide/1.2 (https://chuchuback.github.io/new-orlean-music/; "
+              "personal educational project)")
+COMMONS_WIDTH = 900         # Commons охотнее отдаёт уменьшенные копии, чем оригиналы
 PAUSE_BETWEEN_FILES = 2.0   # секунд между файлами
 TRIES = 6                   # попыток на файл
 FIRST_WAIT = 10             # первая пауза после отказа, дальше удваивается
@@ -32,15 +34,26 @@ class Fatal(Exception):
     """Ошибка, которую повтор не исправит (например, файла нет)."""
 
 
+def commons_thumb(url):
+    """Ссылку Special:FilePath без размера превращаем в уменьшенную копию (?width=900)."""
+    parts = urlsplit(url)
+    if parts.netloc.endswith("wikimedia.org") and "Special:FilePath" in parts.path and "width=" not in parts.query:
+        return url + ("&" if parts.query else "?") + f"width={COMMONS_WIDTH}"
+    return url
+
+
 def fetch(url):
+    url = commons_thumb(url)
     wait = FIRST_WAIT
     for attempt in range(1, TRIES + 1):
         try:
             with urlopen(Request(url, headers={"User-Agent": USER_AGENT}), timeout=60) as response:
                 return response.read(), response.headers.get("Content-Type", "")
         except HTTPError as exc:
-            if exc.code in (400, 403, 404, 410):
-                raise Fatal(f"HTTP {exc.code} — проверьте filename/url этой записи в photo_manifest.json")
+            if exc.code == 403:
+                raise Fatal("HTTP 403 — сайт не разрешает скачивать этот файл скриптом")
+            if exc.code in (400, 404, 410):
+                raise Fatal(f"HTTP {exc.code} — файл не найден, проверьте filename/url этой записи в photo_manifest.json")
             if attempt == TRIES:
                 raise
             retry_after = exc.headers.get("Retry-After", "") if exc.headers else ""
