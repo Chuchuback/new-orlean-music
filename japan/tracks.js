@@ -32,5 +32,20 @@ window.TRACKS={
  "ozone-path":{"a": "Макото Одзонэ", "t": "The Path", "y": "", "id": "qHStZFWYHOg"},
  "hiromi-another":{"a": "Хироми", "t": "Another Mind", "y": "2003", "id": "ph6NvQL6LRw"},
  "hiromi-spiral":{"a": "Хироми", "t": "Spiral", "y": "", "id": "_x8dqsX0Ve0"},
- "sps-summer":{"a": "Soil & “Pimp” Sessions", "t": "Summer Goddess", "y": "", "id": "AQMgXPFzdg8"}
+ "sps-summer":{"a": "Soil & “Pimp” Sessions", "t": "Summer Goddess", "y": "", "id": "AQMgXPFzdg8"},
+ "hara-atrain":{"a": "Нобуо Хара и Sharps & Flats", "t": "Take the “A” Train", "y": "", "id": "nqW1aYXKCtE"},
+ "cubanboys-brass":{"a": "Тадааки Мисаго и Tokyo Cuban Boys", "t": "Latin Brass", "y": "", "id": "7eGvm1VKDH0"},
+ "eri-tennessee":{"a": "Тиэми Эри", "t": "Tennessee Waltz", "y": "1952", "id": "rCmPxHB3soE"},
+ "coltrane-japan":{"a": "Джон Колтрейн", "t": "My Favorite Things (Токио, 1966)", "y": "1966", "id": "mHgPZfNlI6I"},
+ "togashi-spiritual":{"a": "Масахико Тогаси", "t": "Spiritual Nature", "y": "1975", "id": "Faq6ZJBy4uc"},
+ "satoh-palladium":{"a": "Масахико Сато", "t": "Palladium", "y": "1969", "id": "sry-5PVyJko"},
+ "sakata-kaigara":{"a": "Акира Саката", "t": "Кайгара-буси", "y": "", "id": "wabPOBNqMeg"},
+ "moriyama-coltrane":{"a": "Квинтет Такэо Морияма", "t": "Impressions · Sunrise", "y": "", "id": "IlDhEQZKNIw"},
+ "honda-this":{"a": "Трио Такэхиро Хонды", "t": "This Is Honda", "y": "1972", "id": "nPhDj6CYqP8"},
+ "nativeson-safari":{"a": "Native Son", "t": "Super Safari", "y": "1979", "id": "RFnI_D3d1Dg"},
+ "nujabes-aruarian":{"a": "Nujabes", "t": "Aruarian Dance", "y": "2004", "id": "HkZ8BitJhvc"},
+ "nujabes-feather":{"a": "Nujabes", "t": "Feather", "y": "2005", "id": "hQ5x8pHoIPA"},
+ "ufo-loud":{"a": "United Future Organization", "t": "Loud Minority", "y": "1992", "id": "bsHK5G3bhHE"},
+ "kjm-eclipse":{"a": "Kyoto Jazz Massive", "t": "Eclipse", "y": "", "id": "HG8GnqutzcI"},
+ "kuwabara-betup":{"a": "Ай Кувабара", "t": "Bet Up", "y": "", "id": "tgyCpJ9FxCU"}
 };

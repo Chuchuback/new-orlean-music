@@ -304,3 +304,198 @@ ${[0,1,2,3].map(i=>`<rect x="${112+(i%2)*24}" y="${126+i*30}" width="14" height=
  {'q': ('Из какого города пианист Рё Фукуи?', 'Which city was pianist Ryo Fukui from?'), 'a': [('Саппоро', 'Sapporo'), ('Токио', 'Tokyo'), ('Осака', 'Osaka'), ('Кобе', 'Kobe')], 'k': 'fukui-scenery'},
 ],
 }
+
+# =====================================================================
+# Версия 2 (16.12.2026): 11 глав вместо 8 и новые музыканты.
+# Японские имена и слова в русском тексте — по Поливанову.
+# =====================================================================
+_OLD = {e['id']: e for e in SPEC['eras']}
+_ART = {e['id']: e['art'] for e in SPEC['eras']}
+_ART.update({
+ 'bigbands': '''${[0,1,2,3].map(i=>`<g><rect x="${36+i*92}" y="150" width="70" height="50" rx="4" fill="var(--ink2)" stroke="var(--line)" stroke-width="3"/><rect x="${68+i*92}" y="200" width="6" height="78" fill="var(--mute)"/><text x="${71+i*92}" y="182" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="20" fill="var(--brass)">${"S&F"[i%3]}</text></g>`).join("")}
+${[0,1,2].map(i=>`<path d="M${80+i*120} 120L${130+i*120} 70L${150+i*120} 96Z" fill="var(--brass)" class="float" style="animation-delay:${i*.4}s"/>`).join("")}${ground}''',
+ 'kissa': '''<rect x="36" y="64" width="96" height="198" rx="8" fill="#0d0b1c" stroke="var(--line)" stroke-width="3"/><circle cx="84" cy="114" r="26" fill="none" stroke="var(--brass)" stroke-width="6"/><circle cx="84" cy="206" r="38" fill="none" stroke="var(--brass)" stroke-width="7" class="pulse"/>
+<path d="M232 70V196Q232 252 278 252Q320 252 320 210V186" fill="none" stroke="var(--brass)" stroke-width="18" stroke-linecap="round"/><path d="M302 172H344L336 196H310Z" fill="var(--brass)"/>
+${[0,1,2,3,4].map(i=>`<circle cx="232" cy="${96+i*24}" r="6" fill="var(--cream)"/>`).join("")}
+<g class="float">${note(170,90,"var(--rose)")}${note(356,110,"var(--jade)",.8)}</g>${ground}''',
+ 'clubjazz': '''<rect x="20" y="150" width="360" height="110" rx="12" fill="var(--ink2)" stroke="var(--line)" stroke-width="3"/>
+<g class="spin" style="animation-duration:2.4s"><circle cx="110" cy="205" r="44" fill="#0d0b1c"/>${grooves(110,205,14,40,5)}<circle cx="110" cy="205" r="12" fill="var(--rose)"/></g>
+<g class="spin" style="animation-duration:2.4s"><circle cx="290" cy="205" r="44" fill="#0d0b1c"/>${grooves(290,205,14,40,5)}<circle cx="290" cy="205" r="12" fill="var(--jade)"/></g>
+<rect x="184" y="196" width="32" height="10" rx="4" fill="var(--brass)"/>
+<path d="M150 110Q200 40 250 110" fill="none" stroke="var(--cream)" stroke-width="8"/><rect x="136" y="104" width="26" height="40" rx="10" fill="var(--cream)"/><rect x="238" y="104" width="26" height="40" rx="10" fill="var(--cream)"/>${ground}''',
+})
+_C = {'dance': 'var(--jade)', 'songs': 'var(--rose)', 'war': 'var(--mute)', 'boogie': 'var(--brass)', 'bigbands': 'var(--rose)', 'modern': 'var(--jade)',
+      'kissa': 'var(--brass)', 'free': 'var(--violet)', 'fusion': 'var(--rose)', 'clubjazz': 'var(--jade)', 'today': 'var(--brass)'}
+def _era(id, year, rng, label, title, chip, text, facts, people, tracks):
+    return {'id': id, 'year': year, 'range': rng, 'label': label, 'c': _C[id], 'title': title, 'chip': chip,
+            'text': text, 'facts': facts, 'people': people, 'tracks': tracks, 'art': _ART[id]}
+
+SPEC['lede'] = ('Сто лет японского джаза в одиннадцати главах: от филиппинских оркестров на лайнерах и танцзалов Осаки до Nujabes и Хироми. По некоторым оценкам, в Японии самая большая доля поклонников джаза в мире. Музыка играет прямо на странице, а под главами — карта музыкантов: кто с кем играл и кто для кого писал.',
+                'A hundred years of Japanese jazz in eleven chapters: from Filipino bands on ocean liners and the dance halls of Osaka to Nujabes and Hiromi. By some estimates Japan has the largest share of jazz fans in the world. The music plays right on the page, and below the chapters is a map of musicians: who played with whom and who wrote for whom.')
+
+SPEC['eras'] = [
+ _OLD['dance'], _OLD['songs'], _OLD['war'],
+ dict(_OLD['boogie'], range='1945 – 1952', title=('Буги-вуги и клубы оккупации', 'Boogie-Woogie and the Occupation Clubs'), chip=('Касаги · Эри', 'Kasagi · Eri'),
+      text=[_OLD['boogie']['text'][0],
+            ('Джаз звучит по радио американских баз, и на нём вырастает новое поколение. В 1952 году совсем юная Тиэми Эри дебютирует с японской «Tennessee Waltz» и становится звездой. Музыканты, игравшие для солдат, скоро станут лидерами джазового бума.',
+             'Jazz plays on the radio of the American bases, and a new generation grows up on it. In 1952 a very young Chiemi Eri debuts with a Japanese “Tennessee Waltz” and becomes a star. The musicians who played for the soldiers will soon lead the jazz boom.')],
+      facts=[('1945', ('начало оккупации', 'the occupation begins')), ('1947', ('«Tokyo Boogie-Woogie»', '“Tokyo Boogie-Woogie”')), ('1952', ('«Tennessee Waltz» Тиэми Эри', 'Chiemi Eri’s “Tennessee Waltz”'))],
+      people=['kasagi', 'hattori', 'eri'], tracks=['kasagi-boogie', 'eri-tennessee']),
+ _era('bigbands', '1953', '1952 – 1960', ('Джазовый бум', 'Jazz boom'), ('Джазовый бум: Big Four и биг-бэнды', 'The Jazz Boom: the Big Four and the Big Bands'), ('Big Four · Акиёси', 'Big Four · Akiyoshi'),
+  [('После оккупации джаз становится главной молодёжной музыкой. Барабанщик Джордж Кавагути собирает Big Four с саксофонистом Хидэхико «Слипи» Мацумото, пианистом Хатидаем Накамурой и басистом Мицуру Оно, и их концерты собирают толпы. Биг-бэнды Sharps & Flats Нобуо Хары и Tokyo Cuban Boys Тадааки Мисаго играют свинг и латину на радио и телевидении.',
+    'After the occupation, jazz becomes the main music of the young. Drummer George Kawaguchi forms the Big Four with saxophonist Hidehiko “Sleepy” Matsumoto, pianist Hachidai Nakamura and bassist Mitsuru Ono, and their concerts draw crowds. Nobuo Hara’s Sharps & Flats and Tadaaki Misago’s Tokyo Cuban Boys play swing and Latin music on radio and television.'),
+   ('В 1953 году в Японию приезжает Jazz at the Philharmonic Нормана Гранца. Оскар Питерсон слышит в Токио молодую пианистку Тосико Акиёси, и Гранц записывает её. В 1956 году Акиёси уезжает учиться в Беркли, а её квартет возглавляет саксофонист Садао Ватанабэ.',
+    'In 1953 Norman Granz’s Jazz at the Philharmonic comes to Japan. Oscar Peterson hears the young pianist Toshiko Akiyoshi in Tokyo, and Granz records her. In 1956 Akiyoshi leaves to study at Berklee, and saxophonist Sadao Watanabe takes over her quartet.')],
+  [('1952', ('конец оккупации', 'end of the occupation')), ('1953', ('Jazz at the Philharmonic в Японии', 'Jazz at the Philharmonic in Japan')), ('1956', ('Акиёси уезжает в Беркли', 'Akiyoshi leaves for Berklee'))],
+  ['kawaguchi', 'matsumoto', 'nakamura', 'hara', 'cubanboys', 'akiyoshi', 'watanabe'],
+  ['bigfour-drum', 'bigfour-live', 'matsumoto-danny', 'hara-atrain', 'cubanboys-brass', 'akiyoshi-1956']),
+ _era('modern', '1961', '1961 – 1965', ('Модерн', 'Modern jazz'), ('Блейки в Токио и «Sukiyaki»', 'Blakey in Tokyo and “Sukiyaki”'), ('Блейки · Сакамото', 'Blakey · Sakamoto'),
+  [('В 1961 году в Японию впервые приезжают Art Blakey & The Jazz Messengers, и молодёжь влюбляется в модерн-джаз: начинается «фанки-бум». Хатидай Накамура пишет «Уэ о муйтэ аруко» (1961) для Кю Сакамото, и в 1963 году под названием «Sukiyaki» песня возглавляет американский чарт.',
+    'In 1961 Art Blakey & The Jazz Messengers come to Japan for the first time, and young people fall in love with modern jazz: the “funky boom” begins. Hachidai Nakamura writes “Ue o Muite Arukō” (1961) for Kyu Sakamoto, and in 1963, as “Sukiyaki”, the song tops the American chart.'),
+   ('Садао Ватанабэ уезжает учиться в Беркли и в середине 1960-х привозит домой босса-нову. Джордж Кавагути собирает New Big Four, где играет молодой трубач Тэрумаса Хино.',
+    'Sadao Watanabe leaves to study at Berklee and in the mid-1960s brings bossa nova home. George Kawaguchi forms the New Big Four, featuring the young trumpeter Terumasa Hino.')],
+  [('1961', ('Jazz Messengers в Японии', 'the Jazz Messengers in Japan')), ('1963', ('«Sukiyaki» — № 1 в США', '“Sukiyaki” — No. 1 in the US'))],
+  ['nakamura', 'sakamoto', 'watanabe', 'hino', 'kawaguchi'],
+  ['blakey-tokyo', 'sakamoto-ue', 'nakamura-birdland', 'watanabe-bossa', 'kawaguchi-hino']),
+ _era('kissa', '1966', '1966 – 1969', ('Джаз-кисса', 'Jazz kissa'), ('Колтрейн, джаз-кисса и японский авангард', 'Coltrane, Jazz Kissa and the Japanese Avant-Garde'), ('Колтрейн · Тогаси', 'Coltrane · Togashi'),
+  [('В июле 1966 года по Японии гастролирует Джон Колтрейн, и для многих это главный концерт десятилетия. В джаз-кисса студенты часами слушают пластинки в полной тишине — Колтрейна, Майлза, фри-джаз. Это время студенческих протестов, и авангард звучит как голос свободы.',
+    'In July 1966 John Coltrane tours Japan, and for many it is the concert of the decade. In the jazz kissa students listen to records for hours in complete silence — Coltrane, Miles, free jazz. It is the time of student protests, and the avant-garde sounds like the voice of freedom.'),
+   ('Японский авангард ищет собственный голос. Барабанщик Масахико Тогаси и пианист Масахико Сато пробуют играть по-своему, не копируя Америку, а в 1969 году выходят «Palladium» Сато, «Hi-Nology» Хино и альбом квинтета Хино — Кикути.',
+    'The Japanese avant-garde looks for a voice of its own. Drummer Masahiko Togashi and pianist Masahiko Satoh try to play their own way instead of copying America, and in 1969 come Satoh’s “Palladium”, Hino’s “Hi-Nology” and the Hino–Kikuchi Quintet album.')],
+  [('1966', ('Колтрейн в Японии', 'Coltrane in Japan')), ('1969', ('«Palladium» и «Hi-Nology»', '“Palladium” and “Hi-Nology”'))],
+  ['togashi', 'satoh', 'hino', 'kikuchi', 'watanabe'],
+  ['coltrane-japan', 'hino-hinology', 'hino-kikuchi', 'satoh-palladium']),
+ dict(_OLD['free'], range='1969 – 1979',
+      text=[('Трио пианиста Ёсукэ Ямаситы с саксофонистом Акирой Сакатой и барабанщиком Такэо Мориямой играет яростный фри-джаз и в 1970-е гастролирует по Европе: в 1974 году на фестивале в Мёрсе записан их альбом «Clay». Масахико Тогаси после травмы 1970 года играет на перкуссии и записывает «Spiritual Nature» (1975).',
+             'Pianist Yosuke Yamashita’s trio with saxophonist Akira Sakata and drummer Takeo Moriyama plays ferocious free jazz and tours Europe in the 1970s: their album “Clay” is recorded at the Moers festival in 1974. After an injury in 1970, Masahiko Togashi plays percussion and records “Spiritual Nature” (1975).'),
+            _OLD['free']['text'][1]],
+      people=['yamashita', 'sakata', 'moriyama', 'togashi', 'suzuki', 'akiyoshi', 'tabackin', 'fukui'],
+      tracks=['yamashita-clay', 'sakata-kaigara', 'togashi-spiritual', 'suzuki-blowup', 'akiyoshi-kogun', 'akiyoshi-strive', 'fukui-scenery', 'fukui-mellow']),
+ dict(_OLD['fusion'],
+      text=[('Конец 1970-х — время фьюжна. Садао Ватанабэ выпускает «California Shower» (1978) и становится поп-звездой, гитарист Кадзуми Ватанабэ записывает «Mermaid Boulevard» (1978) и «To Chi Ka» (1980), а пианист Такэхиро Хонда и саксофонист Косукэ Минэ собирают фьюжн-группу Native Son.',
+             'The late 1970s are the age of fusion. Sadao Watanabe releases “California Shower” (1978) and becomes a pop star, guitarist Kazumi Watanabe records “Mermaid Boulevard” (1978) and “To Chi Ka” (1980), and pianist Takehiro Honda and saxophonist Kosuke Mine form the fusion band Native Son.'),
+            _OLD['fusion']['text'][1]],
+      people=['watanabe', 'kazumi', 'honda', 'casiopea', 'tsquare', 'kikuchi'],
+      tracks=['watanabe-cal', 'kazumi-mermaid', 'kazumi-tochika', 'nativeson-safari', 'casiopea-asayake', 'tsquare-truth', 'kikuchi-susto']),
+ _era('clubjazz', '1992', '1988 – 2005', ('Клубный джаз', 'Club jazz'), ('Blue Note Tokyo, клубный джаз и Nujabes', 'Blue Note Tokyo, Club Jazz and Nujabes'), ('UFO · Nujabes', 'UFO · Nujabes'),
+  [('В 1988 году в Токио открывается клуб Blue Note Tokyo, и звёзды мирового джаза выступают в Японии постоянно. Одновременно ди-джеи находят джаз заново: United Future Organization в Токио и Kyoto Jazz Massive братьев Окино смешивают его с хаусом и брейкбитом. Так появляется «клубный джаз».',
+    'In 1988 the Blue Note Tokyo club opens, and the stars of world jazz play in Japan all the time. At the same time DJs rediscover jazz: United Future Organization in Tokyo and the Okino brothers’ Kyoto Jazz Massive mix it with house and breakbeat. That is how “club jazz” appears.'),
+   ('Продюсер Nujabes (Дзюн Сэба) соединяет джаз с хип-хопом: его музыка к аниме «Самурай Тямпуру» (2004) и альбом «Modal Soul» (2005) сделали его культовым во всём мире. А в 2001 году в Токио появляются Soil & “Pimp” Sessions со своим «death jazz».',
+    'Producer Nujabes (Jun Seba) fuses jazz with hip-hop: his music for the anime “Samurai Champloo” (2004) and the album “Modal Soul” (2005) made him a cult figure worldwide. And in 2001 Soil & “Pimp” Sessions appear in Tokyo with their “death jazz”.')],
+  [('1988', ('Blue Note Tokyo', 'Blue Note Tokyo')), ('2001', ('Soil & “Pimp” Sessions', 'Soil & “Pimp” Sessions')), ('2004', ('«Самурай Тямпуру»', '“Samurai Champloo”'))],
+  ['ufo', 'kjm', 'nujabes', 'sps'], ['ufo-loud', 'kjm-eclipse', 'nujabes-aruarian', 'nujabes-feather', 'sps-summer']),
+ dict(_OLD['today'], range=('2003 – сегодня', '2003 – today'),
+      text=[_OLD['today']['text'][0],
+            ('Новое поколение — пианистка Ай Кувабара и её трио — играет джаз с энергией рока. А старые японские пластинки переживают второе рождение: переиздания и интернет открывают миру Рё Фукуи, Three Blind Mice и японский джаз 1970-х, и джаз-кисса снова в моде.',
+             'A new generation — pianist Ai Kuwabara and her trio — plays jazz with the energy of rock. And old Japanese records enjoy a second life: reissues and the internet introduce the world to Ryo Fukui, Three Blind Mice and the Japanese jazz of the 1970s, and jazz kissa are back in fashion.')],
+      facts=[('2003', ('«Another Mind»', '“Another Mind”')), (('2010-е', '2010s'), ('мир открывает японский джаз 1970-х', 'the world discovers 1970s Japanese jazz'))],
+      people=['hiromi', 'ozone', 'kuwabara', 'fukui'], tracks=['hiromi-another', 'hiromi-spiral', 'ozone-path', 'kuwabara-betup', 'fukui-scenery']),
+]
+SPEC['musicians']['watanabe']['ch'] = 'bigbands'
+SPEC['musicians']['kawaguchi']['ch'] = 'bigbands'
+SPEC['musicians']['matsumoto']['ch'] = 'bigbands'
+SPEC['musicians']['akiyoshi']['ch'] = 'bigbands'
+SPEC['musicians']['hino']['ch'] = 'kissa'
+SPEC['musicians']['kikuchi']['ch'] = 'kissa'
+SPEC['musicians']['sps']['ch'] = 'clubjazz'
+SPEC['musicians'].update({
+ 'eri': {'name': ('Тиэми Эри', 'Chiemi Eri'), 'b': 1, 'ch': 'boogie', 'ins': 'mic', 'life': '1937–1982',
+   'role': ('вокал', 'vocals'),
+   'bio': ('Певица, совсем юной дебютировавшая в 1952 году с японской «Tennessee Waltz». Вместе с Хибари Мисорой и Идзуми Юкимурой входила в знаменитое трио «Саннин мусумэ» («Три девушки»).',
+           'A singer who debuted very young in 1952 with a Japanese “Tennessee Waltz”. With Hibari Misora and Izumi Yukimura she formed the famous trio “Sannin Musume” (“Three Girls”).'),
+   'tracks': ['eri-tennessee']},
+ 'hara': {'name': ('Нобуо Хара', 'Nobuo Hara'), 'b': 1, 'ch': 'bigbands', 'ins': 'sax', 'life': '1926–2021',
+   'role': ('саксофон, руководитель биг-бэнда', 'saxophone, big band leader'),
+   'bio': ('Саксофонист, с начала 1950-х руководивший биг-бэндом Sharps & Flats — одним из главных оркестров японского свинга, десятилетиями игравшим на радио и телевидении.',
+           'A saxophonist who from the early 1950s led the Sharps & Flats big band — one of the leading Japanese swing orchestras, heard on radio and television for decades.'),
+   'tracks': ['hara-atrain']},
+ 'cubanboys': {'name': ('Tokyo Cuban Boys', 'Tokyo Cuban Boys'), 'b': 1, 'ch': 'bigbands', 'ins': 'drums', 'life': ('с 1949', 'since 1949'),
+   'role': ('латинский биг-бэнд', 'Latin big band'),
+   'bio': ('Биг-бэнд Тадааки Мисаго, игравший мамбо, румбу и ча-ча-ча. В 1950–60-е латинская музыка в Японии была почти так же популярна, как свинг.',
+           'Tadaaki Misago’s big band, playing mambo, rumba and cha-cha-cha. In the 1950s–60s Latin music in Japan was almost as popular as swing.'),
+   'tracks': ['cubanboys-brass']},
+ 'sakamoto': {'name': ('Кю Сакамото', 'Kyu Sakamoto'), 'b': 1, 'ch': 'modern', 'ins': 'mic', 'life': '1941–1985',
+   'role': ('вокал', 'vocals'),
+   'bio': ('Певец, для которого Хатидай Накамура написал «Уэ о муйтэ аруко» (1961). В 1963 году песня под названием «Sukiyaki» стала первой японской песней на вершине американского чарта. Погиб в авиакатастрофе 1985 года.',
+           'The singer for whom Hachidai Nakamura wrote “Ue o Muite Arukō” (1961). In 1963, as “Sukiyaki”, it became the first Japanese song to top the American chart. He died in a plane crash in 1985.'),
+   'tracks': ['sakamoto-ue']},
+ 'togashi': {'name': ('Масахико Тогаси', 'Masahiko Togashi'), 'b': 2, 'ch': 'kissa', 'ins': 'drums', 'life': '1940–2007',
+   'role': ('ударные, перкуссия', 'drums, percussion'),
+   'bio': ('Барабанщик японского авангарда. После травмы 1970 года не мог ходить, но вернулся к музыке как перкуссионист; альбом «Spiritual Nature» (1975) стал классикой японского джаза.',
+           'A drummer of the Japanese avant-garde. After an injury in 1970 he could no longer walk, but returned to music as a percussionist; the album “Spiritual Nature” (1975) became a classic of Japanese jazz.'),
+   'tracks': ['togashi-spiritual']},
+ 'satoh': {'name': ('Масахико Сато', 'Masahiko Satoh'), 'b': 2, 'ch': 'kissa', 'ins': 'piano', 'life': ('р. 1941', 'b. 1941'),
+   'role': ('фортепиано, композитор', 'piano, composer'),
+   'bio': ('Пианист и композитор, учившийся в Беркли. Его дебют «Palladium» (1969) открыл новую волну японского фортепианного джаза; позже он соединял джаз с японской народной музыкой.',
+           'A pianist and composer who studied at Berklee. His debut “Palladium” (1969) opened a new wave of Japanese piano jazz; later he fused jazz with Japanese folk music.'),
+   'tracks': ['satoh-palladium']},
+ 'sakata': {'name': ('Акира Саката', 'Akira Sakata'), 'b': 2, 'ch': 'free', 'ins': 'sax', 'life': ('р. 1945', 'b. 1945'),
+   'role': ('альт-саксофон, кларнет', 'alto saxophone, clarinet'),
+   'bio': ('Саксофонист трио Ёсукэ Ямаситы, один из самых яростных голосов японского фри-джаза. Играет и японские народные песни, а в свободное время изучает дафний.',
+           'The saxophonist of Yosuke Yamashita’s trio and one of the fiercest voices of Japanese free jazz. He also plays Japanese folk songs and studies water fleas in his spare time.'),
+   'tracks': ['sakata-kaigara', 'yamashita-clay']},
+ 'moriyama': {'name': ('Такэо Морияма', 'Takeo Moriyama'), 'b': 2, 'ch': 'free', 'ins': 'drums', 'life': ('р. 1945', 'b. 1945'),
+   'role': ('ударные', 'drums'),
+   'bio': ('Барабанщик трио Ёсукэ Ямаситы в 1970-е, известный невероятной энергией. Позже руководил своими составами и много играл музыку Колтрейна.',
+           'The drummer of Yosuke Yamashita’s trio in the 1970s, famous for his tremendous energy. Later he led his own groups and played a great deal of Coltrane’s music.'),
+   'tracks': ['moriyama-coltrane', 'yamashita-clay']},
+ 'honda': {'name': ('Такэхиро Хонда', 'Takehiro Honda'), 'b': 3, 'ch': 'fusion', 'ins': 'piano', 'life': '1945–2006',
+   'role': ('фортепиано', 'piano'),
+   'bio': ('Пианист, записавший в 1972 году трио-альбом «This Is Honda». В конце 1970-х вместе с саксофонистом Косукэ Минэ собрал фьюжн-группу Native Son.',
+           'A pianist who recorded the trio album “This Is Honda” in 1972. In the late 1970s, with saxophonist Kosuke Mine, he formed the fusion band Native Son.'),
+   'tracks': ['honda-this', 'nativeson-safari']},
+ 'ufo': {'name': ('United Future Organization', 'United Future Organization'), 'b': 4, 'ch': 'clubjazz', 'ins': 'turntable', 'life': ('с 1990', 'since 1990'),
+   'role': ('клубный джаз', 'club jazz'),
+   'bio': ('Токийский состав ди-джеев и продюсеров, превративший джаз в танцевальную клубную музыку; «Loud Minority» (1992) стала гимном клубного джаза.',
+           'A Tokyo group of DJs and producers who turned jazz into dance-club music; “Loud Minority” (1992) became an anthem of club jazz.'),
+   'tracks': ['ufo-loud']},
+ 'kjm': {'name': ('Kyoto Jazz Massive', 'Kyoto Jazz Massive'), 'b': 4, 'ch': 'clubjazz', 'ins': 'turntable', 'life': ('с 1990-х', 'since the 1990s'),
+   'role': ('клубный джаз', 'club jazz'),
+   'bio': ('Проект братьев Окино из Киото (Сюя и Ёсихиро): джаз, соул, хаус и брейкбит. Записывается на европейских лейблах.',
+           'The project of the Okino brothers, Shuya and Yoshihiro, from Kyoto: jazz, soul, house and breakbeat. They record for European labels.'),
+   'tracks': ['kjm-eclipse']},
+ 'nujabes': {'name': ('Nujabes', 'Nujabes'), 'b': 4, 'ch': 'clubjazz', 'ins': 'turntable', 'life': '1974–2010',
+   'role': ('продюсер', 'producer'),
+   'bio': ('Токийский продюсер Дзюн Сэба, соединивший джаз с хип-хопом. Его музыка к аниме «Самурай Тямпуру» (2004) и альбом «Modal Soul» (2005) сделали его культовым во всём мире. Погиб в автокатастрофе в 2010 году.',
+           'Tokyo producer Jun Seba, who fused jazz with hip-hop. His music for the anime “Samurai Champloo” (2004) and the album “Modal Soul” (2005) made him a cult figure worldwide. He died in a car accident in 2010.'),
+   'tracks': ['nujabes-aruarian', 'nujabes-feather']},
+ 'kuwabara': {'name': ('Ай Кувабара', 'Ai Kuwabara'), 'b': 4, 'ch': 'today', 'ins': 'piano', 'life': ('р. 1991', 'b. 1991'),
+   'role': ('фортепиано', 'piano'),
+   'bio': ('Пианистка нового поколения, лидер ai kuwabara trio project; играет энергичный джаз с элементами рока и классики.',
+           'A pianist of the new generation and leader of the ai kuwabara trio project; she plays energetic jazz with elements of rock and classical music.'),
+   'tracks': ['kuwabara-betup']},
+})
+SPEC['bands'] = [
+ (('До войны · 1920–1945', 'Before the war · 1920–1945'), 'var(--brass)'),
+ (('Оккупация и бум · 1945–1965', 'Occupation and boom · 1945–1965'), 'var(--rose)'),
+ (('Авангард и фри · 1966–1979', 'Avant-garde and free · 1966–1979'), 'var(--jade)'),
+ (('Фьюжн · 1977–1990', 'Fusion · 1977–1990'), 'var(--violet)'),
+ (('Клубы и сегодня · с 1988', 'Clubs and today · since 1988'), 'var(--cream)'),
+]
+SPEC['musicians']['watanabe']['b'] = 1
+SPEC['musicians']['hino']['b'] = 2
+SPEC['map_order'] = [
+ ['nanri', 'sato', 'mine', 'awaya', 'hattori'],
+ ['kasagi', 'eri', 'kawaguchi', 'matsumoto', 'nakamura', 'sakamoto', 'hara', 'cubanboys', 'akiyoshi', 'watanabe'],
+ ['hino', 'kikuchi', 'togashi', 'satoh', 'yamashita', 'sakata', 'moriyama', 'suzuki', 'tabackin', 'fukui'],
+ ['honda', 'kazumi', 'casiopea', 'tsquare'],
+ ['ufo', 'kjm', 'nujabes', 'sps', 'ozone', 'hiromi', 'kuwabara'],
+]
+SPEC['edges'] += [
+ ('yamashita', 'sakata', ('Трио Ёсукэ Ямаситы', 'Yosuke Yamashita Trio')),
+ ('yamashita', 'moriyama', ('Трио Ёсукэ Ямаситы', 'Yosuke Yamashita Trio')),
+ ('sakata', 'moriyama', ('Трио Ёсукэ Ямаситы', 'Yosuke Yamashita Trio')),
+ ('nakamura', 'sakamoto', ('Накамура написал для Сакамото «Уэ о муйтэ аруко» (1961)', 'Nakamura wrote “Ue o Muite Arukō” (1961) for Sakamoto')),
+]
+SPEC['gloss'] += [
+ ('Jazz at the Philharmonic', ('Норман Гранц', 'Norman Granz'), ('Концертная программа звёзд джаза; её гастроли 1953 года открыли Японии Оскара Питерсона и других.', 'A touring all-star jazz show; its 1953 tour brought Oscar Peterson and others to Japan.')),
+ (('Клубный джаз', 'Club jazz'), ('1990-е', '1990s'), ('Джаз, переосмысленный ди-джеями для танцполов: с хаусом, брейкбитом и сэмплами.', 'Jazz reimagined by DJs for the dance floor, with house, breakbeat and samples.')),
+ ('Blue Note Tokyo', '1988', ('Токийский джаз-клуб, где постоянно выступают звёзды мирового джаза.', 'A Tokyo jazz club where the stars of world jazz play all the time.')),
+ (('Саннин мусумэ', 'Sannin Musume'), ('«три девушки»', '“three girls”'), ('Трио звёзд 1950-х: Хибари Мисора, Тиэми Эри и Идзуми Юкимура.', 'A trio of 1950s stars: Hibari Misora, Chiemi Eri and Izumi Yukimura.')),
+]
+SPEC['quiz'] += [
+ {'q': ('Какая американская звезда гастролировала по Японии в июле 1966 года?', 'Which American star toured Japan in July 1966?'), 'a': [('Джон Колтрейн', 'John Coltrane'), ('Бенни Гудмен', 'Benny Goodman'), ('Луи Армстронг', 'Louis Armstrong'), ('Чарльз Ллойд', 'Charles Lloyd')], 'k': 'coltrane-japan'},
+ {'q': ('К какому аниме написал музыку Nujabes?', 'Which anime did Nujabes write music for?'), 'a': [('«Самурай Тямпуру»', '“Samurai Champloo”'), ('«Ковбой Бибоп»', '“Cowboy Bebop”'), ('«Акира»', '“Akira”'), ('«Наруто»', '“Naruto”')], 'k': 'nujabes-aruarian'},
+ {'q': ('Какой клуб открылся в Токио в 1988 году?', 'Which club opened in Tokyo in 1988?'), 'a': ['Blue Note Tokyo', ('Тигуса', 'Chigusa'), 'Slowboat', ('Квадрат', 'Kvadrat')]},
+ {'q': ('Кто играл на саксофоне в трио Ёсукэ Ямаситы?', 'Who played saxophone in Yosuke Yamashita’s trio?'), 'a': [('Акира Саката', 'Akira Sakata'), ('Садао Ватанабэ', 'Sadao Watanabe'), ('Хидэхико Мацумото', 'Hidehiko Matsumoto'), ('Лью Табакин', 'Lew Tabackin')], 'k': 'yamashita-clay'},
+]

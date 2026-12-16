@@ -34,5 +34,16 @@ window.TRACKS={
  "butman-sunny":{"a": "Игорь Бутман", "t": "Sunny", "y": "", "id": "QBmuJR7nn5g"},
  "akkuratov-cestsibon":{"a": "Олег Аккуратов и Московский джазовый оркестр", "t": "C’est si bon", "y": "", "id": "KxSrFRb3QPU"},
  "akkuratov-everything":{"a": "Олег Аккуратов и Московский джазовый оркестр", "t": "Everything I Have Is Yours", "y": "", "id": "LK9KbyoAtmg"},
- "kramer-games":{"a": "Даниил Крамер", "t": "Jazz Games", "y": "", "id": "cxj4b9vgXm0"}
+ "kramer-games":{"a": "Даниил Крамер", "t": "Jazz Games", "y": "", "id": "cxj4b9vgXm0"},
+ "leshchenko-glaza":{"a": "Пётр Лещенко", "t": "Чёрные глаза", "y": "", "id": "awD_yScg-7g"},
+ "leshchenko-chubchik":{"a": "Пётр Лещенко", "t": "Чубчик", "y": "", "id": "QlQ4Mw57z1Q"},
+ "varlamov-rannii":{"a": "Джаз-оркестр Александра Варламова", "t": "Ранний час", "y": "", "id": "5BGb9Rhi3VI"},
+ "goloshchekin-funk":{"a": "Давид Голощёкин", "t": "Городская фантазия", "y": "1978", "id": "51BEFZS3N9o"},
+ "goloshchekin-sirenevy":{"a": "Давид Голощёкин", "t": "Сиреневый час", "y": "", "id": "SttHPyOzkyY"},
+ "lendixie-tiger":{"a": "Ленинградский диксиленд", "t": "Tiger Rag", "y": "", "id": "xWI2afx48zs"},
+ "allegro-sfinks":{"a": "Николай Левиновский и «Аллегро»", "t": "Сфинкс", "y": "", "id": "eviuGTgE6Vc"},
+ "trio-o-penta":{"a": "«Три О»: Сергей Летов, Аркадий Кириченко, Юрий Парфёнов", "t": "Пентаграмма", "y": "", "id": "g9aaM0zLoR8"},
+ "aziza-inspiration":{"a": "Азиза Мустафа-заде", "t": "Inspiration", "y": "1994", "id": "WGEHrRckwjg"},
+ "aziza-daughter":{"a": "Азиза Мустафа-заде", "t": "Я дочь Вагифа", "y": "1994", "id": "yaBevopAOZE"},
+ "dolina-manilove":{"a": "Лариса Долина", "t": "The Man I Love", "y": "2003", "id": "-7AIepu9NVU"}
 };

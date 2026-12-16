@@ -27,3 +27,16 @@ tsquare — T-Square / T-Square
 ozone — Макото Одзонэ / Makoto Ozone
 hiromi — Хироми / Hiromi
 sps — Soil & “Pimp” Sessions / Soil & “Pimp” Sessions
+eri — Тиэми Эри / Chiemi Eri
+hara — Нобуо Хара / Nobuo Hara
+cubanboys — Tokyo Cuban Boys / Tokyo Cuban Boys
+sakamoto — Кю Сакамото / Kyu Sakamoto
+togashi — Масахико Тогаси / Masahiko Togashi
+satoh — Масахико Сато / Masahiko Satoh
+sakata — Акира Саката / Akira Sakata
+moriyama — Такэо Морияма / Takeo Moriyama
+honda — Такэхиро Хонда / Takehiro Honda
+ufo — United Future Organization / United Future Organization
+kjm — Kyoto Jazz Massive / Kyoto Jazz Massive
+nujabes — Nujabes / Nujabes
+kuwabara — Ай Кувабара / Ai Kuwabara
