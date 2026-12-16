@@ -1,0 +1,248 @@
+#!/usr/bin/env python3
+"""Find openly licensed musician photos on Wikimedia Commons, fill manifests, then optionally download.
+
+Run from repository root:
+  python3 tools/populate_photo_manifests.py --download
+
+The artist roster is read from each branch's photos/README.txt, not duplicated here.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import html
+import json
+import re
+import sys
+import time
+import unicodedata
+from pathlib import Path
+from urllib.parse import quote, urlencode
+from urllib.request import Request, urlopen
+from urllib.error import HTTPError, URLError
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[1]
+BRANCHES = ("russia", "japan")
+DOWNLOAD_BRANCHES = ("nola-music", "russia", "japan")
+API = "https://commons.wikimedia.org/w/api.php"
+USER_AGENT = "NOLAMusicGuide/1.3 (educational music-history project; contact via GitHub)"
+ACCEPTED_LICENSES = (
+    "cc0", "cc by", "public domain", "public domain mark",
+    "pd-old", "pd-art", "pd-japan", "free art license",
+)
+BLOCKED_LICENSES = ("nc", "nd", "non-commercial", "no derivatives")
+BAD_TITLE = re.compile(
+    r"(album.?cover|record.?cover|cd.?cover|logo|poster|flyer|advert|"
+    r"sheet.?music|score|book.?cover|stamp|ticket|screenshot.?of.?website)",
+    re.I,
+)
+STOP = {
+    "the", "and", "band", "group", "jazz", "musician", "singer", "pianist",
+    "trio", "quartet", "quintet", "ensemble", "orchestra", "sessions",
+    "project", "jr", "senior",
+}
+
+def plain(value: str) -> str:
+    value = re.sub(r"<[^>]*>", " ", value or "")
+    return re.sub(r"\s+", " ", html.unescape(value)).strip()
+
+def normalize(value: str) -> str:
+    value = unicodedata.normalize("NFKD", value)
+    value = "".join(ch for ch in value if not unicodedata.combining(ch))
+    return re.sub(r"[^a-z0-9]+", " ", value.casefold()).strip()
+
+def name_tokens(value: str) -> list[str]:
+    return [t for t in normalize(value).split() if len(t) > 1 and t not in STOP]
+
+def roster(branch: str):
+    readme = ROOT / branch / "photos" / "README.txt"
+    pattern = re.compile(r"^\s*([a-z0-9_-]+)\s*[—–-]\s*(.*?)\s*/\s*(.*?)\s*$")
+    for line in readme.read_text(encoding="utf-8").splitlines():
+        m = pattern.match(line)
+        if m:
+            artist_id, native, english = m.groups()
+            yield artist_id, native.strip(), english.strip()
+
+def api_search(term: str) -> list[dict]:
+    params = {
+        "action": "query",
+        "generator": "search",
+        "gsrsearch": term,
+        "gsrnamespace": 6,
+        "gsrlimit": 30,
+        "prop": "imageinfo|categories",
+        "iiprop": "url|extmetadata",
+        "iiurlwidth": 1000,
+        "cllimit": 30,
+        "format": "json",
+    }
+    request = Request(API + "?" + urlencode(params), headers={"User-Agent": USER_AGENT})
+    with urlopen(request, timeout=50) as response:
+        payload = json.loads(response.read().decode("utf-8"))
+    return list(payload.get("query", {}).get("pages", {}).values())
+
+def licence_name(meta: dict) -> str | None:
+    name = plain(meta.get("LicenseShortName", {}).get("value", ""))
+    low = name.casefold()
+    if not name or any(term in low for term in BLOCKED_LICENSES):
+        return None
+    if any(term in low for term in ACCEPTED_LICENSES):
+        return name
+    # Some Commons PD templates have no LicenseShortName, but declare usage terms.
+    usage = plain(meta.get("UsageTerms", {}).get("value", ""))
+    if "public domain" in usage.casefold():
+        return usage
+    return None
+
+def score_candidate(native: str, english: str, page: dict, info: dict) -> tuple[float, str]:
+    meta = info.get("extmetadata", {})
+    title = normalize(page.get("title", "").removeprefix("File:"))
+    desc = normalize(plain(meta.get("ImageDescription", {}).get("value", "")))
+    cats = normalize(" ".join(c.get("title", "") for c in page.get("categories", [])))
+    text = " ".join((title, desc, cats))
+    scores = []
+    matched_terms = []
+    for alias in (english, native):
+        tokens = name_tokens(alias)
+        if not tokens:
+            continue
+        hits = [t for t in tokens if t in text]
+        title_hits = [t for t in tokens if t in title]
+        exact_phrase = normalize(alias)
+        score = len(hits) / max(1, len(tokens))
+        if exact_phrase and exact_phrase in title:
+            score = max(score, 1.0)
+        elif title_hits:
+            score = max(score, 0.55 + 0.4 * len(title_hits) / max(1, len(tokens)))
+        if len(tokens) == 1 and not title_hits:
+            # One-word band/artist names must appear in the actual file title.
+            score = 0.0
+        scores.append(score)
+        matched_terms.extend(hits)
+    return (max(scores, default=0.0), ", ".join(sorted(set(matched_terms))))
+
+def candidate_entry(page: dict, info: dict, licence: str, score: float) -> dict | None:
+    title = page.get("title", "")
+    filename = title.removeprefix("File:")
+    suffix = Path(filename).suffix.lower().lstrip(".")
+    if suffix == "jpeg":
+        suffix = "jpg"
+    if suffix not in {"jpg", "png", "webp"} or BAD_TITLE.search(filename):
+        return None
+    width = info.get("width", 0)
+    height = info.get("height", 0)
+    if max(width, height) < 400:
+        return None
+    meta = info.get("extmetadata", {})
+    author = plain(meta.get("Artist", {}).get("value", ""))
+    if not author:
+        author = plain(meta.get("Credit", {}).get("value", ""))
+    if not author:
+        author = "Автор не указан в метаданных Commons"
+    url = info.get("thumburl") or info.get("url")
+    if not url:
+        return None
+    page_url = "https://commons.wikimedia.org/wiki/" + quote(title.replace(" ", "_"), safe=":()_,.-")
+    confidence = "совпадение по названию/описанию; проверьте личность на фото"
+    return {
+        "filename": filename,
+        "extension": suffix,
+        "url": url,
+        "page": page_url,
+        "credit": f"{author} · {licence} · {confidence}",
+    }
+
+def find_photo(native: str, english: str):
+    queries = []
+    for term in (english, native):
+        term = term.strip()
+        if term and term not in queries:
+            queries.append(term)
+    best = None
+    seen = set()
+    for term in queries:
+        try:
+            pages = api_search(term)
+        except Exception as exc:
+            print(f"    Commons search error for {term!r}: {exc}")
+            time.sleep(2)
+            continue
+        for page in pages:
+            title = page.get("title", "")
+            if title in seen:
+                continue
+            seen.add(title)
+            imageinfo = page.get("imageinfo") or []
+            if not imageinfo:
+                continue
+            info = imageinfo[0]
+            meta = info.get("extmetadata", {})
+            licence = licence_name(meta)
+            if not licence:
+                continue
+            score, matched = score_candidate(native, english, page, info)
+            entry = candidate_entry(page, info, licence, score)
+            if entry is None or score < 0.34:
+                continue
+            candidate = (score, matched, entry)
+            if best is None or candidate[0] > best[0]:
+                best = candidate
+        time.sleep(1.2)
+    return best
+
+def populate():
+    all_report = []
+    for branch in BRANCHES:
+        manifest_path = ROOT / branch / "photo_manifest.json"
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        artists = list(roster(branch))
+        print(f"\n{branch}: {len(artists)} artists, {len(manifest)} existing manifest entries")
+        for number, (artist_id, native, english) in enumerate(artists, 1):
+            if artist_id in manifest:
+                all_report.append([branch, artist_id, english, "already existed", "", manifest[artist_id].get("page", "")])
+                continue
+            print(f"[{number}/{len(artists)}] {artist_id}: {english}")
+            match = find_photo(native, english)
+            if match:
+                confidence, matched, entry = match
+                manifest[artist_id] = entry
+                status = "added" if confidence >= 0.72 else "added-best-effort"
+                all_report.append([branch, artist_id, english, status, f"{confidence:.2f}", entry["page"]])
+                print(f"    {status}: {entry['filename']} (score {confidence:.2f}; {matched})")
+            else:
+                all_report.append([branch, artist_id, english, "not-found-with-accepted-license", "", ""])
+                print("    подходящего файла Commons с допустимой лицензией не найдено")
+            manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"{branch}: манифест теперь {len(manifest)} / {len(artists)}")
+    report_path = ROOT / "tools" / "photo_manifest_report.csv"
+    report_path.parent.mkdir(exist_ok=True)
+    with report_path.open("w", encoding="utf-8-sig", newline="") as file:
+        writer = csv.writer(file)
+        writer.writerow(["branch", "id", "artist", "status", "match_score", "source_page"])
+        writer.writerows(all_report)
+    return all_report
+
+def download_all():
+    failed = []
+    for branch in DOWNLOAD_BRANCHES:
+        print(f"\n===== downloading {branch} =====")
+        result = subprocess.run([sys.executable, "download_photos.py"], cwd=ROOT / branch)
+        if result.returncode:
+            failed.append(branch)
+    if failed:
+        print("Photo download failed in: " + ", ".join(failed))
+        return 1
+    return 0
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--download", action="store_true", help="после заполнения манифестов скачать файлы для всех трёх веток")
+    args = parser.parse_args()
+    populate()
+    if args.download:
+        return download_all()
+    return 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())
