@@ -43,7 +43,7 @@ jobs:
           git add nola-music/photo_manifest.json nola-music/photos \
                   russia/photo_manifest.json russia/photos \
                   japan/photo_manifest.json japan/photos \
-                  tools/photo_manifest_report.csv
+                  tools/photo_manifest_report.csv tools/photo_download_status.txt
           if git diff --cached --quiet; then
             echo "No generated photo changes."
           else
