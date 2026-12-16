@@ -70,7 +70,7 @@ def api_search(term: str) -> list[dict]:
         "generator": "search",
         "gsrsearch": term,
         "gsrnamespace": 6,
-        "gsrlimit": 30,
+        "gsrlimit": 50,
         "prop": "imageinfo|categories",
         "iiprop": "url|extmetadata",
         "iiurlwidth": 1000,
@@ -154,11 +154,16 @@ def candidate_entry(page: dict, info: dict, licence: str, score: float) -> dict 
     }
 
 def find_photo(native: str, english: str):
+    # Search name variants plus portrait/jazz context. Commons often indexes
+    # musician portraits under event, archive, or photographer descriptions.
     queries = []
     for term in (english, native):
         term = term.strip()
-        if term and term not in queries:
-            queries.append(term)
+        if not term:
+            continue
+        for query in (term, f'"{term}" portrait', f'{term} jazz musician'):
+            if query not in queries:
+                queries.append(query)
     best = None
     seen = set()
     for term in queries:
@@ -188,7 +193,7 @@ def find_photo(native: str, english: str):
             candidate = (score, matched, entry)
             if best is None or candidate[0] > best[0]:
                 best = candidate
-        time.sleep(1.2)
+        time.sleep(0.7)
     return best
 
 def populate():
