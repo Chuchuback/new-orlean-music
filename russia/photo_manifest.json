@@ -145,5 +145,12 @@
     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sergey%20Letov%2001.jpg?width=900",
     "page": "https://commons.wikimedia.org/wiki/File:Sergey_Letov_01.jpg",
     "credit": "Dmitry Rozhkov · CC BY-SA 3.0 · Sergey Letov, 2012"
+  },
+  "goloshchekin": {
+    "filename": "David Goloshchekin.jpg",
+    "extension": "jpg",
+    "url": "https://www.jazz.ru/pages/goloshekin/images/dod.jpg",
+    "page": "https://www.jazz.ru/pages/goloshekin/",
+    "credit": "Jazz.ru photo archive"
   }
 }
