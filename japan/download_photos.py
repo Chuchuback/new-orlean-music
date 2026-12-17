@@ -5,6 +5,7 @@ Wikimedia Commons ограничивает частоту запросов, по
   * делает паузу между файлами;
   * при ответах 429/5xx ждёт и повторяет запрос (до 6 попыток, с нарастающей паузой);
   * пропускает файлы, которые уже скачаны, — его можно запускать сколько угодно раз;
+  * пропускает записи {"skip": true} — так помечены картинки, убранные намеренно;
   * в конце пишет, какие файлы не получились и почему.
 
 Запуск:  python3 download_photos.py
@@ -71,10 +72,15 @@ def fetch(url):
 def main():
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     PHOTO_DIR.mkdir(exist_ok=True)
-    ok, failed = 0, []
+    ok, failed, skipped = 0, [], []
     items = list(manifest.items())
     for n, (artist_id, item) in enumerate(items, 1):
-        target = PHOTO_DIR / f"{artist_id}.{item['extension']}"
+        # Запись {"skip": true} — картинку убрали намеренно: не скачиваем
+        # и не ищем замену. Своё фото можно положить в photos/<id>.jpg вручную.
+        if item.get("skip") or not item.get("url"):
+            skipped.append(artist_id)
+            continue
+        target = PHOTO_DIR / f"{artist_id}.{item.get('extension', 'jpg')}"
         if target.exists() and target.stat().st_size > 1024:
             ok += 1
             continue
@@ -91,7 +97,9 @@ def main():
             print(f"   НЕ ПОЛУЧИЛОСЬ: {exc}", file=sys.stderr)
         time.sleep(PAUSE_BETWEEN_FILES)
 
-    print(f"\nГотово: {ok} из {len(manifest)} фото лежат в папке photos.")
+    print(f"\nГотово: {ok} из {len(manifest) - len(skipped)} фото лежат в папке photos.")
+    if skipped:
+        print("Пропущены намеренно (skip): " + ", ".join(skipped))
     if failed:
         print("Не скачались:")
         for artist_id, why in failed:
