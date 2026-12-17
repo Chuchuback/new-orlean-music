@@ -152,5 +152,26 @@
     "url": "https://www.jazz.ru/pages/goloshekin/images/dod.jpg",
     "page": "https://www.jazz.ru/pages/goloshekin/",
     "credit": "Jazz.ru photo archive"
+  },
+  "varlamov": {
+    "filename": "Alexander Varlamov.jpg",
+    "extension": "jpg",
+    "url": "https://www.jazz.ru/mag/638/varlamov30s.jpg",
+    "page": "https://www.jazz.ru/2019/06/20/alexander-varlamov/",
+    "credit": "Jazz.ru photo archive"
+  },
+  "lukyanov": {
+    "filename": "German Lukyanov Trio 1967.jpg",
+    "extension": "jpg",
+    "url": "https://www.jazz.ru/pages/lukianov/images/lukianov-trio67.jpg",
+    "page": "https://www.jazz.ru/pages/lukianov/",
+    "credit": "Jazz.ru photo archive; Trio German Lukyanov, 1967"
+  },
+  "levinovsky": {
+    "filename": "Nikolai Levinovsky.jpg",
+    "extension": "jpg",
+    "url": "https://www.jazz.ru/mag/706/lev-int.jpg",
+    "page": "https://www.jazz.ru/2024/12/14/nick-levinovsky-interview/",
+    "credit": "Jazz.ru photo archive"
   }
 }
