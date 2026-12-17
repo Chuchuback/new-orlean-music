@@ -50,5 +50,6 @@ jobs:
             echo "No generated photo changes."
           else
             git commit -m "Add musician photo manifests and images"
+            git pull --rebase origin main
             git push
           fi
