@@ -138,5 +138,12 @@
     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Vaqif_Mustafazad%C9%99.jpg?width=900",
     "page": "https://commons.wikimedia.org/wiki/File:Vaqif_Mustafazad%C9%99.jpg",
     "credit": "Eldar Mansurov · CC BY-SA 4.0 · портрет Вагифа Мустафазаде"
+  },
+  "letov": {
+    "filename": "Sergey Letov 01.jpg",
+    "extension": "jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sergey%20Letov%2001.jpg?width=900",
+    "page": "https://commons.wikimedia.org/wiki/File:Sergey_Letov_01.jpg",
+    "credit": "Dmitry Rozhkov · CC BY-SA 3.0 · Sergey Letov, 2012"
   }
 }
