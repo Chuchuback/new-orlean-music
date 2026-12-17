@@ -1,5 +1,4 @@
 ﻿branch,id,artist,status,match_score,source_page
-russia,id,name,not-found-with-accepted-license,,
 russia,parnakh,Valentin Parnakh,not-found-with-accepted-license,,
 russia,tsfasman,Alexander Tsfasman,already existed,,https://commons.wikimedia.org/wiki/File:AlexanderTsafsman1946.png
 russia,utesov,Leonid Utyosov,already existed,,https://commons.wikimedia.org/wiki/File:Leonid_Utesov.jpg
@@ -30,10 +29,9 @@ russia,strok,Oscar Strok,already existed,,https://commons.wikimedia.org/wiki/Fil
 russia,lendixie,Leningrad Dixieland,not-found-with-accepted-license,,
 russia,goloshchekin,David Goloshchekin,not-found-with-accepted-license,,
 russia,levinovsky,Nikolai Levinovsky,not-found-with-accepted-license,,
-russia,letov,Sergey Letov,not-found-with-accepted-license,,
+russia,letov,Sergey Letov,already existed,,https://commons.wikimedia.org/wiki/File:Sergey_Letov_01.jpg
 russia,aziza,Aziza Mustafa Zadeh,already existed,,https://commons.wikimedia.org/wiki/File:Aziza_BakuJazz2007.jpg
 russia,dolina,Larisa Dolina,already existed,,https://commons.wikimedia.org/wiki/File:Dolina1988.jpg
-japan,id,name,not-found-with-accepted-license,,
 japan,nanri,Fumio Nanri,already existed,,https://commons.wikimedia.org/wiki/File:Nanri_Fumio.JPG
 japan,sato,Chiyako Sato,already existed,,https://commons.wikimedia.org/wiki/File:Chiyako_Sato_01.jpg
 japan,mine,Dick Mine,already existed,,https://commons.wikimedia.org/wiki/File:Dick_Mine_1938.jpg
