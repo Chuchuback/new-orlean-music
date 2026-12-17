@@ -17,7 +17,8 @@ import sys
 import time
 import unicodedata
 from pathlib import Path
-from urllib.parse import quote, urlencode
+from urllib.parse import quote, urlencode, urlsplit
+from html.parser import HTMLParser
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 import subprocess
@@ -69,40 +70,55 @@ def roster(branch: str):
                 continue
             yield artist_id, native.strip(), english.strip()
 
-def api_search(term: str) -> list[dict]:
-    params = {
-        "action": "query",
-        "generator": "search",
-        "gsrsearch": term,
-        "gsrnamespace": 6,
-        "gsrlimit": 50,
-        "prop": "imageinfo|categories",
-        "iiprop": "url|extmetadata",
-        "iiurlwidth": 1000,
-        "cllimit": 30,
-        "format": "json",
-    }
-    request = Request(
-        API + "?" + urlencode(params),
-        headers={"User-Agent": USER_AGENT, "Accept": "application/json"},
-    )
-    # Honour Commons throttling instead of rapidly exhausting name variants.
-    for attempt in range(6):
+class BingImageParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.items = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag != "a":
+            return
+        attrs = dict(attrs)
+        if attrs.get("class") != "iusc" or not attrs.get("m"):
+            return
         try:
-            with urlopen(request, timeout=50) as response:
-                payload = json.loads(response.read().decode("utf-8"))
-            return list(payload.get("query", {}).get("pages", {}).values())
-        except HTTPError as exc:
-            if exc.code != 429 or attempt == 5:
-                raise
-            retry_after = exc.headers.get("Retry-After")
-            try:
-                delay = max(5, int(retry_after)) if retry_after else min(60, 10 * (2 ** attempt))
-            except ValueError:
-                delay = min(60, 10 * (2 ** attempt))
-            print(f"    Commons rate limit (429); retrying in {delay}s ({attempt + 1}/5)")
-            time.sleep(delay)
-    return []
+            item = json.loads(html.unescape(attrs["m"]))
+        except (ValueError, TypeError):
+            return
+        image_url = item.get("murl", "")
+        if not image_url.startswith(("https://", "http://")):
+            return
+        title = plain(item.get("t", "")) or image_url.rsplit("/", 1)[-1]
+        self.items.append({
+            "title": title,
+            "categories": [],
+            "imageinfo": [{
+                "url": image_url,
+                "thumburl": image_url,
+                "width": int(item.get("w") or 0),
+                "height": int(item.get("h") or 0),
+                "source_page": item.get("purl", "") or image_url,
+                "extmetadata": {
+                    "Artist": {"value": plain(item.get("desc", "")) or "Источник изображения"},
+                    "ImageDescription": {"value": title + " " + plain(item.get("desc", ""))},
+                    "LicenseShortName": {"value": "не проверялась"},
+                },
+            }],
+        })
+
+
+def api_search(term: str) -> list[dict]:
+    # General image search; licensing is left for the repository owner to review.
+    params = {"q": term, "qft": "+filterui:imagesize-large", "form": "HDRSC3"}
+    request = Request(
+        "https://www.bing.com/images/search?" + urlencode(params),
+        headers={"User-Agent": "Mozilla/5.0 (compatible; NOLAMusicGuide/2.0)"},
+    )
+    with urlopen(request, timeout=45) as response:
+        page = response.read().decode("utf-8", errors="replace")
+    parser = BingImageParser()
+    parser.feed(page)
+    return parser.items
 
 def licence_name(meta: dict) -> str | None:
     name = plain(meta.get("LicenseShortName", {}).get("value", ""))
@@ -165,8 +181,8 @@ def candidate_entry(page: dict, info: dict, licence: str, score: float) -> dict 
     url = info.get("thumburl") or info.get("url")
     if not url:
         return None
-    page_url = "https://commons.wikimedia.org/wiki/" + quote(title.replace(" ", "_"), safe=":()_,.-")
-    confidence = "совпадение по названию/описанию; проверьте личность на фото"
+    page_url = info.get("source_page") or info.get("descriptionurl") or info.get("url")
+    confidence = "найдено в открытом поиске изображений; проверьте личность на фото"
     return {
         "filename": filename,
         "extension": suffix,
@@ -202,9 +218,8 @@ def find_photo(native: str, english: str):
                 continue
             info = imageinfo[0]
             meta = info.get("extmetadata", {})
-            licence = licence_name(meta)
-            if not licence:
-                continue
+            # Owner explicitly accepts responsibility for later rights review.
+            licence = "не проверялась"
             score, matched = score_candidate(native, english, page, info)
             entry = candidate_entry(page, info, licence, score)
             if entry is None or score < 0.34:
