@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import html
 import json
 import re
@@ -114,7 +115,7 @@ def api_search(term: str) -> list[dict]:
         "https://www.bing.com/images/search?" + urlencode(params),
         headers={"User-Agent": "Mozilla/5.0 (compatible; NOLAMusicGuide/2.0)"},
     )
-    with urlopen(request, timeout=45) as response:
+    with urlopen(request, timeout=10) as response:
         page = response.read().decode("utf-8", errors="replace")
     parser = BingImageParser()
     parser.feed(page)
@@ -209,7 +210,6 @@ def find_photo(native: str, english: str):
     for term in (
         english,
         f"{english} portrait",
-        f"{english} jazz musician",
         native,
     ):
         term = term.strip()
@@ -217,34 +217,35 @@ def find_photo(native: str, english: str):
             queries.append(term)
     best = None
     seen = set()
-    for term in queries:
-        try:
-            pages = api_search(term)
-        except Exception as exc:
-            print(f"    Commons search error for {term!r}: {exc}")
-            continue
-        print(f"    image search {term!r}: {len(pages)} results")
-        for page in pages:
-            title = page.get("title", "")
-            if title in seen:
+    # Query the image index concurrently; a stalled provider must not
+    # consume 45 seconds for every alias of every musician.
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        futures = {pool.submit(api_search, term): term for term in queries}
+        for future in as_completed(futures):
+            term = futures[future]
+            try:
+                pages = future.result()
+            except Exception as exc:
+                print(f"    image search error for {term!r}: {exc}")
                 continue
-            seen.add(title)
-            imageinfo = page.get("imageinfo") or []
-            if not imageinfo:
-                continue
-            info = imageinfo[0]
-            meta = info.get("extmetadata", {})
-            # Owner explicitly accepts responsibility for later rights review.
-            licence = "не проверялась"
-            score, matched = score_candidate(native, english, page, info)
-            entry = candidate_entry(page, info, licence, score)
-            if entry is None or score < 0.34:
-                continue
-            candidate = (score, matched, entry)
-            if best is None or candidate[0] > best[0]:
-                best = candidate
-        # Modest pacing protects image-search endpoints.
-        time.sleep(1)
+            print(f"    image search {term!r}: {len(pages)} results")
+            for page in pages:
+                title = page.get("title", "")
+                if title in seen:
+                    continue
+                seen.add(title)
+                imageinfo = page.get("imageinfo") or []
+                if not imageinfo:
+                    continue
+                info = imageinfo[0]
+                licence = "не проверялась"
+                score, matched = score_candidate(native, english, page, info)
+                entry = candidate_entry(page, info, licence, score)
+                if entry is None or score < 0.34:
+                    continue
+                candidate = (score, matched, entry)
+                if best is None or candidate[0] > best[0]:
+                    best = candidate
     return best
 
 def populate():
