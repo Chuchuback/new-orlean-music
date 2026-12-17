@@ -499,3 +499,16 @@ SPEC['quiz'] += [
  {'q': ('Какой клуб открылся в Токио в 1988 году?', 'Which club opened in Tokyo in 1988?'), 'a': ['Blue Note Tokyo', ('Тигуса', 'Chigusa'), 'Slowboat', ('Квадрат', 'Kvadrat')]},
  {'q': ('Кто играл на саксофоне в трио Ёсукэ Ямаситы?', 'Who played saxophone in Yosuke Yamashita’s trio?'), 'a': [('Акира Саката', 'Akira Sakata'), ('Садао Ватанабэ', 'Sadao Watanabe'), ('Хидэхико Мацумото', 'Hidehiko Matsumoto'), ('Лью Табакин', 'Lew Tabackin')], 'k': 'yamashita-clay'},
 ]
+
+# ---- Радио ветки (17.12.2026). Японские названия — по Поливанову.
+SPEC['radio'] = {
+ 'title': ('Радио Японии', 'Japanese radio'),
+ 'small': ('Shonan Beach FM и AshiyaRadio в прямом эфире', 'Shonan Beach FM and AshiyaRadio, live'),
+ 'now': ('В Токио сейчас:', 'Right now in Tokyo:'),
+ 'tz': 'Asia/Tokyo',
+ 'stations': [
+  {'name': 'Shonan Beach FM', 'freq': '78.9', 'tag': ('джаз и музыка у моря', 'jazz and seaside music'), 'url': 'https://shonanbeachfm.out.airtime.pro/shonanbeachfm_a', 'site': 'https://www.beachfm.co.jp/',
+   'd': ('Местная станция побережья Сёнан в префектуре Канагава, на 78,9 FM. В эфире много джаза.', 'A local station on the Shonan coast in Kanagawa Prefecture, on 78.9 FM. It plays a lot of jazz.')},
+  {'name': 'AshiyaRadio', 'freq': 'WEB', 'tag': ('джаз, фортепиано, босса-нова', 'jazz, piano, bossa nova'), 'url': 'https://s3.radio.co/sc8d895604/listen', 'site': 'https://ashiya.radio/',
+   'd': ('Интернет-радио из города Асия в префектуре Хёго: спокойный джаз и босса-нова.', 'A web radio from the city of Ashiya in Hyogo Prefecture: mellow jazz and bossa nova.')},
+ ]}

@@ -307,7 +307,8 @@ function renderQuiz(){const box=document.getElementById("quizBox"),s=quizState;
 
 /* ---------- WWOZ ---------- */
 const radio=new Audio();radio.preload="none";
-const STATIONS=TX([
+/* Ветка может задать свои станции и часовой пояс: const RADIO={tz:"Europe/Paris",stations:[...]} в data.js */
+const STATIONS=TX((typeof RADIO!=="undefined"&&RADIO.stations&&RADIO.stations.length)?RADIO.stations:[
  {name:"WWOZ 90.7 FM",freq:"90.7",tag:"джаз · блюз · брасс · фанк · индейцы",url:"https://wwoz-sc.streamguys1.com/wwoz-hi.mp3",site:"https://www.wwoz.org/",
   d:"Главная станция новоорлеанской музыки: некоммерческая, живёт на пожертвования слушателей. В эфире с 4 декабря 1980 года, первые студии были над клубом Tipitina's. Позывной расшифровывают как «Wonderful Wizard of OZ». Ведёт трансляции с Jazz Fest."},
  {name:"Jazz WWNO",freq:"89.9",tag:"джаз круглые сутки",url:"https://tektite.streamguys1.com:5145/wwnojazz",site:"https://www.wwno.org/listen",
@@ -329,7 +330,7 @@ document.querySelectorAll(".st-play").forEach(b=>b.addEventListener("click",()=>
 radioUI("idle");
 document.getElementById("ozVol").addEventListener("input",e=>{radio.volume=+e.target.value});
 document.getElementById("moreLive").addEventListener("click",e=>{e.stopPropagation();radioStop()});
-function tickClock(){try{document.getElementById("ozTime").textContent=new Intl.DateTimeFormat(LANG==="en"?"en-US":"ru-RU",{timeZone:"America/Chicago",hour:"2-digit",minute:"2-digit",weekday:"long"}).format(new Date())}catch(e){}}
+function tickClock(){try{document.getElementById("ozTime").textContent=new Intl.DateTimeFormat(LANG==="en"?"en-US":"ru-RU",{timeZone:(typeof RADIO!=="undefined"&&RADIO.tz)||"America/Chicago",hour:"2-digit",minute:"2-digit",weekday:"long"}).format(new Date())}catch(e){}}
 setInterval(tickClock,30000);tickClock();
 
 /* ---------- кнопка «Больше Джаза» и блёстки ---------- */

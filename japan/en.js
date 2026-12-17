@@ -300,10 +300,18 @@ window.EN={
 "Кто играл на саксофоне в трио Ёсукэ Ямаситы?": "Who played saxophone in Yosuke Yamashita’s trio?",
 "Хидэхико Мацумото": "Hidehiko Matsumoto",
 "Джаз в Японии": "Jazz in Japan",
+"джаз и музыка у моря": "jazz and seaside music",
+"Местная станция побережья Сёнан в префектуре Канагава, на 78,9 FM. В эфире много джаза.": "A local station on the Shonan coast in Kanagawa Prefecture, on 78.9 FM. It plays a lot of jazz.",
+"джаз, фортепиано, босса-нова": "jazz, piano, bossa nova",
+"Интернет-радио из города Асия в префектуре Хёго: спокойный джаз и босса-нова.": "A web radio from the city of Ashiya in Hyogo Prefecture: mellow jazz and bossa nova.",
 "Джаз в Японии · Древо джаза": "Jazz in Japan · Jazz Tree",
 "Ветка Древа джаза · 1920-е — сегодня": "A branch of the Jazz Tree · 1920s — today",
 "Джаз <em>в Японии</em>": "Jazz <em>in Japan</em>",
 "Сто лет японского джаза в одиннадцати главах: от филиппинских оркестров на лайнерах и танцзалов Осаки до Nujabes и Хироми. По некоторым оценкам, в Японии самая большая доля поклонников джаза в мире. Музыка играет прямо на странице, а под главами — карта музыкантов: кто с кем играл и кто для кого писал.": "A hundred years of Japanese jazz in eleven chapters: from Filipino bands on ocean liners and the dance halls of Osaka to Nujabes and Hiromi. By some estimates Japan has the largest share of jazz fans in the world. The music plays right on the page, and below the chapters is a map of musicians: who played with whom and who wrote for whom.",
 "Джаз-кисса, «вражеская музыка», моган и мобо и другие слова": "Jazz kissa, “enemy music”, moga and mobo and other words",
+"Радио Японии": "Japanese radio",
+"Shonan Beach FM и AshiyaRadio в прямом эфире": "Shonan Beach FM and AshiyaRadio, live",
+"<b>Радио Японии</b><small>Shonan Beach FM и AshiyaRadio в прямом эфире</small>": "<b>Japanese radio</b><small>Shonan Beach FM and AshiyaRadio, live</small>",
+"В Токио сейчас: <b id=\"ozTime\"></b>": "Right now in Tokyo: <b id=\"ozTime\"></b>",
 "<b>Словарь</b><small>Джаз-кисса, «вражеская музыка», моган и мобо и другие слова</small>": "<b>Glossary</b><small>Jazz kissa, “enemy music”, moga and mobo and other words</small>"
 };
