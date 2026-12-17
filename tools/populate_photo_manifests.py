@@ -62,6 +62,11 @@ def roster(branch: str):
         m = pattern.match(line)
         if m:
             artist_id, native, english = m.groups()
+            # Skip the human-readable table header (id — name / name).
+            if artist_id.casefold() in {"id", "artist", "artist_id"}:
+                continue
+            if native.strip().casefold() in {"name", "имя"}:
+                continue
             yield artist_id, native.strip(), english.strip()
 
 def api_search(term: str) -> list[dict]:
@@ -77,10 +82,27 @@ def api_search(term: str) -> list[dict]:
         "cllimit": 30,
         "format": "json",
     }
-    request = Request(API + "?" + urlencode(params), headers={"User-Agent": USER_AGENT})
-    with urlopen(request, timeout=50) as response:
-        payload = json.loads(response.read().decode("utf-8"))
-    return list(payload.get("query", {}).get("pages", {}).values())
+    request = Request(
+        API + "?" + urlencode(params),
+        headers={"User-Agent": USER_AGENT, "Accept": "application/json"},
+    )
+    # Honour Commons throttling instead of rapidly exhausting name variants.
+    for attempt in range(6):
+        try:
+            with urlopen(request, timeout=50) as response:
+                payload = json.loads(response.read().decode("utf-8"))
+            return list(payload.get("query", {}).get("pages", {}).values())
+        except HTTPError as exc:
+            if exc.code != 429 or attempt == 5:
+                raise
+            retry_after = exc.headers.get("Retry-After")
+            try:
+                delay = max(5, int(retry_after)) if retry_after else min(60, 10 * (2 ** attempt))
+            except ValueError:
+                delay = min(60, 10 * (2 ** attempt))
+            print(f"    Commons rate limit (429); retrying in {delay}s ({attempt + 1}/5)")
+            time.sleep(delay)
+    return []
 
 def licence_name(meta: dict) -> str | None:
     name = plain(meta.get("LicenseShortName", {}).get("value", ""))
@@ -157,13 +179,11 @@ def find_photo(native: str, english: str):
     # Search name variants plus portrait/jazz context. Commons often indexes
     # musician portraits under event, archive, or photographer descriptions.
     queries = []
+    # Limit to one English and one native-language search per artist.
     for term in (english, native):
         term = term.strip()
-        if not term:
-            continue
-        for query in (term, f'"{term}" portrait', f'{term} jazz musician'):
-            if query not in queries:
-                queries.append(query)
+        if term and term not in queries:
+            queries.append(term)
     best = None
     seen = set()
     for term in queries:
@@ -171,7 +191,6 @@ def find_photo(native: str, english: str):
             pages = api_search(term)
         except Exception as exc:
             print(f"    Commons search error for {term!r}: {exc}")
-            time.sleep(2)
             continue
         for page in pages:
             title = page.get("title", "")
@@ -193,7 +212,8 @@ def find_photo(native: str, english: str):
             candidate = (score, matched, entry)
             if best is None or candidate[0] > best[0]:
                 best = candidate
-        time.sleep(0.7)
+        # Modest pacing protects Commons across consecutive artists.
+        time.sleep(3)
     return best
 
 def populate():
