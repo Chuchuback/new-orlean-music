@@ -36,8 +36,9 @@ ACCEPTED_LICENSES = (
 )
 BLOCKED_LICENSES = ("cc by-nc", "cc by-nd", "non-commercial", "noncommercial", "no derivatives")
 BAD_TITLE = re.compile(
-    r"(album|vinyl|2lp|record.?cover|cd.?cover|discography|lyrics|songs?.?and.?albums|musiccircle|genius|apple.?music|amazon.?music|premium.?high.?res|stock.?photo|logo|poster|flyer|advert|"
-    r"sheet.?music|score|book.?cover|stamp|ticket|screenshot.?of.?website)",
+    r"(album|vinyl|2lp|record.?cover|cd.?cover|discography|lyrics|songs?.?and.?albums|musiccircle|genius|apple.?music|amazon.?music|premium.?high.?res|stock.?photo|watermark|"
+    r"getty|alamy|shutterstock|istock|dreamstime|ebay|mercari|yahoo.?auction|discogs|artstation|deviantart|fan.?art|auction|"
+    r"logo|poster|flyer|advert|sheet.?music|score|book.?cover|stamp|ticket|screenshot.?of.?website)",
     re.I,
 )
 STOP = {
@@ -267,7 +268,7 @@ def find_photo(native: str, english: str):
                 entry = candidate_entry(page, info, licence, score)
                 if entry is None or score < 0.72:
                     continue
-                candidate_text = (title + " " + entry.get("page", "")).casefold()
+                candidate_text = (title + " " + plain(info.get("extmetadata", {}).get("ImageDescription", {}).get("value", "")) + " " + entry.get("page", "")).casefold()
                 if BAD_TITLE.search(candidate_text):
                     continue
                 candidate = (score, matched, entry)
