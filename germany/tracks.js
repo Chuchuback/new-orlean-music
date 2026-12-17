@@ -34,7 +34,7 @@ window.TRACKS={
  "globeunity":{"a": "Globe Unity Orchestra", "t": "Globe Unity", "y": "1966", "id": "LBYr2S24awM"},
  "schlippenbach-trio":{"a": "Трио Александра фон Шлиппенбаха с Эваном Паркером", "t": "Свободная импровизация", "y": "", "id": "J-tKDrznVKY"},
  "kowald-bass":{"a": "Петер Ковальд", "t": "Контрабас соло", "y": "2000", "id": "ebcPLw3tacc"},
- "embryo-reise":{"a": "Embryo", "t": "«Embryo’s Reise»", "y": "1979", "id": "jSO9a6BuCZY"},
+ "embryo-reise":{"a": "Embryo", "t": "Embryo’s Reise", "y": "1979", "id": "jSO9a6BuCZY"},
  "can-halleluhwah":{"a": "Can", "t": "Halleluhwah", "y": "1971", "id": "64Gs6-6fbW8"},
  "kriegel-guitar":{"a": "Фолькер Кригель и Mild Maniac Orchestra", "t": "Концерт", "y": "", "id": "8Yj9ajOVcG0"},
  "jarrett-koln":{"a": "Кит Джарретт", "t": "«Кёльнский концерт», часть I", "y": "1975", "id": "u-RZliAAe1I"},

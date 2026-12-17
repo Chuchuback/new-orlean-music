@@ -27,7 +27,7 @@ BR = {
    soonlist='Brazil and Cuba',
    p=('Шоро и самба, мамбо и кубоп, босса-нова, Irakere, тропикалия, Buena Vista Social Club и новая латинская сцена.',
       'Choro and samba, mambo and cubop, bossa nova, Irakere, Tropicália, the Buena Vista Social Club and the new Latin scene.')),
- 'scandinavia': dict(soon='Scandinavia', code=('NORD', 'NORD'), color='#8fd3ff', name=('Скандинавия', 'Scandinavia'), years=('1920-е — сегодня', '1920s — today'),
+ 'scandinavia': dict(pos=(690, 120), side='right', soon='Scandinavia', code=('NORD', 'NORD'), color='#8fd3ff', name=('Скандинавия', 'Scandinavia'), years=('1920-е — сегодня', '1920s — today'),
    title=('Джаз Скандинавии', 'Jazz in Scandinavia'), k=('Ветка · 1920-е — сегодня', 'Branch · 1920s — today'),
    soonlist='Scandinavia: the Nordic sound',
    p=('Шведский свинг, американцы в Копенгагене, «Ack Värmeland, du sköna», северный звук ECM, Гарбарек, Свенссон и новая норвежская сцена.',
