@@ -152,5 +152,12 @@
     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Takeo%20Moriyama%202022%207%2012.jpeg?width=900",
     "page": "https://commons.wikimedia.org/wiki/File:Takeo_Moriyama_2022_7_12.jpeg",
     "credit": "Nesnad · CC BY-SA 4.0"
+  },
+  "nakamura": {
+    "filename": "Hachidai Nakamura.jpg",
+    "extension": "jpg",
+    "url": "https://ptna-assets.s3.ap-northeast-1.amazonaws.com/enc/person/8018.jpg",
+    "page": "https://enc.piano.or.jp/en/persons/8018",
+    "credit": "PTNA Piano Music Encyclopedia"
   }
 }
