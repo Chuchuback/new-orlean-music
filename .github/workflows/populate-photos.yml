@@ -5,8 +5,21 @@ on:
     branches: [main]
     paths:
       - "tools/populate_photo_manifests.py"
+      - "tools/branches.json"
       - "russia/photo_manifest.json"
       - "japan/photo_manifest.json"
+      - "france/photos/README.txt"
+      - "france/photo_manifest.json"
+      - "britain/photos/README.txt"
+      - "britain/photo_manifest.json"
+      - "germany/photos/README.txt"
+      - "germany/photo_manifest.json"
+      - "brazil-cuba/photos/README.txt"
+      - "brazil-cuba/photo_manifest.json"
+      - "scandinavia/photos/README.txt"
+      - "scandinavia/photo_manifest.json"
+      - "africa/photos/README.txt"
+      - "africa/photo_manifest.json"
       - ".github/workflows/populate-photos.yml"
   workflow_dispatch:
 
@@ -35,9 +48,9 @@ jobs:
         run: python3 tools/populate_photo_manifests.py --download
       - name: Validate manifest JSON
         run: |
-          python3 -m json.tool nola-music/photo_manifest.json >/dev/null
-          python3 -m json.tool russia/photo_manifest.json >/dev/null
-          python3 -m json.tool japan/photo_manifest.json >/dev/null
+          for branch in nola-music russia japan france britain germany brazil-cuba scandinavia africa; do
+            python3 -m json.tool "$branch/photo_manifest.json" >/dev/null
+          done
       - name: Commit generated manifests, report, and photos
         run: |
           git config user.name "github-actions[bot]"
@@ -45,6 +58,12 @@ jobs:
           git add nola-music/photo_manifest.json nola-music/photos \
                   russia/photo_manifest.json russia/photos \
                   japan/photo_manifest.json japan/photos \
+                  france/photo_manifest.json france/photos \
+                  britain/photo_manifest.json britain/photos \
+                  germany/photo_manifest.json germany/photos \
+                  brazil-cuba/photo_manifest.json brazil-cuba/photos \
+                  scandinavia/photo_manifest.json scandinavia/photos \
+                  africa/photo_manifest.json africa/photos \
                   tools/photo_manifest_report.csv tools/photo_download_status.txt
           if git diff --cached --quiet; then
             echo "No generated photo changes."
