@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import argparse
 import csv
-from concurrent.futures import ThreadPoolExecutor, as_completed
 import html
 import json
 import re
@@ -125,12 +124,32 @@ def api_search(term: str) -> list[dict]:
         "format": "json",
         "formatversion": 2,
     }
+    params["maxlag"] = 5
     request = Request(
         API + "?" + urlencode(params),
         headers={"User-Agent": USER_AGENT, "Accept": "application/json"},
     )
-    with urlopen(request, timeout=20) as response:
-        data = json.loads(response.read().decode("utf-8"))
+    wait = 5
+    for attempt in range(6):
+        try:
+            with urlopen(request, timeout=20) as response:
+                data = json.loads(response.read().decode("utf-8"))
+            break
+        except HTTPError as exc:
+            if exc.code not in (429, 500, 502, 503, 504) or attempt == 5:
+                raise
+            retry_after = exc.headers.get("Retry-After", "") if exc.headers else ""
+            pause = int(retry_after) if retry_after.isdigit() else wait
+            print(f"    Commons HTTP {exc.code}; retry in {pause}s ({attempt + 1}/5)")
+            time.sleep(pause)
+            wait = min(wait * 2, 60)
+        except URLError:
+            if attempt == 5:
+                raise
+            time.sleep(wait)
+            wait = min(wait * 2, 60)
+    else:
+        return []
     pages = data.get("query", {}).get("pages", [])
     results = []
     for page in pages:
@@ -240,40 +259,40 @@ def find_photo(native: str, english: str):
             queries.append(term)
     best = None
     seen = set()
-    # Query the image index concurrently; a stalled provider must not
-    # consume 45 seconds for every alias of every musician.
-    with ThreadPoolExecutor(max_workers=3) as pool:
-        futures = {pool.submit(api_search, term): term for term in queries}
-        for future in as_completed(futures):
-            term = futures[future]
-            try:
-                pages = future.result()
-            except Exception as exc:
-                print(f"    image search error for {term!r}: {exc}")
+    # Query Commons sequentially to respect its API rate limits. Retry 429/5xx
+    # in api_search; stop once a fully verified name match is found.
+    for term in queries:
+        try:
+            pages = api_search(term)
+        except Exception as exc:
+            print(f"    Commons search error for {term!r}: {exc}")
+            continue
+        print(f"    Commons search {term!r}: {len(pages)} results")
+        for page in pages:
+            title = page.get("title", "")
+            if title in seen:
                 continue
-            print(f"    image search {term!r}: {len(pages)} results")
-            for page in pages:
-                title = page.get("title", "")
-                if title in seen:
-                    continue
-                seen.add(title)
-                imageinfo = page.get("imageinfo") or []
-                if not imageinfo:
-                    continue
-                info = imageinfo[0]
-                licence = licence_name(info.get("extmetadata", {}))
-                if not licence:
-                    continue
-                score, matched = score_candidate(native, english, page, info)
-                entry = candidate_entry(page, info, licence, score)
-                if entry is None or score < 0.72:
-                    continue
-                candidate_text = (title + " " + plain(info.get("extmetadata", {}).get("ImageDescription", {}).get("value", "")) + " " + entry.get("page", "")).casefold()
-                if BAD_TITLE.search(candidate_text):
-                    continue
-                candidate = (score, matched, entry)
-                if best is None or candidate[0] > best[0]:
-                    best = candidate
+            seen.add(title)
+            imageinfo = page.get("imageinfo") or []
+            if not imageinfo:
+                continue
+            info = imageinfo[0]
+            licence = licence_name(info.get("extmetadata", {}))
+            if not licence:
+                continue
+            score, matched = score_candidate(native, english, page, info)
+            entry = candidate_entry(page, info, licence, score)
+            if entry is None or score < 0.72:
+                continue
+            candidate_text = (title + " " + plain(info.get("extmetadata", {}).get("ImageDescription", {}).get("value", "")) + " " + entry.get("page", "")).casefold()
+            if BAD_TITLE.search(candidate_text):
+                continue
+            candidate = (score, matched, entry)
+            if best is None or candidate[0] > best[0]:
+                best = candidate
+        if best and best[0] >= 1.0:
+            break
+        time.sleep(1.5)
     return best
 
 def populate():
