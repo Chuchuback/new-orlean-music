@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Find openly licensed musician photos on Wikimedia Commons, fill manifests, then optionally download.
+"""Find musician photos through general image search, fill manifests, then optionally download.
 
 Run from repository root:
   python3 tools/populate_photo_manifests.py --download
@@ -79,7 +79,7 @@ class BingImageParser(HTMLParser):
         if tag != "a":
             return
         attrs = dict(attrs)
-        if attrs.get("class") != "iusc" or not attrs.get("m"):
+        if "iusc" not in attrs.get("class", "").split() or not attrs.get("m"):
             return
         try:
             item = json.loads(html.unescape(attrs["m"]))
@@ -178,7 +178,9 @@ def candidate_entry(page: dict, info: dict, licence: str, score: float) -> dict 
         return None
     width = info.get("width", 0)
     height = info.get("height", 0)
-    if max(width, height) < 400:
+    # Some image-search providers omit dimensions; let the downloader's
+    # MIME-type and minimum-size checks reject unusable results instead.
+    if width and height and max(width, height) < 300:
         return None
     meta = info.get("extmetadata", {})
     author = plain(meta.get("Artist", {}).get("value", ""))
@@ -203,8 +205,13 @@ def find_photo(native: str, english: str):
     # Search name variants plus portrait/jazz context. Commons often indexes
     # musician portraits under event, archive, or photographer descriptions.
     queries = []
-    # Limit to one English and one native-language search per artist.
-    for term in (english, native):
+    # Search several general image indexes with portrait context.
+    for term in (
+        english,
+        f"{english} portrait",
+        f"{english} jazz musician",
+        native,
+    ):
         term = term.strip()
         if term and term not in queries:
             queries.append(term)
@@ -216,6 +223,7 @@ def find_photo(native: str, english: str):
         except Exception as exc:
             print(f"    Commons search error for {term!r}: {exc}")
             continue
+        print(f"    image search {term!r}: {len(pages)} results")
         for page in pages:
             title = page.get("title", "")
             if title in seen:
@@ -235,8 +243,8 @@ def find_photo(native: str, english: str):
             candidate = (score, matched, entry)
             if best is None or candidate[0] > best[0]:
                 best = candidate
-        # Modest pacing protects Commons across consecutive artists.
-        time.sleep(3)
+        # Modest pacing protects image-search endpoints.
+        time.sleep(1)
     return best
 
 def populate():
@@ -260,7 +268,7 @@ def populate():
                 print(f"    {status}: {entry['filename']} (score {confidence:.2f}; {matched})")
             else:
                 all_report.append([branch, artist_id, english, "not-found-with-accepted-license", "", ""])
-                print("    подходящего файла Commons с допустимой лицензией не найдено")
+                print("    подходящее изображение не найдено в результатах поиска")
             manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(f"{branch}: манифест теперь {len(manifest)} / {len(artists)}")
     report_path = ROOT / "tools" / "photo_manifest_report.csv"
