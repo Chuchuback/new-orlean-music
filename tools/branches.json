@@ -1,0 +1,104 @@
+{
+ "note": "Список веток Древа джаза. Скрипты (в том числе поиск фото) могут брать ветки отсюда, а не из жёсткого списка. roster — файл «id — имя / name» для поиска фото.",
+ "branches": [
+  {
+   "folder": "nola-music",
+   "title_ru": "Новый Орлеан",
+   "title_en": "New Orleans",
+   "musicians": 54,
+   "photos_now": 54,
+   "roster": null,
+   "manifest": "nola-music/photo_manifest.json",
+   "photos_dir": "nola-music/photos",
+   "download_script": "nola-music/download_photos.py"
+  },
+  {
+   "folder": "russia",
+   "title_ru": "СССР и Россия",
+   "title_en": "USSR and Russia",
+   "musicians": 33,
+   "photos_now": 30,
+   "roster": "russia/photos/README.txt",
+   "manifest": "russia/photo_manifest.json",
+   "photos_dir": "russia/photos",
+   "download_script": "russia/download_photos.py"
+  },
+  {
+   "folder": "japan",
+   "title_ru": "Япония",
+   "title_en": "Japan",
+   "musicians": 36,
+   "photos_now": 28,
+   "roster": "japan/photos/README.txt",
+   "manifest": "japan/photo_manifest.json",
+   "photos_dir": "japan/photos",
+   "download_script": "japan/download_photos.py"
+  },
+  {
+   "folder": "france",
+   "title_ru": "Франция",
+   "title_en": "France",
+   "musicians": 52,
+   "photos_now": 0,
+   "roster": "france/photos/README.txt",
+   "manifest": "france/photo_manifest.json",
+   "photos_dir": "france/photos",
+   "download_script": "france/download_photos.py"
+  },
+  {
+   "folder": "britain",
+   "title_ru": "Британия",
+   "title_en": "Britain",
+   "musicians": 52,
+   "photos_now": 0,
+   "roster": "britain/photos/README.txt",
+   "manifest": "britain/photo_manifest.json",
+   "photos_dir": "britain/photos",
+   "download_script": "britain/download_photos.py"
+  },
+  {
+   "folder": "germany",
+   "title_ru": "Германия",
+   "title_en": "Germany",
+   "musicians": 45,
+   "photos_now": 0,
+   "roster": "germany/photos/README.txt",
+   "manifest": "germany/photo_manifest.json",
+   "photos_dir": "germany/photos",
+   "download_script": "germany/download_photos.py"
+  },
+  {
+   "folder": "brazil-cuba",
+   "title_ru": "Бразилия и Куба",
+   "title_en": "Brazil and Cuba",
+   "musicians": 48,
+   "photos_now": 0,
+   "roster": "brazil-cuba/photos/README.txt",
+   "manifest": "brazil-cuba/photo_manifest.json",
+   "photos_dir": "brazil-cuba/photos",
+   "download_script": "brazil-cuba/download_photos.py"
+  },
+  {
+   "folder": "scandinavia",
+   "title_ru": "Скандинавия",
+   "title_en": "Scandinavia",
+   "musicians": 46,
+   "photos_now": 0,
+   "roster": "scandinavia/photos/README.txt",
+   "manifest": "scandinavia/photo_manifest.json",
+   "photos_dir": "scandinavia/photos",
+   "download_script": "scandinavia/download_photos.py"
+  },
+  {
+   "folder": "africa",
+   "title_ru": "Африка",
+   "title_en": "Africa",
+   "musicians": 43,
+   "photos_now": 0,
+   "roster": "africa/photos/README.txt",
+   "manifest": "africa/photo_manifest.json",
+   "photos_dir": "africa/photos",
+   "download_script": "africa/download_photos.py"
+  }
+ ]
+}
