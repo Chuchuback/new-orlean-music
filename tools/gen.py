@@ -33,10 +33,11 @@ def initials(name):
 def build(name):
     global EN
     EN = {}
-    S = importlib.import_module(name + '_spec').SPEC
+    mod = importlib.import_module(name + '_spec')
+    S = mod.SPEC
     out = os.path.join(TREE, S['folder'])
     os.makedirs(os.path.join(out, 'photos'), exist_ok=True)
-    tracks_src = {'russia': RU_TRACKS, 'japan': JP_TRACKS}[name]
+    tracks_src = getattr(mod, 'TRACKS', None) or {'russia': RU_TRACKS, 'japan': JP_TRACKS}[name]
 
     # ---- tracks.js
     tracks = {}
@@ -107,6 +108,11 @@ const QUIZ={js(quiz)};
 const MAP_ORDER={js(order)};
 const DEFAULT_M={js(S['default_m'])};
 """
+    radio = S.get('radio')
+    if radio:
+        st = [{'name': T(x['name']), 'freq': x['freq'], 'tag': T(x['tag']), 'url': x['url'], 'site': x['site'], 'd': T(x['d'])}
+              for x in radio['stations']]
+        data += f"const RADIO={js({'tz': radio['tz'], 'stations': st})};\n"
     open(os.path.join(out, 'data.js'), 'w', encoding='utf-8').write(data)
     open(os.path.join(out, 'tracks.js'), 'w', encoding='utf-8').write(
         '/* Треки ветки: id — код видео YouTube; embed:"https://..." — вставка ВК/Яндекса вместо YouTube */\nwindow.TRACKS={\n' +
@@ -147,6 +153,20 @@ const DEFAULT_M={js(S['default_m'])};
     i = page.index('<div class="sheet" id="sh-roots"'); j = page.index('<div class="sheet" id="sh-quiz"')
     page = page[:i] + page[j:]
     rep('<script src="mgi.js"></script>\n', '')
+    # ---- radio of this branch (or no radio at all)
+    menu_old = '<button role="menuitem" type="button" data-open="radio"><b>Радио Нового Орлеана</b><small>WWOZ, Jazz WWNO и WTUL в прямом эфире</small></button>'
+    if radio:
+        menu = f"<b>{T(radio['title'])}</b><small>{T(radio['small'])}</small>"
+        EN[menu] = f"<b>{radio['title'][1]}</b><small>{radio['small'][1]}</small>"
+        rep(menu_old, f'<button role="menuitem" type="button" data-open="radio">{menu}</button>')
+        rep('<h2 id="oz-h">Радио Нового Орлеана</h2>', f"<h2 id=\"oz-h\">{T(radio['title'])}</h2>")
+        city = f"{radio['now'][0]} <b id=\"ozTime\"></b>"
+        EN[city] = f"{radio['now'][1]} <b id=\"ozTime\"></b>"
+        rep('В Новом Орлеане сейчас: <b id="ozTime"></b>', city)
+        rep('<span id="ozFreq">90.7</span>', f"<span id=\"ozFreq\">{radio['stations'][0]['freq']}</span>")
+    else:
+        i = page.index(menu_old); j = page.index('\n', i)
+        page = page[:i] + page[j + 1:]
     open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(page)
     # static strings for EN
     EN[re.sub(r'\s+', ' ', S['dict_hint'][0])] = S['dict_hint'][1]

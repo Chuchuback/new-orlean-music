@@ -482,3 +482,16 @@ SPEC['quiz'] += [
  {'q': ('В каком городе жил Пётр Лещенко?', 'Which city did Pyotr Leshchenko live in?'), 'a': [('В Бухаресте', 'In Bucharest'), ('В Риге', 'In Riga'), ('В Харбине', 'In Harbin'), ('В Варшаве', 'In Warsaw')], 'k': 'leshchenko-chubchik'},
  {'q': ('Что открыл Давид Голощёкин в 1989 году?', 'What did David Goloshchekin open in 1989?'), 'a': [('Филармонию джазовой музыки', 'The Philharmonic Jazz Hall'), ('Джаз-клуб «Квадрат»', 'The Kvadrat jazz club'), ('Лейбл Leo Records', 'The Leo Records label'), ('Кафе «Молодёжное»', 'The Molodyozhnoye café')]},
 ]
+
+# ---- Радио ветки (17.12.2026)
+SPEC['radio'] = {
+ 'title': ('Джазовое радио России', 'Russian jazz radio'),
+ 'small': ('«Радио JAZZ» и «Эрмитаж» в прямом эфире', 'Radio JAZZ and Hermitage, live'),
+ 'now': ('В Москве сейчас:', 'Right now in Moscow:'),
+ 'tz': 'Europe/Moscow',
+ 'stations': [
+  {'name': ('Радио JAZZ', 'Radio JAZZ'), 'freq': '89.1', 'tag': ('джаз круглые сутки, Москва', 'jazz around the clock, Moscow'), 'url': 'https://nashe1.hostingradio.ru/jazz-128.mp3', 'site': 'https://radiojazzfm.ru/',
+   'd': ('Московская джазовая радиостанция на 89,1 FM: классика джаза, соул, босса-нова и новые записи.', 'The Moscow jazz station on 89.1 FM: jazz classics, soul, bossa nova and new releases.')},
+  {'name': ('Радио «Эрмитаж»', 'Radio Hermitage'), 'freq': '90.1', 'tag': ('джаз и блюз, Петербург', 'jazz and blues, St Petersburg'), 'url': 'https://hermitage.hostingradio.ru/hermitage128.mp3', 'site': 'https://streema.com/radios/Radio_Ermitazh',
+   'd': ('Петербургская станция джаза, блюза и соула.', 'The St Petersburg station for jazz, blues and soul.')},
+ ]}

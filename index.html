@@ -22,6 +22,7 @@
 #tree a.live circle.core{transition:r .25s}
 #tree a.live:hover circle.core,#tree a.live:focus circle.core{r:54}
 #tree a.live:hover .lbl{fill:var(--brass)}
+#tree a.live.sm:hover circle.core,#tree a.live.sm:focus circle.core{r:40}
 #tree .soon{opacity:.42}
 #tree .ring{animation:ringpulse 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes ringpulse{0%,100%{opacity:.15;transform:scale(1)}50%{opacity:.5;transform:scale(1.12)}}
@@ -82,9 +83,11 @@
     <path d="M492 520Q380 500 250 470" stroke="#e7ae45"/>
     <path d="M509 380Q640 360 790 330" stroke="#ec5f86"/>
     <path d="M492 322Q360 270 220 230" stroke="#46bfa3"/>
+    <path d="M492 420Q340 400 95 365" stroke="#5b8bd9" stroke-width="5"/>
+    <path d="M509 470Q660 470 800 470" stroke="#9d8cff" stroke-width="5"/>
   </g>
   <g fill="none" stroke-linecap="round" stroke-width="4" stroke="#3a335f">
-    <path d="M509 470Q660 470 800 470"/><path d="M492 420Q340 400 180 380"/><path d="M508 272Q650 210 820 180"/>
+    <path d="M508 272Q650 210 820 180"/>
     <path d="M494 218Q420 140 320 100"/><path d="M505 190Q600 120 690 90"/><path d="M500 150Q500 90 500 50"/>
   </g>
   <g id="styles"></g>
@@ -98,10 +101,14 @@
   <a class="live" href="japan/"><circle class="ring" cx="220" cy="230" r="62" fill="#46bfa3" style="animation-delay:1.2s"/><circle class="core" cx="220" cy="230" r="46" fill="#46bfa3"/>
     <text x="220" y="238" text-anchor="middle" font-family="Unbounded" font-weight="800" font-size="20" fill="#14112a">JPN</text>
     <text class="lbl" x="220" y="308" text-anchor="middle" data-en="Japan">Япония</text><text class="sub" x="220" y="326" text-anchor="middle" data-en="1920s — today · 11 chapters">1920-е — сегодня · 11 глав</text></a>
+  <a class="live sm" href="france/"><circle class="ring" cx="800" cy="470" r="42" fill="#9d8cff" style="animation-delay:0.0s"/><circle class="core" cx="800" cy="470" r="30" fill="#9d8cff"/>
+    <text x="800" y="475" text-anchor="middle" font-family="Unbounded" font-weight="800" font-size="13" fill="#14112a" data-en="FRA">FRA</text>
+    <text class="lbl" x="800" y="526" text-anchor="middle" data-en="France">Франция</text><text class="sub" x="800" y="542" text-anchor="middle" data-en="1918 — today · 11 chapters">1918 — сегодня · 11 глав</text></a>
+  <a class="live sm" href="britain/"><circle class="ring" cx="95" cy="365" r="42" fill="#5b8bd9" style="animation-delay:0.4s"/><circle class="core" cx="95" cy="365" r="30" fill="#5b8bd9"/>
+    <text x="95" y="370" text-anchor="middle" font-family="Unbounded" font-weight="800" font-size="13" fill="#14112a" data-en="GBR">GBR</text>
+    <text class="lbl" x="95" y="421" text-anchor="middle" data-en="Britain">Британия</text><text class="sub" x="95" y="437" text-anchor="middle" data-en="1919 — today · 11 chapters">1919 — сегодня · 11 глав</text></a>
   <!-- coming soon -->
   <g class="soon">
-    <circle cx="800" cy="470" r="22" fill="#9d8cff"/><text class="lbl" x="800" y="510" text-anchor="middle" data-en="France">Франция</text>
-    <circle cx="180" cy="380" r="22" fill="#9d8cff"/><text class="lbl" x="180" y="420" text-anchor="middle" data-en="Britain">Британия</text>
     <circle cx="820" cy="180" r="22" fill="#9d8cff"/><text class="lbl" x="820" y="220" text-anchor="middle" data-en="Germany">Германия</text>
     <circle cx="320" cy="100" r="22" fill="#9d8cff"/><text class="lbl" x="320" y="140" text-anchor="middle" data-en="Brazil · Cuba">Бразилия · Куба</text>
     <circle cx="690" cy="90" r="22" fill="#9d8cff"/><text class="lbl" x="690" y="130" text-anchor="middle" data-en="Scandinavia">Скандинавия</text>
@@ -119,6 +126,10 @@
     <p data-en="Parnakh’s jazz band, Utyosov’s tea-jazz, émigré tangos, “music on the bones”, Goodman in Moscow, Arsenal, the Ganelin Trio and today’s Moscow. 11 chapters, 33 musicians.">Джаз-банд Парнаха, теа-джаз Утёсова, танго эмиграции, «музыка на рёбрах», Гудмен в Москве, «Арсенал», трио Ганелина и сегодняшняя Москва. 11 глав, 33 музыканта.</p><span class="go" data-en="Open the branch →">Открыть ветку →</span></a>
   <a class="card" href="japan/" style="--c:var(--jade)"><span class="k" data-en="Branch · 1920s — today">Ветка · 1920-е — сегодня</span><h3 data-en="Jazz in Japan">Джаз в Японии</h3>
     <p data-en="Osaka dance halls, jazz kissa, boogie-woogie, the Big Four, Coltrane in Tokyo, free jazz, fusion, Nujabes and Hiromi. 11 chapters, 36 musicians.">Танцзалы Осаки, джаз-кисса, буги-вуги, Big Four, Колтрейн в Токио, фри-джаз, фьюжн, Nujabes и Хироми. 11 глав, 36 музыкантов.</p><span class="go" data-en="Open the branch →">Открыть ветку →</span></a>
+  <a class="card" href="france/" style="--c:#9d8cff"><span class="k" data-en="Branch · 1918 — today">Ветка · 1918 — сегодня</span><h3 data-en="Jazz in France">Джаз во Франции</h3>
+    <p data-en="The Hellfighters, Josephine Baker, Django and Grappelli, the Saint-Germain cellars, Sidney Bechet, “Lift to the Scaffold”, Petrucciani and St Germain. 11 chapters, 52 musicians.">«Хеллфайтерс», Жозефина Бейкер, Джанго и Граппелли, погреба Сен-Жермена, Сидни Беше, «Лифт на эшафот», Петруччиани и St Germain. 11 глав, 52 музыканта.</p><span class="go" data-en="Open the branch →">Открыть ветку →</span></a>
+  <a class="card" href="britain/" style="--c:#5b8bd9"><span class="k" data-en="Branch · 1919 — today">Ветка · 1919 — сегодня</span><h3 data-en="Jazz in Britain">Джаз в Британии</h3>
+    <p data-en="BBC dance bands, trad and skiffle, Ronnie Scott’s, free improvisation, Soft Machine, acid jazz and the new London scene. 11 chapters, 52 musicians.">Танцевальные оркестры Би-би-си, трад и скиффл, клуб Ронни Скотта, свободная импровизация, Soft Machine, эйсид-джаз и новая лондонская сцена. 11 глав, 52 музыканта.</p><span class="go" data-en="Open the branch →">Открыть ветку →</span></a>
 </section>
 
 <section class="sect">
@@ -132,9 +143,7 @@
   <div class="kicker" data-en="Coming soon">Скоро</div>
   <h2 data-en="Future branches">Будущие ветки</h2>
   <div class="soonlist">
-    <span data-en="France: Django Reinhardt and manouche">Франция: Джанго Рейнхардт и мануш</span>
     <span data-en="Germany: swing under the Nazis, free jazz, ECM">Германия: свинг при нацистах, фри-джаз, ECM</span>
-    <span data-en="Britain: from trad to the new London scene">Британия: от трад-джаза до новой лондонской сцены</span>
     <span data-en="Scandinavia: the Nordic sound">Скандинавия: северный звук</span>
     <span data-en="Poland: Komeda">Польша: Комеда</span>
     <span data-en="Brazil and Cuba">Бразилия и Куба</span>
