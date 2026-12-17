@@ -25,12 +25,13 @@ from urllib.error import HTTPError, URLError
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-BRANCHES = ("russia", "japan")
-DOWNLOAD_BRANCHES = ("nola-music", "russia", "japan")
+BRANCHES_CONFIG = json.loads((ROOT / "tools" / "branches.json").read_text(encoding="utf-8"))["branches"]
+BRANCHES = tuple(item["folder"] for item in BRANCHES_CONFIG if item.get("roster"))
+DOWNLOAD_BRANCHES = tuple(item["folder"] for item in BRANCHES_CONFIG if item.get("download_script"))
 API = "https://commons.wikimedia.org/w/api.php"
 USER_AGENT = "NOLAMusicGuide/1.3 (educational music-history project; contact via GitHub)"
 ACCEPTED_LICENSES = (
-    "cc0", "cc by", "public domain", "public domain mark",
+    "cc0", "cc by", "cc by-sa", "public domain", "public domain mark",
     "pd-old", "pd-art", "pd-japan", "free art license",
 )
 BLOCKED_LICENSES = ("cc by-nc", "cc by-nd", "non-commercial", "noncommercial", "no derivatives")
@@ -109,17 +110,40 @@ class BingImageParser(HTMLParser):
 
 
 def api_search(term: str) -> list[dict]:
-    # General image search; licensing is left for the repository owner to review.
-    params = {"q": term, "qft": "+filterui:imagesize-large", "form": "HDRSC3"}
+    """Search Wikimedia Commons file namespace and return full attribution metadata."""
+    params = {
+        "action": "query",
+        "generator": "search",
+        "gsrsearch": term,
+        "gsrnamespace": 6,
+        "gsrlimit": 30,
+        "prop": "imageinfo|categories",
+        "iiprop": "url|size|extmetadata",
+        "iiurlwidth": 1200,
+        "cllimit": 30,
+        "format": "json",
+        "formatversion": 2,
+    }
     request = Request(
-        "https://www.bing.com/images/search?" + urlencode(params),
-        headers={"User-Agent": "Mozilla/5.0 (compatible; NOLAMusicGuide/2.0)"},
+        API + "?" + urlencode(params),
+        headers={"User-Agent": USER_AGENT, "Accept": "application/json"},
     )
-    with urlopen(request, timeout=10) as response:
-        page = response.read().decode("utf-8", errors="replace")
-    parser = BingImageParser()
-    parser.feed(page)
-    return parser.items
+    with urlopen(request, timeout=20) as response:
+        data = json.loads(response.read().decode("utf-8"))
+    pages = data.get("query", {}).get("pages", [])
+    results = []
+    for page in pages:
+        info = (page.get("imageinfo") or [{}])[0]
+        if not info:
+            continue
+        page["categories"] = page.get("categories") or []
+        info["source_page"] = info.get("descriptionurl", "")
+        results.append({
+            "title": page.get("title", ""),
+            "categories": page["categories"],
+            "imageinfo": [info],
+        })
+    return results
 
 def licence_name(meta: dict) -> str | None:
     name = plain(meta.get("LicenseShortName", {}).get("value", ""))
@@ -193,24 +217,26 @@ def candidate_entry(page: dict, info: dict, licence: str, score: float) -> dict 
     if not url:
         return None
     page_url = info.get("source_page") or info.get("descriptionurl") or info.get("url")
-    confidence = "найдено в открытом поиске изображений; проверьте личность на фото"
+    if not page_url or not author or not licence:
+        return None
     return {
         "filename": filename,
         "extension": suffix,
         "url": url,
         "page": page_url,
-        "credit": f"{author} · {licence} · {confidence}",
+        "credit": f"{author} · {licence}",
     }
 
 def find_photo(native: str, english: str):
     # Search name variants plus portrait/jazz context. Commons often indexes
     # musician portraits under event, archive, or photographer descriptions.
     queries = []
-    # Search several general image indexes with portrait context.
+    # Search Commons only. Each candidate must expose an accepted free
+    # license and attribution metadata; no stock, auction, fan-art or cover sites.
     for term in (
-        english,
-        f"{english} portrait",
-        native,
+        f'"{english}"',
+        f'"{english}" portrait',
+        f'"{native}"',
     ):
         term = term.strip()
         if term and term not in queries:
@@ -238,7 +264,9 @@ def find_photo(native: str, english: str):
                 if not imageinfo:
                     continue
                 info = imageinfo[0]
-                licence = "не проверялась"
+                licence = licence_name(info.get("extmetadata", {}))
+                if not licence:
+                    continue
                 score, matched = score_candidate(native, english, page, info)
                 entry = candidate_entry(page, info, licence, score)
                 if entry is None or score < 0.34:
@@ -260,7 +288,12 @@ def populate():
         print(f"\n{branch}: {len(artists)} artists, {len(manifest)} existing manifest entries")
         for number, (artist_id, native, english) in enumerate(artists, 1):
             if artist_id in manifest:
-                all_report.append([branch, artist_id, english, "already existed", "", manifest[artist_id].get("page", "")])
+                existing = manifest[artist_id]
+                if isinstance(existing, dict) and existing.get("skip") is True:
+                    all_report.append([branch, artist_id, english, "intentionally skipped", "", ""])
+                    print("    skip=true — намеренно пропущено, запись не меняю")
+                else:
+                    all_report.append([branch, artist_id, english, "already existed", "", existing.get("page", "") if isinstance(existing, dict) else ""])
                 continue
             print(f"[{number}/{len(artists)}] {artist_id}: {english}")
             match = find_photo(native, english)
@@ -306,7 +339,7 @@ def download_all():
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--download", action="store_true", help="после заполнения манифестов скачать файлы для всех трёх веток")
+    parser.add_argument("--download", action="store_true", help="после заполнения манифестов скачать файлы для всех веток из tools/branches.json")
     args = parser.parse_args()
     populate()
     if args.download:
