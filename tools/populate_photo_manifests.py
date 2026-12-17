@@ -163,23 +163,21 @@ def score_candidate(native: str, english: str, page: dict, info: dict) -> tuple[
     title = normalize(page.get("title", "").removeprefix("File:"))
     desc = normalize(plain(meta.get("ImageDescription", {}).get("value", "")))
     cats = normalize(" ".join(c.get("title", "") for c in page.get("categories", [])))
-    text = " ".join((title, desc, cats))
+    # Verify the artist against the file title/description, not merely a broad category.
+    identity_text = " ".join((title, desc))
     scores = []
     matched_terms = []
     for alias in (english, native):
         tokens = name_tokens(alias)
         if not tokens:
             continue
-        hits = [t for t in tokens if t in text]
+        hits = [t for t in tokens if t in identity_text]
         title_hits = [t for t in tokens if t in title]
         exact_phrase = normalize(alias)
         score = len(hits) / max(1, len(tokens))
         if exact_phrase and exact_phrase in title:
-            score = max(score, 1.0)
-        elif title_hits:
-            score = max(score, 0.55 + 0.4 * len(title_hits) / max(1, len(tokens)))
+            score = 1.0
         if len(tokens) == 1 and not title_hits:
-            # One-word band/artist names must appear in the actual file title.
             score = 0.0
         scores.append(score)
         matched_terms.extend(hits)
@@ -211,8 +209,6 @@ def candidate_entry(page: dict, info: dict, licence: str, score: float) -> dict 
     author = plain(meta.get("Artist", {}).get("value", ""))
     if not author:
         author = plain(meta.get("Credit", {}).get("value", ""))
-    if not author:
-        author = "Автор не указан в метаданных Commons"
     url = info.get("thumburl") or info.get("url")
     if not url:
         return None
@@ -269,7 +265,7 @@ def find_photo(native: str, english: str):
                     continue
                 score, matched = score_candidate(native, english, page, info)
                 entry = candidate_entry(page, info, licence, score)
-                if entry is None or score < 0.34:
+                if entry is None or score < 0.72:
                     continue
                 candidate_text = (title + " " + entry.get("page", "")).casefold()
                 if BAD_TITLE.search(candidate_text):
@@ -300,7 +296,7 @@ def populate():
             if match:
                 confidence, matched, entry = match
                 manifest[artist_id] = entry
-                status = "added" if confidence >= 0.72 else "added-best-effort"
+                status = "added"
                 all_report.append([branch, artist_id, english, status, f"{confidence:.2f}", entry["page"]])
                 print(f"    {status}: {entry['filename']} (score {confidence:.2f}; {matched})")
             else:
