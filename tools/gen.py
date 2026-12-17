@@ -111,7 +111,9 @@ const DEFAULT_M={js(S['default_m'])};
     open(os.path.join(out, 'tracks.js'), 'w', encoding='utf-8').write(
         '/* Треки ветки: id — код видео YouTube; embed:"https://..." — вставка ВК/Яндекса вместо YouTube */\nwindow.TRACKS={\n' +
         ',\n'.join(f' {js(k)}:{js(v)}' for k, v in tracks.items()) + '\n};\n')
-    open(os.path.join(out, 'photos.js'), 'w', encoding='utf-8').write('window.PHOTO_CREDITS={};\n')
+    # Фото-файлы ветки (photos.js, манифест, сами фото) генератор не перезаписывает
+    if not os.path.exists(os.path.join(out, 'photos.js')):
+        open(os.path.join(out, 'photos.js'), 'w', encoding='utf-8').write('window.PHOTO_CREDITS={};\n')
     if not os.path.exists(os.path.join(out, 'photo_manifest.json')):
         open(os.path.join(out, 'photo_manifest.json'), 'w', encoding='utf-8').write('{}\n')
     shutil.copy(os.path.join(TREE, 'nola-music', 'download_photos.py'), os.path.join(out, 'download_photos.py'))
