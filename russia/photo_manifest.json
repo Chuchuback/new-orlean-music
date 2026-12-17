@@ -173,5 +173,19 @@
     "url": "https://www.jazz.ru/mag/706/lev-int.jpg",
     "page": "https://www.jazz.ru/2024/12/14/nick-levinovsky-interview/",
     "credit": "Jazz.ru photo archive"
+  },
+  "kramer": {
+    "filename": "Daniil Kramer.jpg",
+    "extension": "jpg",
+    "url": "https://www.jazz.ru/pages/kramer/images/kramer3.jpg",
+    "page": "https://www.jazz.ru/pages/kramer/",
+    "credit": "Pavel Antonov / Boheme Music via Jazz.ru"
+  },
+  "ponomarev": {
+    "filename": "Valery Ponomarev.jpg",
+    "extension": "jpg",
+    "url": "https://www.newschool.edu/_next/image/?q=75&url=https%3A%2F%2Fvcard.newschool.edu%2F%3Fc%3D347093&w=1920",
+    "page": "https://www.newschool.edu/jazz/faculty/valery-ponomarev/",
+    "credit": "The New School faculty profile"
   }
 }
