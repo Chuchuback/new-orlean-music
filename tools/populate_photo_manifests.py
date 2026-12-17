@@ -163,9 +163,17 @@ def score_candidate(native: str, english: str, page: dict, info: dict) -> tuple[
 def candidate_entry(page: dict, info: dict, licence: str, score: float) -> dict | None:
     title = page.get("title", "")
     filename = title.removeprefix("File:")
-    suffix = Path(filename).suffix.lower().lstrip(".")
+    suffix = Path(urlsplit(info.get("url", "")).path).suffix.lower().lstrip(".")
     if suffix == "jpeg":
         suffix = "jpg"
+    if suffix not in {"jpg", "png", "webp"}:
+        suffix = Path(filename).suffix.lower().lstrip(".")
+    if suffix == "jpeg":
+        suffix = "jpg"
+    if suffix not in {"jpg", "png", "webp"}:
+        suffix = "jpg"
+    if not Path(filename).suffix:
+        filename = filename + "." + suffix
     if suffix not in {"jpg", "png", "webp"} or BAD_TITLE.search(filename):
         return None
     width = info.get("width", 0)
